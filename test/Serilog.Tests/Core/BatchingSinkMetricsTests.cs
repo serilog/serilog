@@ -98,6 +98,51 @@ public class BatchingSinkMetricsTests
         Assert.All(collector.Measurements, measurement => Assert.Equal(1, measurement.Value));
     }
 
+    [Fact]
+    public void EventsRefusedDuringShutdownAreNotCountedAsDropped()
+    {
+        using var collector = new MeasurementCollector<DiscardingBatchedSink>(DroppedEventsInstrumentName);
+
+        // With no queue limit, a recorded drop can only come from Emit() racing Dispose(). A single
+        // shutdown hits that window about half the time with four producers, so it's repeated.
+        const int attempts = 50;
+        const int producerCount = 4;
+
+        for (var attempt = 0; attempt < attempts; ++attempt)
+        {
+            var pbs = new BatchingSink(new DiscardingBatchedSink(), new() { BatchSizeLimit = 1000, BufferingTimeLimit = TimeSpan.FromMilliseconds(10), QueueLimit = null });
+
+            using var running = new CountdownEvent(producerCount);
+            using var stop = new CancellationTokenSource();
+            var producers = Enumerable.Range(0, producerCount)
+                .Select(_ => new Thread(() =>
+                {
+                    running.Signal();
+                    while (!stop.IsCancellationRequested)
+                    {
+                        pbs.Emit(Some.InformationEvent());
+                    }
+                }))
+                .ToArray();
+
+            foreach (var producer in producers)
+            {
+                producer.Start();
+            }
+
+            running.Wait();
+            pbs.Dispose();
+            stop.Cancel();
+
+            foreach (var producer in producers)
+            {
+                producer.Join();
+            }
+        }
+
+        Assert.Empty(collector.Measurements);
+    }
+
     class DelayingBatchedSink : IBatchedLogEventSink
     {
         public Task EmitBatchAsync(IReadOnlyCollection<LogEvent> batch) => Task.Delay(EmitDuration);
@@ -125,6 +170,13 @@ public class BatchingSinkMetricsTests
             Events += batch.Count;
             return Task.CompletedTask;
         }
+
+        public Task OnEmptyBatchAsync() => Task.CompletedTask;
+    }
+
+    class DiscardingBatchedSink : IBatchedLogEventSink
+    {
+        public Task EmitBatchAsync(IReadOnlyCollection<LogEvent> batch) => Task.CompletedTask;
 
         public Task OnEmptyBatchAsync() => Task.CompletedTask;
     }

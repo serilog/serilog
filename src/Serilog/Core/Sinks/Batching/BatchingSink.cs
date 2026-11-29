@@ -72,7 +72,9 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
         _targetSinkTypeName = _targetSink.GetType().FullName;
         _batchSizeLimit = options.BatchSizeLimit;
         _queue = options.QueueLimit is { } limit
-            ? Channel.CreateBounded<LogEvent>(new BoundedChannelOptions(limit) { SingleReader = true })
+            ? Channel.CreateBounded<LogEvent>(
+                new BoundedChannelOptions(limit) { SingleReader = true, FullMode = BoundedChannelFullMode.DropWrite },
+                OnEventDropped)
             : Channel.CreateUnbounded<LogEvent>(new UnboundedChannelOptions { SingleReader = true });
         _batchScheduler = new FailureAwareBatchScheduler(options.BufferingTimeLimit, options.RetryTimeLimit);
         _eagerlyEmitFirstEvent = options.EagerlyEmitFirstEvent;
@@ -104,13 +106,13 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
         if (_shutdownSignal.IsCancellationRequested)
             return;
 
-        if (!_queue.Writer.TryWrite(logEvent))
-        {
-            SelfMetrics.BatchingDroppedEvents.Add(
-                1,
-                new KeyValuePair<string, object?>(SelfMetrics.TagNames.BatchedSinkType, _targetSinkTypeName));
-        }
+        _queue.Writer.TryWrite(logEvent);
     }
+
+    void OnEventDropped(LogEvent logEvent) =>
+        SelfMetrics.BatchingDroppedEvents.Add(
+            1,
+            new KeyValuePair<string, object?>(SelfMetrics.TagNames.BatchedSinkType, _targetSinkTypeName));
 
     async Task LoopAsync()
     {
