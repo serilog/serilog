@@ -214,7 +214,10 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
         // doesn't make sense to pick an arbitrary limit - a future version might add a new option to control this.
         try
         {
-            while (_currentBatch.Count != 0 || _queue.Reader.TryPeek(out _))
+            // Wait for the writer to be completed, not just for the queue to be empty: `SignalShutdown` completes the
+            // writer right after setting the shutdown signal, and an `Emit()` that passed its shutdown check before the
+            // signal was set may still write in between. Waiting means those events are flushed, rather than left behind.
+            while (_currentBatch.Count != 0 || await _queue.Reader.WaitToReadAsync().ConfigureAwait(false))
             {
                 while (_currentBatch.Count < _batchSizeLimit &&
                        _queue.Reader.TryRead(out var next))
@@ -400,9 +403,16 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
             {
                 // Relies on synchronization via `_stateLock`: once the writer is completed, subsequent attempts to
                 // complete it will throw. The shutdown signal is set first, so that the read loop, when woken by
-                // the writer's completion, always observes it.
-                _shutdownSignal.Cancel();
-                _queue.Writer.Complete();
+                // the writer's completion, always observes it. The writer is completed even if signaling throws,
+                // because the read loop's final flush waits for completion.
+                try
+                {
+                    _shutdownSignal.Cancel();
+                }
+                finally
+                {
+                    _queue.Writer.Complete();
+                }
             }
         }
     }
