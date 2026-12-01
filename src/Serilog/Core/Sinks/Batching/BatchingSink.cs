@@ -236,7 +236,7 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
         return false;
     }
 
-    void DrainOnFailure(LoggingFailureKind kind, string message, Exception? exception, bool ignoreShutdownSignal = false)
+    internal void DrainOnFailure(LoggingFailureKind kind, string message, Exception? exception, bool ignoreShutdownSignal = false)
     {
         const int bufferLimit = 1024;
         var buffer = new List<LogEvent>();
@@ -244,7 +244,7 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
         // Not ideal, uses some CPU capacity unnecessarily and doesn't complete in bounded time. The goal is
         // to reduce memory pressure on the client if the server is offline for extended periods. May be
         // worth reviewing and possibly abandoning this.
-        while (_queue.Reader.TryRead(out var logEvent) && (ignoreShutdownSignal || !_shutdownSignal.IsCancellationRequested))
+        while ((ignoreShutdownSignal || !_shutdownSignal.IsCancellationRequested) && _queue.Reader.TryRead(out var logEvent))
         {
             buffer.Add(logEvent);
 
@@ -339,7 +339,7 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
         }
 #endif
 
-    void SignalShutdown()
+    internal void SignalShutdown()
     {
         lock (_stateLock)
         {
