@@ -334,5 +334,8 @@ ASALocalRun/
 
 .DS_Store
 
-# Claude Code personal notes
 CLAUDE.local.md
+CLAUDE.md
+.claude
+AGENTS.md
+.agents
