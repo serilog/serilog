@@ -7,10 +7,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Serilog.AspNetCore\Serilog.AspNetCore.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <PackageReference Include="Serilog.Expressions" Version="5.0.0" />
+    <ProjectReference Include="..\..\src\Serilog.Expressions\Serilog.Expressions.csproj" />
   </ItemGroup>
 
 </Project>

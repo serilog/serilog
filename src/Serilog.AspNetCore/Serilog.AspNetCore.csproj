@@ -6,31 +6,30 @@
     <TargetFrameworks>net462;netstandard2.0;netstandard2.1;net10.0;net11.0</TargetFrameworks>
     <PackageTags>serilog;aspnet;aspnetcore</PackageTags>
     <PackageIcon>icon.png</PackageIcon>
-    <PackageProjectUrl>https://github.com/serilog/serilog-aspnetcore</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/serilog/serilog/tree/main/src/Serilog.AspNetCore</PackageProjectUrl>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-    <RepositoryUrl>https://github.com/serilog/serilog-aspnetcore</RepositoryUrl>
     <RootNamespace>Serilog</RootNamespace>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
   <ItemGroup>
     <None Include="..\..\assets\icon.png" Pack="true" Visible="false" PackagePath="" />
-    <None Include="..\..\README.md" Pack="true" Visible="false" PackagePath="/" />
+    <None Include="README.md" Pack="true" Visible="false" PackagePath="" />
     <InternalsVisibleTo Include="Serilog.AspNetCore.Tests" Key="0024000004800000940000000602000000240000525341310004000001000100fb8d13fd344a1c6fe0fe83ef33c1080bf30690765bc6eb0df26ebfdf8f21670c64265b30db09f73a0dea5b3db4c9d18dbf6d5a25af5ce9016f281014d79dc3b4201ac646c451830fc7e61a2dfd633d34c39f87b81894191652df5ac63cc40c77f3542f702bda692e6e8a9158353df189007a49da0f3cfd55eb250066b19485ec" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Serilog" Version="4.4.0" />
+    <ProjectReference Include="..\Serilog\Serilog.csproj" />
+    <ProjectReference Include="..\Serilog.Formatting.Compact\Serilog.Formatting.Compact.csproj" />
     <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
     <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
     <PackageReference Include="Serilog.Sinks.Debug" Version="3.0.0" />
-    <PackageReference Include="Serilog.Formatting.Compact" Version="3.0.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <!-- The versions of all references in this group must match the major and minor components of the package version prefix. -->
-    <PackageReference Include="Serilog.Extensions.Hosting" Version="11.0.0" />
-    <PackageReference Include="Serilog.Settings.Configuration" Version="11.0.0" />
+    <!-- The versions of all references in this group must match the major and minor components of the version in Version.props. -->
+    <ProjectReference Include="..\Serilog.Extensions.Hosting\Serilog.Extensions.Hosting.csproj" />
+    <ProjectReference Include="..\Serilog.Settings.Configuration\Serilog.Settings.Configuration.csproj" />
   </ItemGroup>
 
   <ItemGroup Condition=" '$(TargetFramework)' != 'net462' and '$(TargetFramework)' != 'netstandard2.0' and '$(TargetFramework)' != 'netstandard2.1' ">

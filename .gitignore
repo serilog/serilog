@@ -332,6 +332,7 @@ ASALocalRun/
 
 *.received.txt
 
+/example/Serilog.AspNetCore.Sample/logs/
 /example/Serilog.Extensions.Hosting.WebApplicationSample/logs/
 
 .DS_Store

@@ -10,6 +10,7 @@ here.
 | README | Source | NuGet |
 | ------- | ------ | ----- |
 | [Serilog](src/Serilog/README.md) | [`src/Serilog`](src/Serilog) | [![NuGet Version](https://img.shields.io/nuget/v/Serilog.svg?style=flat)](https://www.nuget.org/packages/Serilog/) |
+| [Serilog.AspNetCore](src/Serilog.AspNetCore/README.md) | [`src/Serilog.AspNetCore`](src/Serilog.AspNetCore) | [![NuGet Version](https://img.shields.io/nuget/v/Serilog.AspNetCore.svg?style=flat)](https://www.nuget.org/packages/Serilog.AspNetCore/) |
 | [Serilog.Expressions](src/Serilog.Expressions/README.md) | [`src/Serilog.Expressions`](src/Serilog.Expressions) | [![NuGet Version](https://img.shields.io/nuget/v/Serilog.Expressions.svg?style=flat)](https://www.nuget.org/packages/Serilog.Expressions/) |
 | [Serilog.Extensions.Hosting](src/Serilog.Extensions.Hosting/README.md) | [`src/Serilog.Extensions.Hosting`](src/Serilog.Extensions.Hosting) | [![NuGet Version](https://img.shields.io/nuget/v/Serilog.Extensions.Hosting.svg?style=flat)](https://www.nuget.org/packages/Serilog.Extensions.Hosting/) |
 | [Serilog.Extensions.Logging](src/Serilog.Extensions.Logging/README.md) | [`src/Serilog.Extensions.Logging`](src/Serilog.Extensions.Logging) | [![NuGet Version](https://img.shields.io/nuget/v/Serilog.Extensions.Logging.svg?style=flat)](https://www.nuget.org/packages/Serilog.Extensions.Logging/) |
