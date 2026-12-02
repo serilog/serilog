@@ -1,6 +1,5 @@
 ﻿using Newtonsoft.Json.Linq;
 using Serilog.Formatting.Compact.Tests.Support;
-using System;
 using System.Globalization;
 using Xunit;
 
@@ -25,11 +24,11 @@ namespace Serilog.Formatting.Compact.Tests
         {
             var jobject = AssertValidJson(log => log.Information("One {Property}", 42));
 
-            JToken m;
+            JToken? m;
             Assert.True(jobject.TryGetValue("@m", out m));
             Assert.Equal("One 42", m.ToObject<string>());
 
-            JToken i;
+            JToken? i;
             Assert.True(jobject.TryGetValue("@i", out i));
             Assert.Equal(EventIdHash.Compute("One {Property}").ToString("x8"), i.ToObject<string>());
 
@@ -72,7 +71,7 @@ namespace Serilog.Formatting.Compact.Tests
             var jobject = AssertValidJson(log => log.ForContext("@Mistake", 42)
                                                     .Information("Hello"));
 
-            JToken val;
+            JToken? val;
             Assert.True(jobject.TryGetValue("@@Mistake", out val));
             Assert.Equal(42, val.ToObject<int>());
         }
@@ -85,7 +84,7 @@ namespace Serilog.Formatting.Compact.Tests
 
             var jobject = Assertions.AssertValidJson(formatter, log => log.Information("Total: {Money:0.00}", 1.23));
 
-            JToken m;
+            JToken? m;
             Assert.True(jobject.TryGetValue("@m", out m));
 
             Assert.Equal("Total: 1,23", m.ToObject<string>());
@@ -98,7 +97,7 @@ namespace Serilog.Formatting.Compact.Tests
 
             var jobject = Assertions.AssertValidJson(formatter, log => log.Information("Total: {Money:0.00}", 1.23));
 
-            JToken m;
+            JToken? m;
             Assert.True(jobject.TryGetValue("@m", out m));
 
             // Should stay invariant (period) to match the v2 default

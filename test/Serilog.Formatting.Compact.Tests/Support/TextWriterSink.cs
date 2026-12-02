@@ -1,5 +1,4 @@
-﻿using System.IO;
-using Serilog.Core;
+﻿using Serilog.Core;
 using Serilog.Events;
 
 namespace Serilog.Formatting.Compact.Tests.Support

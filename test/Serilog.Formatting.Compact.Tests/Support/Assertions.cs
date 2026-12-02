@@ -1,6 +1,4 @@
-﻿using System;
-using System.IO;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
 namespace Serilog.Formatting.Compact.Tests.Support
@@ -24,7 +22,7 @@ namespace Serilog.Formatting.Compact.Tests.Support
             var json = output.ToString();
 
             // Unfortunately this will not detect all JSON formatting issues; better than nothing however.
-            return JsonConvert.DeserializeObject<JObject>(json, _settings);
+            return JsonConvert.DeserializeObject<JObject>(json, _settings)!;
         }
     }
 }

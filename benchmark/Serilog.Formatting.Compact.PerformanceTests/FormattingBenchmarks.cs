@@ -1,11 +1,9 @@
-﻿using System;
-using System.IO;
-using BenchmarkDotNet.Attributes;
+﻿using BenchmarkDotNet.Attributes;
 using Serilog.Events;
-using Serilog.Formatting.Compact.Tests.Support;
+using Serilog.Formatting.Compact.PerformanceTests.Support;
 using Serilog.Formatting.Json;
 
-namespace Serilog.Formatting.Compact.Tests
+namespace Serilog.Formatting.Compact.PerformanceTests
 {
     [Config(typeof(FormattingBenchmarksConfig))]
     public class FormattingBenchmarks
@@ -25,10 +23,10 @@ namespace Serilog.Formatting.Compact.Tests
                 .CreateLogger()
                 .Information("Hello, {@User}, {N:x8} at {Now}", new { Name = "nblumhardt", Tags = new[] { 1, 2, 3 } }, 123, DateTime.Now);
 
-            _evt = collectorSink.LastCollected;
+            _evt = collectorSink.LastCollected!;
         }
 
-        StringWriter _buffer;
+        StringWriter _buffer = null!;
 
         [GlobalSetup]
         public void InitBuffer()

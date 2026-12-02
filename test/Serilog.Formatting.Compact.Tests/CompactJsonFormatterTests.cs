@@ -2,10 +2,8 @@
 using Serilog.Events;
 using Serilog.Formatting.Compact.Tests.Support;
 using Serilog.Parsing;
-using System;
 using System.Diagnostics;
 using System.Globalization;
-using System.Linq;
 using Xunit;
 
 
@@ -67,7 +65,7 @@ namespace Serilog.Formatting.Compact.Tests
             var jobject = AssertValidJson(log => log.ForContext("@Mistake", 42)
                                                     .Information("Hello"));
 
-            JToken val;
+            JToken? val;
             Assert.True(jobject.TryGetValue("@@Mistake", out val));
             Assert.Equal(42, val.ToObject<int>());
         }
@@ -78,7 +76,7 @@ namespace Serilog.Formatting.Compact.Tests
             // Not possible in message templates, but accepted this way
             var jobject = AssertValidJson(log => log.Information("Hello"));
 
-            JToken val;
+            JToken? val;
             Assert.True(jobject.TryGetValue("@t", out val));
             Assert.EndsWith("Z", val.ToObject<string>());
         }
@@ -104,9 +102,9 @@ namespace Serilog.Formatting.Compact.Tests
 
             var jobject = Assertions.AssertValidJson(formatter, log => log.Information("Total: {Money:0.00}", 1.23));
 
-            JToken r;
+            JToken? r;
             Assert.True(jobject.TryGetValue("@r", out r));
-            var renderings = r.ToObject<string[]>();
+            var renderings = r.ToObject<string[]>()!;
 
             Assert.Contains("1,23", renderings);
         }
@@ -118,9 +116,9 @@ namespace Serilog.Formatting.Compact.Tests
 
             var jobject = Assertions.AssertValidJson(formatter, log => log.Information("Total: {Money:0.00}", 1.23));
 
-            JToken r;
+            JToken? r;
             Assert.True(jobject.TryGetValue("@r", out r));
-            var renderings = r.ToObject<string[]>();
+            var renderings = r.ToObject<string[]>()!;
 
             Assert.Contains("1.23", renderings);
         }
