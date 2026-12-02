@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
 

@@ -15,7 +15,7 @@
 using Serilog.Core;
 using Serilog.Events;
 
-namespace Serilog.Extensions.Logging.Benchmarks.Support;
+namespace Serilog.Extensions.Logging.PerformanceTests.Support;
 
 class CapturingSink : ILogEventSink
 {

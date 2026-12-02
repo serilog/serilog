@@ -20,7 +20,7 @@ using IMelLogger = Microsoft.Extensions.Logging.ILogger;
 
 #pragma warning disable xUnit1013 // Public method should be marked as test
 
-namespace Serilog.Extensions.Logging.Benchmarks;
+namespace Serilog.Extensions.Logging.PerformanceTests;
 
 [MemoryDiagnoser]
 public class LogEventBenchmark
@@ -114,8 +114,8 @@ public class LogEventBenchmark
     [Benchmark]
     public void LogInformationScoped()
     {
-        using (var scope = _melLogger.BeginScope("Hi {@User} from {$Me}", _bob, _alice))
-            _melLogger.LogInformation("Hi");
+        using var scope = _melLogger.BeginScope("Hi {@User} from {$Me}", _bob, _alice);
+        _melLogger.LogInformation("Hi");
     }
 
     [Benchmark]

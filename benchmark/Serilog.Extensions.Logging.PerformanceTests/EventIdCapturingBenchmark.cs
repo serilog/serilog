@@ -17,10 +17,10 @@ using BenchmarkDotNet.Running;
 using Microsoft.Extensions.Logging;
 using IMelLogger = Microsoft.Extensions.Logging.ILogger;
 using Serilog.Events;
-using Serilog.Extensions.Logging.Benchmarks.Support;
+using Serilog.Extensions.Logging.PerformanceTests.Support;
 using Xunit;
 
-namespace Serilog.Extensions.Logging.Benchmarks;
+namespace Serilog.Extensions.Logging.PerformanceTests;
 
 [MemoryDiagnoser]
 public class EventIdCapturingBenchmark
