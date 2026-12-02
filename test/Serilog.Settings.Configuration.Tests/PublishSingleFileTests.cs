@@ -105,6 +105,7 @@ public sealed class PublishSingleFileTests : IClassFixture<TestApp>
 
         var command = Cli.Wrap(_testApp.GetExecutablePath(publishMode))
             .WithArguments(args)
+            .WithEnvironmentVariables(_testApp.EnvironmentVariables)
             .WithValidation(CommandResultValidation.None)
             .WithStandardOutputPipe(PipeTarget.ToStringBuilder(stdOutBuilder))
             .WithStandardErrorPipe(PipeTarget.ToStringBuilder(stdErrBuilder));

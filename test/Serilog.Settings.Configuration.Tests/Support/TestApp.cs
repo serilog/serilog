@@ -42,6 +42,25 @@ public class TestApp : IAsyncLifetime
 
     public string GetExecutablePath(PublishMode publishMode) => _executables[publishMode].FullName;
 
+    public IReadOnlyDictionary<string, string?> EnvironmentVariables { get; } = GetEnvironmentVariables();
+
+    static Dictionary<string, string?> GetEnvironmentVariables()
+    {
+        var environmentVariables = new Dictionary<string, string?>();
+
+        // Support test runners where `DOTNET_ROOT` is undefined.
+        if (!IsDesktop && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DOTNET_ROOT")))
+        {
+            var dotnetRoot = Path.GetFullPath(Path.Combine(RuntimeEnvironment.GetRuntimeDirectory(), "..", "..", ".."));
+            if (Directory.Exists(Path.Combine(dotnetRoot, "host", "fxr")))
+            {
+                environmentVariables["DOTNET_ROOT"] = dotnetRoot;
+            }
+        }
+
+        return environmentVariables;
+    }
+
     async Task CreateTestAppAsync()
     {
         // It might be tempting to do restore -> build --no-restore -> publish --no-build (and parallelize over publish modes)
