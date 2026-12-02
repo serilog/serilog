@@ -1,8 +1,4 @@
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using System.Threading.Tasks;
 using Serilog.Core;
 using Serilog.Events;
 using Serilog.Parsing;
@@ -135,7 +131,7 @@ public class BackgroundWorkerSinkSpec
         // At least one of the preceding events should not have made it through
         var propagatedExcludingFinal =
             from e in _innerSink.Events
-            where !Object.ReferenceEquals(finalEvent, e)
+            where !ReferenceEquals(finalEvent, e)
             select e;
         Assert.InRange(2, 2 * 3 / 2 - 1, propagatedExcludingFinal.Count());
         // Final event should have made it through
@@ -192,7 +188,7 @@ public class BackgroundWorkerSinkSpec
                    .CreateLogger())
         {
             // Construction of BackgroundWorkerSink triggers StartMonitoring
-            var inspector = monitor.Inspector;
+            var inspector = monitor.Inspector!;
             Assert.Equal(bufferSize, inspector.BufferSize);
             Assert.Equal(0, inspector.Count);
             Assert.Equal(0, inspector.DroppedMessagesCount);

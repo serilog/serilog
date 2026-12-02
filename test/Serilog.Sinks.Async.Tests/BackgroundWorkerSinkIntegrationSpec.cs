@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Threading;
+﻿using System.Diagnostics;
 using Serilog.Events;
 using Serilog.Sinks.Async.Tests.Support;
 using Serilog.Core;
 using Xunit;
-using System.Linq;
 
 namespace Serilog.Sinks.Async.Tests;
 

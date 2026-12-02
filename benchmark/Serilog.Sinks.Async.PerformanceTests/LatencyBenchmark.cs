@@ -1,6 +1,4 @@
-﻿using System;
-using System.IO;
-using BenchmarkDotNet.Attributes;
+﻿using BenchmarkDotNet.Attributes;
 using Serilog.Core;
 using Serilog.Debugging;
 using Serilog.Events;
@@ -14,7 +12,7 @@ public class LatencyBenchmark
     readonly LogEvent _evt = new LogEvent(DateTimeOffset.Now, LogEventLevel.Information, null,
         new MessageTemplate(new[] {new TextToken("Hello")}), new LogEventProperty[0]);
 
-    Logger _syncLogger, _asyncLogger, _fileLogger, _asyncFileLogger;
+    Logger _syncLogger = null!, _asyncLogger = null!, _fileLogger = null!, _asyncFileLogger = null!;
 
     static LatencyBenchmark()
     {

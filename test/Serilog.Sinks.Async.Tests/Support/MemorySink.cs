@@ -1,8 +1,6 @@
 ﻿using Serilog.Events;
 using Serilog.Core;
 using System.Collections.Concurrent;
-using System;
-using System.Threading.Tasks;
 
 namespace Serilog.Sinks.Async.Tests.Support;
 

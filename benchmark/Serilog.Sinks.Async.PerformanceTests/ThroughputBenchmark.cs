@@ -1,5 +1,4 @@
-﻿using System;
-using BenchmarkDotNet.Attributes;
+﻿using BenchmarkDotNet.Attributes;
 using Serilog.Core;
 using Serilog.Events;
 using Serilog.Parsing;
@@ -14,7 +13,7 @@ public class ThroughputBenchmark
         new MessageTemplate(new[] {new TextToken("Hello")}), new LogEventProperty[0]);
 
     readonly SignallingSink _signal;
-    Logger _syncLogger, _asyncLogger;
+    Logger _syncLogger = null!, _asyncLogger = null!;
 
     public ThroughputBenchmark()
     {
