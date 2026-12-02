@@ -9,11 +9,12 @@ namespace Serilog.Sinks.Async.Tests;
 public static class BackgroundWorkerSinkIntegrationSpec
 {
     /// <summary>
-    ///     If <see cref="withDelay" />, then adds a 1sec delay before every fifth element created
+    /// If <see cref="withDelay" />, then adds a short delay before every fifth element created so that the
+    /// background worker can drain the queue.
     /// </summary>
     static void CreateAudits(ILogger logger, int count, bool withDelay)
     {
-        var delay = TimeSpan.FromMilliseconds(1000);
+        var delay = TimeSpan.FromMilliseconds(20);
         var sw = new Stopwatch();
         sw.Start();
         Debug.WriteLine("{0:h:mm:ss tt} Start: Writing {1} audits", DateTime.Now, count);
@@ -48,8 +49,7 @@ public static class BackgroundWorkerSinkIntegrationSpec
     {
         Debug.WriteLine("{0:h:mm:ss tt} Retrieving {1} events", DateTime.Now, count);
 
-        Loop.Retry(() => sink.Events, events => events != null && events.Count >= count, TimeSpan.FromSeconds(1),
-            TimeSpan.FromSeconds(30));
+        Loop.WaitUntil(() => sink.Events.Count >= count);
 
         return sink.Events.ToList();
     }

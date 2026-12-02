@@ -25,20 +25,20 @@ public class BackgroundWorkerSinkSpec
     }
 
     [Fact]
-    public async Task WhenEmitSingle_ThenRelaysToInnerSink()
+    public void WhenEmitSingle_ThenRelaysToInnerSink()
     {
         using var sink = CreateSinkWithDefaultOptions();
         var logEvent = CreateEvent();
 
         sink.Emit(logEvent);
 
-        await Task.Delay(TimeSpan.FromSeconds(3));
+        Loop.WaitUntil(() => _innerSink.Events.Count >= 1);
 
         Assert.Single(_innerSink.Events);
     }
 
     [Fact]
-    public async Task WhenInnerEmitThrows_ThenContinuesRelaysToInnerSink()
+    public void WhenInnerEmitThrows_ThenContinuesRelaysToInnerSink()
     {
         using var sink = CreateSinkWithDefaultOptions();
         _innerSink.ThrowAfterCollecting = true;
@@ -51,13 +51,13 @@ public class BackgroundWorkerSinkSpec
         };
         events.ForEach(e => sink.Emit(e));
 
-        await Task.Delay(TimeSpan.FromSeconds(3));
+        Loop.WaitUntil(() => _innerSink.Events.Count >= 3);
 
         Assert.Equal(3, _innerSink.Events.Count);
     }
 
     [Fact]
-    public async Task WhenEmitMultipleTimes_ThenRelaysToInnerSink()
+    public void WhenEmitMultipleTimes_ThenRelaysToInnerSink()
     {
         using var sink = CreateSinkWithDefaultOptions();
         var events = new List<LogEvent>
@@ -68,13 +68,13 @@ public class BackgroundWorkerSinkSpec
         };
         events.ForEach(e => { sink.Emit(e); });
 
-        await Task.Delay(TimeSpan.FromSeconds(3));
+        Loop.WaitUntil(() => _innerSink.Events.Count >= 3);
 
         Assert.Equal(3, _innerSink.Events.Count);
     }
 
     [Fact]
-    public async Task GivenDefaultConfig_WhenRequestsExceedCapacity_DoesNotBlock()
+    public void GivenDefaultConfig_WhenRequestsExceedCapacity_DoesNotBlock()
     {
         var batchTiming = Stopwatch.StartNew();
         using (var sink = new BackgroundWorkerSink(_logger, 1, false, null))
@@ -94,15 +94,13 @@ public class BackgroundWorkerSinkSpec
                 Assert.InRange(emissionTiming.ElapsedMilliseconds, 0, 200);
             }
 
-            // Allow at least one to propagate
-            await Task.Delay(TimeSpan.FromSeconds(1));
+            // Drops are counted synchronously by `Emit()`
             Assert.NotEqual(0, ((IAsyncLogEventSinkInspector)sink).DroppedMessagesCount);
         }
 
         // Sanity check the overall timing
         batchTiming.Stop();
-        // Need to add a significant fudge factor as AppVeyor build can result in `await` taking quite some time
-        Assert.InRange(batchTiming.ElapsedMilliseconds, 950, 2050);
+        Assert.InRange(batchTiming.ElapsedMilliseconds, 0, 5000);
     }
 
     [Fact]
@@ -120,27 +118,28 @@ public class BackgroundWorkerSinkSpec
             sink.Emit(CreateEvent());
         }
 
-        // Wait for the buffer and propagation to complete
-        await Task.Delay(TimeSpan.FromSeconds(1));
+        // Wait for the buffer to drain, so that the final event can't be dropped
+        // ReSharper disable once RedundantCast
+        Loop.WaitUntil(() => ((IAsyncLogEventSinkInspector)sink).Count == 0);
         // Now verify things are back to normal; emit an event...
         var finalEvent = CreateEvent();
         sink.Emit(finalEvent);
-        // ... give adequate time for it to be guaranteed to have percolated through
-        await Task.Delay(TimeSpan.FromSeconds(1));
+        // ... and wait for it to percolate through
+        Loop.WaitUntil(() => _innerSink.Events.Any(x => ReferenceEquals(finalEvent, x)));
 
-        // At least one of the preceding events should not have made it through
+        // At least one of the six preceding events should not have made it through
         var propagatedExcludingFinal =
             from e in _innerSink.Events
             where !ReferenceEquals(finalEvent, e)
             select e;
-        Assert.InRange(2, 2 * 3 / 2 - 1, propagatedExcludingFinal.Count());
+        Assert.InRange(propagatedExcludingFinal.Count(), 2, 5);
         // Final event should have made it through
         Assert.Contains(_innerSink.Events, x => ReferenceEquals(finalEvent, x));
         Assert.NotEqual(0, ((IAsyncLogEventSinkInspector)sink).DroppedMessagesCount);
     }
 
     [Fact]
-    public async Task GivenConfiguredToBlock_WhenQueueFilled_ThenBlocks()
+    public void GivenConfiguredToBlock_WhenQueueFilled_ThenBlocks()
     {
         using var sink = new BackgroundWorkerSink(_logger, 1, true, null);
         // Cause a delay when emitting to the inner sink, allowing us to fill the queue to capacity
@@ -169,7 +168,7 @@ public class BackgroundWorkerSinkSpec
             }
         });
 
-        await Task.Delay(TimeSpan.FromSeconds(2));
+        Loop.WaitUntil(() => _innerSink.Events.Count >= 3);
 
         // No events should be dropped
         Assert.Equal(3, _innerSink.Events.Count);
@@ -179,41 +178,47 @@ public class BackgroundWorkerSinkSpec
     [Fact]
     public void MonitorParameterAffordsSinkInspectorSuitableForHealthChecking()
     {
-        var collector = new MemorySink { DelayEmit = TimeSpan.FromSeconds(2) };
-        // 2 spaces in queue; 1 would make the second log entry eligible for dropping if consumer does not activate instantaneously
+        using var holdup = new ManualResetEventSlim(false);
+        var collector = new MemorySink { BlockEmit = holdup };
         var bufferSize = 2;
         var monitor = new DummyMonitor();
+        const string droppedMessage = "Something that will definitely get dropped";
         using (var logger = new LoggerConfiguration()
-                   .WriteTo.Async(w => w.Sink(collector), bufferSize: 2, monitor: monitor)
+                   .WriteTo.Async(w => w.Sink(collector), bufferSize: bufferSize, monitor: monitor)
                    .CreateLogger())
         {
-            // Construction of BackgroundWorkerSink triggers StartMonitoring
-            var inspector = monitor.Inspector!;
-            Assert.Equal(bufferSize, inspector.BufferSize);
-            Assert.Equal(0, inspector.Count);
-            Assert.Equal(0, inspector.DroppedMessagesCount);
-            logger.Information("Something to freeze the processing for 2s");
-            // Can be taken from queue either instantanously or be awaiting consumer to take
-            Assert.InRange(inspector.Count, 0, 1);
-            Assert.Equal(0, inspector.DroppedMessagesCount);
-            logger.Information("Something that will sit in the queue");
-            Assert.InRange(inspector.Count, 1, 2);
-            logger.Information(
-                "Something that will probably also sit in the queue (but could get dropped if first message has still not been picked up)");
-            Assert.InRange(inspector.Count, 1, 2);
-            logger.Information("Something that will get dropped unless we get preempted for 2s during our execution");
-            const string droppedMessage = "Something that will definitely get dropped";
-            logger.Information(droppedMessage);
-            Assert.InRange(inspector.Count, 1, 2);
-            // Unless we are put to sleep for a Rip Van Winkle period, either:
-            // a) the BackgroundWorker will be emitting the item [and incurring the 2s delay we established], leaving a single item in the buffer
-            // or b) neither will have been picked out of the buffer yet.
-            Assert.InRange(inspector.Count, 1, 2);
-            Assert.Equal(bufferSize, inspector.BufferSize);
-            Assert.DoesNotContain(collector.Events, x => x.MessageTemplate.Text == droppedMessage);
-            // Because messages wait 2 seconds, the only real way to get one into the buffer is with a debugger breakpoint or a sleep
-            Assert.InRange(collector.Events.Count, 0, 3);
+            try
+            {
+                // Construction of BackgroundWorkerSink triggers StartMonitoring
+                var inspector = monitor.Inspector!;
+                Assert.Equal(bufferSize, inspector.BufferSize);
+                Assert.Equal(0, inspector.Count);
+                Assert.Equal(0, inspector.DroppedMessagesCount);
+                logger.Information("Something to freeze the processing until the holdup is cleared");
+                // Wait for the worker to take the event and block on the holdup; from here on, the buffer
+                // can only fill
+                Loop.WaitUntil(() => inspector.Count == 0);
+                Assert.Equal(0, inspector.DroppedMessagesCount);
+                logger.Information("Something that will sit in the queue");
+                Assert.Equal(1, inspector.Count);
+                logger.Information("Something that will also sit in the queue");
+                Assert.Equal(2, inspector.Count);
+                logger.Information("Something that will get dropped");
+                logger.Information(droppedMessage);
+                Assert.Equal(2, inspector.Count);
+                Assert.Equal(2, inspector.DroppedMessagesCount);
+                Assert.Equal(bufferSize, inspector.BufferSize);
+                Assert.Empty(collector.Events);
+            }
+            finally
+            {
+                holdup.Set();
+            }
         }
+
+        // Dispose flushes the queue; only the events that were accepted should have made it through
+        Assert.Equal(3, collector.Events.Count);
+        Assert.DoesNotContain(collector.Events, x => x.MessageTemplate.Text == droppedMessage);
 
         // Dispose should trigger a StopMonitoring call
         Assert.Null(monitor.Inspector);

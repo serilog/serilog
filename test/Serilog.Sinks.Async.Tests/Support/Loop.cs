@@ -4,6 +4,22 @@ namespace Serilog.Sinks.Async.Tests.Support;
 
 public static class Loop
 {
+    static readonly TimeSpan PollInterval = TimeSpan.FromMilliseconds(10);
+
+    // Generous, because CI machines can be slow; polling returns as soon as the condition is met.
+    static readonly TimeSpan DefaultTimeout = TimeSpan.FromSeconds(30);
+
+    /// <summary>
+    ///     Polls <paramref name="condition" /> until it returns true. Throws <see cref="TimeoutException" /> if
+    ///     <paramref name="timeout" /> (default 30 seconds) is exceeded first.
+    /// </summary>
+    public static void WaitUntil(Func<bool> condition, TimeSpan? timeout = null)
+    {
+        var limit = timeout ?? DefaultTimeout;
+        if (!Retry(condition, satisfied => satisfied, PollInterval, limit).Result)
+            throw new TimeoutException($"The awaited condition was not met within {limit}.");
+    }
+
     /// <summary>
     ///     Repeats the specified <see cref="action" />, until the specified <see cref="until" /> returns true,
     ///     With a delay between retries of <see cref="retryInterval" />, or until the <see cref="timeout " /> is exceeded.
