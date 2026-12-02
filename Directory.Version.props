@@ -1,6 +1,0 @@
-<Project>
-  <PropertyGroup>
-    <!-- This must match the major and minor components of the referenced Microsoft.Extensions.Configuration package. -->
-    <VersionPrefix>11.0.0</VersionPrefix>
-  </PropertyGroup>
-</Project>
