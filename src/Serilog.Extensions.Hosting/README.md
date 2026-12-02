@@ -1,4 +1,4 @@
-# Serilog.Extensions.Hosting&nbsp;[![Build status](https://github.com/serilog/serilog-extensions-hosting/actions/workflows/publish.yml/badge.svg?branch=dev)](https://github.com/serilog/serilog-extensions-hosting/actions)&nbsp;[![NuGet Version](http://img.shields.io/nuget/v/Serilog.Extensions.Hosting.svg?style=flat)](https://www.nuget.org/packages/Serilog.Extensions.Hosting/) 
+# Serilog.Extensions.Hosting&nbsp;[![Build status](https://github.com/serilog/serilog/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/serilog/serilog/actions)&nbsp;[![NuGet Version](http://img.shields.io/nuget/v/Serilog.Extensions.Hosting.svg?style=flat)](https://www.nuget.org/packages/Serilog.Extensions.Hosting/) 
 
 Serilog logging for _Microsoft.Extensions.Hosting_. This package routes framework log messages through Serilog, so you can get information about the framework's internal operations written to the same Serilog sinks as your application events.
 
@@ -50,7 +50,7 @@ finally
 }
 ```
 
-**Finally**, clean up by removing the remaining `"Logging"` section from _appsettings.json_ files (this can be replaced with [Serilog configuration](https://github.com/serilog/serilog-settings-configuration) as shown in [this example](https://github.com/serilog/serilog-extensions-hosting/blob/dev/samples/SimpleServiceSample/Program.cs), if required)
+**Finally**, clean up by removing the remaining `"Logging"` section from _appsettings.json_ files (this can be replaced with [Serilog configuration](https://github.com/serilog/serilog/tree/main/src/Serilog.Settings.Configuration) as shown in [this example](https://github.com/serilog/serilog/blob/main/example/Serilog.Extensions.Hosting.SimpleServiceSample/Program.cs), if required)
 
 That's it! You will see log output like:
 
@@ -59,7 +59,7 @@ That's it! You will see log output like:
 [22:10:39 INF] The current time is: 12/05/2018 10:10:39 +00:00
 ```
 
-A more complete example, showing _appsettings.json_ configuration, can be found in [the sample project here](https://github.com/serilog/serilog-extensions-hosting/tree/dev/samples/SimpleServiceSample).
+A more complete example, showing _appsettings.json_ configuration, can be found in [the sample project here](https://github.com/serilog/serilog/tree/main/example/Serilog.Extensions.Hosting.SimpleServiceSample).
 
 ### Using the package
 
