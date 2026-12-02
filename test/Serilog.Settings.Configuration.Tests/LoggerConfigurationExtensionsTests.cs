@@ -57,7 +57,7 @@ public class LoggerConfigurationExtensionsTests
         var json = """
             {
                 "NotSerilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [{
                         "Name": "DummyWithConfiguration",
                         "Args": {}
@@ -91,7 +91,7 @@ public class LoggerConfigurationExtensionsTests
         var json = """
             {
                 "NotSerilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [{
                         "Name": "DummyWithConfiguration",
                         "Args": {}
@@ -118,7 +118,7 @@ public class LoggerConfigurationExtensionsTests
         var json = """
             {
                 "NotSerilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [{
                         "Name": "DummyWithOptionalConfiguration",
                         "Args": {}

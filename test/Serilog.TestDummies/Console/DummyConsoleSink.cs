@@ -1,4 +1,4 @@
-namespace TestDummies.Console;
+namespace Serilog.TestDummies.Console;
 
 public class DummyConsoleSink : ILogEventSink
 {

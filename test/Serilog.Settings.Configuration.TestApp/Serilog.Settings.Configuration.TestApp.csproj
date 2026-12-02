@@ -2,7 +2,11 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <AssemblyName>TestApp</AssemblyName>
     <TargetFramework>net48</TargetFramework>
+    <!-- The test fixture chooses the target framework through this property. A global `TargetFramework` property would also
+         apply to the restore of the referenced projects, which do not all have each of the targets tested. -->
+    <TargetFramework Condition=" '$(TestAppTargetFramework)' != '' ">$(TestAppTargetFramework)</TargetFramework>
     <DebugType>embedded</DebugType>
     <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
     <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
@@ -14,12 +18,8 @@
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
   </PropertyGroup>
 
-  <ItemGroup Condition="$(Configuration) == 'Debug'">
+  <ItemGroup>
     <ProjectReference Include="..\..\src\Serilog.Settings.Configuration\Serilog.Settings.Configuration.csproj" />
-  </ItemGroup>
-
-  <ItemGroup Condition="$(Configuration) == 'Release'">
-    <PackageReference Include="Serilog.Settings.Configuration" Version="[0.0.0-IntegrationTest.0]" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,4 +1,4 @@
-# Serilog.Settings.Configuration [![Build status](https://github.com/serilog/serilog-settings-configuration/actions/workflows/publish.yml/badge.svg?branch=dev)](https://github.com/serilog/serilog-settings-configuration/actions/workflows/publish.yml)&nbsp;[![NuGet Version](http://img.shields.io/nuget/v/Serilog.Settings.Configuration.svg?style=flat)](https://www.nuget.org/packages/Serilog.Settings.Configuration/)
+# Serilog.Settings.Configuration [![Build status](https://github.com/serilog/serilog/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/serilog/serilog/actions)&nbsp;[![NuGet Version](http://img.shields.io/nuget/v/Serilog.Settings.Configuration.svg?style=flat)](https://www.nuget.org/packages/Serilog.Settings.Configuration/)
 
 A Serilog settings provider that reads from [Microsoft.Extensions.Configuration](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-3.1) sources, including .NET Core's `appsettings.json` file.
 
@@ -48,7 +48,7 @@ static void Main(string[] args)
 
 This example relies on the _[Microsoft.Extensions.Configuration.Json](https://www.nuget.org/packages/Microsoft.Extensions.Configuration.Json/)_, _[Serilog.Sinks.Console](https://github.com/serilog/serilog-sinks-console)_, _[Serilog.Sinks.File](https://github.com/serilog/serilog-sinks-file)_, _[Serilog.Enrichers.Environment](https://github.com/serilog/serilog-enrichers-environment)_ and _[Serilog.Enrichers.Thread](https://github.com/serilog/serilog-enrichers-thread)_ packages also being installed.
 
-For a more sophisticated example go to the [sample](sample/Sample) folder.
+For a more sophisticated example go to the [sample](https://github.com/serilog/serilog/tree/main/example/Serilog.Settings.Configuration.Sample) folder.
 
 ## Syntax description
 
@@ -245,7 +245,7 @@ This section defines a static list of key-value pairs that will enrich log event
 
 ### Filter section
 
-This section defines filters that will be applied to log events. It is especially useful in combination with _[Serilog.Expressions](https://github.com/serilog/serilog-expressions)_ (or legacy _[Serilog.Filters.Expressions](https://github.com/serilog/serilog-filters-expressions)_) package so you can write expression in text form:
+This section defines filters that will be applied to log events. It is especially useful in combination with _[Serilog.Expressions](https://github.com/serilog/serilog/tree/main/src/Serilog.Expressions)_ (or legacy _[Serilog.Filters.Expressions](https://github.com/serilog/serilog-filters-expressions)_) package so you can write expression in text form:
 
 ```yaml
 "Filter": [{
@@ -293,7 +293,7 @@ ILoggingFilterSwitch filterSwitch = filterSwitches["filterSwitch"];
 
 ### Nested configuration sections
 
-Some Serilog packages require a reference to a logger configuration object. The sample program in this project illustrates this with the following entry configuring the _[Serilog.Sinks.Async](https://github.com/serilog/serilog-sinks-async)_ package to wrap the _[Serilog.Sinks.File](https://github.com/serilog/serilog-sinks-file)_ package. The `configure` parameter references the File sink configuration:
+Some Serilog packages require a reference to a logger configuration object. The sample program in this project illustrates this with the following entry configuring the _[Serilog.Sinks.Async](https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.Async)_ package to wrap the _[Serilog.Sinks.File](https://github.com/serilog/serilog-sinks-file)_ package. The `configure` parameter references the File sink configuration:
 
 ```yaml
 "WriteTo:Async": {
@@ -313,7 +313,7 @@ Some Serilog packages require a reference to a logger configuration object. The 
 },
 ```
 
-The same nested pattern applies to wrapping sinks such as `Conditional` (from _[Serilog.Expressions](https://github.com/serilog/serilog-expressions)_), `FallbackChain`, and `Fallible` — see the [sample `appsettings.json`](sample/Sample/appsettings.json) for working examples.
+The same nested pattern applies to wrapping sinks such as `Conditional` (from _[Serilog.Expressions](https://github.com/serilog/serilog/tree/main/src/Serilog.Expressions)_), `FallbackChain`, and `Fallible` — see the [sample `appsettings.json`](https://github.com/serilog/serilog/blob/main/example/Serilog.Settings.Configuration.Sample/appsettings.json) for working examples.
 
 ### Destructuring
 
@@ -391,7 +391,7 @@ Since version 7.0.0, conversion will use the invariant culture (`CultureInfo.Inv
 
 ### Static member support
 
-Static member access can be used for passing to the configuration argument via [special](https://github.com/serilog/serilog-settings-configuration/blob/dev/test/Serilog.Settings.Configuration.Tests/StringArgumentValueTests.cs#L35) syntax:
+Static member access can be used for passing to the configuration argument via [special](https://github.com/serilog/serilog/blob/main/test/Serilog.Settings.Configuration.Tests/StringArgumentValueTests.cs#L35) syntax:
 
 ```yaml
 {

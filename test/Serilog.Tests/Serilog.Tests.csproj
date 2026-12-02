@@ -10,7 +10,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Serilog\Serilog.csproj" />
-    <ProjectReference Include="..\TestDummies\TestDummies.csproj" />
+    <ProjectReference Include="..\Serilog.TestDummies\Serilog.TestDummies.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -87,7 +87,7 @@ public class ConfigurationSettingsTests
     [InlineData("extended syntax", """
     {
         "Serilog": {
-            "Using": ["TestDummies"],
+            "Using": ["Serilog.Settings.Configuration.TestDummies"],
             "WriteTo": [
                 { "Name": "DummyConsole"},
                 { "Name": "DummyWithLevelSwitch"},
@@ -98,7 +98,7 @@ public class ConfigurationSettingsTests
     [InlineData("simplified syntax", """
     {
         "Serilog": {
-            "Using": ["TestDummies"],
+            "Using": ["Serilog.Settings.Configuration.TestDummies"],
             "WriteTo": ["DummyConsole", "DummyWithLevelSwitch" ]
         }
     }
@@ -126,7 +126,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": ["DummyConsole"]
                 }
             }
@@ -155,7 +155,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": ["DummyConsoleInternal"]
                 }
             }
@@ -187,7 +187,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": ["DummyConsolePublicInInternal"]
                 }
             }
@@ -219,7 +219,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": ["DummyConsoleInternalInInternal"]
                 }
             }
@@ -250,7 +250,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [{
                         "Name": "DummyRollingFile",
                         "Args": {"pathFormat" : "C:\\"}
@@ -278,7 +278,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "AuditTo": [{
                         "Name": "DummyRollingFile",
                         "Args": {"pathFormat" : "C:\\"}
@@ -306,7 +306,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "AuditTo": [{
                         "Name": "Logger",
                         "Args": {
@@ -412,7 +412,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [{
                         "Name": "DummyConsole",
                         "Args": {"theme" : "Serilog.Settings.Configuration.Tests.Support.CustomConsoleTheme, Serilog.Settings.Configuration.Tests"}
@@ -437,10 +437,10 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [{
                         "Name": "DummyConsole",
-                        "Args": {"theme" : "TestDummies.Console.Themes.ConsoleThemes::Theme1, TestDummies"}
+                        "Args": {"theme" : "TestDummies.Console.Themes.ConsoleThemes::Theme1, Serilog.Settings.Configuration.TestDummies"}
                     }]
                 }
             }
@@ -587,7 +587,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "LevelSwitches": {"$switch1" : "Information" },
                     "MinimumLevel" : {
                         "ControlledBy" : "$switch1"
@@ -626,7 +626,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "LevelSwitches": {"$switch1" : "Information" },
                     "MinimumLevel" : {
                         "ControlledBy" : "$switch1"
@@ -654,7 +654,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "LevelSwitches": {"$specificSwitch" : "Warning" },
                     "MinimumLevel" : {
                         "Default" : "Debug",
@@ -709,7 +709,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [{
                         "Name": "DummyWithConfiguration",
                         "Args": {}
@@ -736,7 +736,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [{
                         "Name": "DummyWithOptionalConfiguration",
                         "Args": {}
@@ -763,7 +763,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [{
                         "Name": "DummyWithConfigSection",
                         "Args": {"configurationSection" : { "foo" : "bar" } }
@@ -790,7 +790,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [{
                         "Name": "DummyRollingFile",
                         "Args": {"pathFormat" : "C:\\",
@@ -817,7 +817,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [{
                         "Name": "DummyRollingFile",
                         "Args": {"pathFormat" : "C:\\",
@@ -856,7 +856,7 @@ public class ConfigurationSettingsTests
             var json = """
             {
                 "Serilog": {
-                    "Using": [ "TestDummies" ],
+                    "Using": [ "Serilog.Settings.Configuration.TestDummies" ],
                     "Destructure": [{
                         "Name": "DummyNumbers",
                         "Args": {
@@ -891,7 +891,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": [ "TestDummies" ],
+                    "Using": [ "Serilog.Settings.Configuration.TestDummies" ],
                     "Destructure": [{
                         "Name": "DummyArrayOfType",
                         "Args": {
@@ -935,7 +935,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [{
                         "Name": "DummyRollingFile",
                         "Args": {"pathFormat" : "C:\\",
@@ -963,7 +963,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [{
                         "Name": "DummyRollingFile",
                         "Args": {"PATHFORMAT" : "C:\\"}
@@ -990,7 +990,7 @@ public class ConfigurationSettingsTests
         var json = """
         {
             "Serilog": {
-                "Using": ["TestDummies"],
+                "Using": ["Serilog.Settings.Configuration.TestDummies"],
                 "WriteTo": [{
                     "Name": "Logger",
                     "Args": {
@@ -1025,7 +1025,7 @@ public class ConfigurationSettingsTests
         var json = """
         {
             "Serilog": {
-                "Using": ["TestDummies"],
+                "Using": ["Serilog.Settings.Configuration.TestDummies"],
                 "LevelSwitches": {"$switch1" : "Warning" },
                 "MinimumLevel" : {
                         "ControlledBy" : "$switch1"
@@ -1063,7 +1063,7 @@ public class ConfigurationSettingsTests
         var jsonDiscreteValue = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [{
                         "Name": "DummyRollingFile",
                         "Args": {"pathFormat" : "C:\\"}
@@ -1076,7 +1076,7 @@ public class ConfigurationSettingsTests
         var jsonComplexValue = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [{
                         "Name": "DummyRollingFile",
                         "Args": {"pathFormat" : { "foo" : "bar" } }
@@ -1198,7 +1198,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "Destructure": [
                     {
                         "Name": "WithDummyHardCodedString",
@@ -1279,7 +1279,7 @@ public class ConfigurationSettingsTests
         var json = $$"""
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [
                     {
                         "Name": "Sink",
@@ -1307,7 +1307,7 @@ public class ConfigurationSettingsTests
         var json = $$"""
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [
                     {
                         "Name": "Sink",
@@ -1337,7 +1337,7 @@ public class ConfigurationSettingsTests
         var json = $$"""
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "LevelSwitches": {"$switch1": "Warning" },
                     "WriteTo": [
                     {
@@ -1368,7 +1368,7 @@ public class ConfigurationSettingsTests
         var json = $$"""
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "AuditTo": [
                     {
                         "Name": "Sink",
@@ -1396,7 +1396,7 @@ public class ConfigurationSettingsTests
         var json = $$"""
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "AuditTo": [
                     {
                         "Name": "Sink",
@@ -1426,7 +1426,7 @@ public class ConfigurationSettingsTests
         var json = $$"""
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "LevelSwitches": {"$switch1": "Warning" },
                     "AuditTo": [
                     {
@@ -1459,7 +1459,7 @@ public class ConfigurationSettingsTests
         var json = $$"""
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "Enrich": [
                     {
                         "Name": "With",
@@ -1490,7 +1490,7 @@ public class ConfigurationSettingsTests
         var json = $$"""
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "Filter": [
                     {
                         "Name": "With",
@@ -1583,7 +1583,7 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [{
                         "Name": "FallbackChain",
                         "Args": {
@@ -1591,7 +1591,7 @@ public class ConfigurationSettingsTests
                                 "Name": "Sink",
                                 "Args": {
                                     "sink": {
-                                        "type": "TestDummies.DummyFailingSink, TestDummies"
+                                        "type": "TestDummies.DummyFailingSink, Serilog.Settings.Configuration.TestDummies"
                                     }
                                 }
                             }],
@@ -1624,20 +1624,20 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [{
                         "Name": "FallbackChain",
                         "Args": {
                             "configureSink": [{
                                 "Name": "Sink",
                                 "Args": {
-                                    "sink": { "type": "TestDummies.DummyFailingSink, TestDummies" }
+                                    "sink": { "type": "TestDummies.DummyFailingSink, Serilog.Settings.Configuration.TestDummies" }
                                 }
                             }],
                             "configureFallback": [{
                                 "Name": "Sink",
                                 "Args": {
-                                    "sink": { "type": "TestDummies.DummyFailingSink, TestDummies" }
+                                    "sink": { "type": "TestDummies.DummyFailingSink, Serilog.Settings.Configuration.TestDummies" }
                                 }
                             }],
                             "configureSubsequentFallbacks": [
@@ -1671,18 +1671,18 @@ public class ConfigurationSettingsTests
         var json = """
             {
                 "Serilog": {
-                    "Using": ["TestDummies"],
+                    "Using": ["Serilog.Settings.Configuration.TestDummies"],
                     "WriteTo": [{
                         "Name": "Fallible",
                         "Args": {
                             "configureSink": [{
                                 "Name": "Sink",
                                 "Args": {
-                                    "sink": { "type": "TestDummies.DummyFailingSink, TestDummies" }
+                                    "sink": { "type": "TestDummies.DummyFailingSink, Serilog.Settings.Configuration.TestDummies" }
                                 }
                             }],
                             "failureListener": {
-                                "type": "TestDummies.DummyFailureListener, TestDummies"
+                                "type": "TestDummies.DummyFailureListener, Serilog.Settings.Configuration.TestDummies"
                             }
                         }
                     }]

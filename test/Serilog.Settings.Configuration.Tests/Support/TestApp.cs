@@ -3,7 +3,6 @@ using System.Runtime.InteropServices;
 using System.Text;
 using CliWrap;
 using CliWrap.Exceptions;
-using Polly;
 using Xunit.Abstractions;
 using Xunit.Sdk;
 using static Serilog.Settings.Configuration.Tests.Support.PublishModeExtensions;
@@ -14,14 +13,16 @@ public class TestApp : IAsyncLifetime
 {
     readonly IMessageSink _messageSink;
     readonly DirectoryInfo _workingDirectory;
+    readonly DirectoryInfo _artifactsDirectory;
     readonly Dictionary<PublishMode, FileInfo> _executables;
 
     public TestApp(IMessageSink messageSink)
     {
         _messageSink = messageSink;
-        _workingDirectory = GetDirectory("test", $"TestApp-{TargetFramework}");
+        _workingDirectory = GetDirectory("test", $"Serilog.Settings.Configuration.TestApp-{TargetFramework}");
         _workingDirectory.Create();
-        foreach (var file in GetDirectory("test", "TestApp").EnumerateFiles())
+        _artifactsDirectory = _workingDirectory.SubDirectory("artifacts");
+        foreach (var file in GetDirectory("test", "Serilog.Settings.Configuration.TestApp").EnumerateFiles())
         {
             file.CopyTo(_workingDirectory.File(file.Name).FullName, overwrite: true);
         }
@@ -30,10 +31,7 @@ public class TestApp : IAsyncLifetime
 
     async Task IAsyncLifetime.InitializeAsync()
     {
-        // Retry 3 times because pack / restore / publish may try to access the same files across different target frameworks and fail with System.IO.IOException:
-        // The process cannot access the file [Serilog.Settings.Configuration.deps.json or Serilog.Settings.Configuration.dll] because it is being used by another process.
-        var retryPolicy = Policy.Handle<CommandExecutionException>().RetryAsync(3);
-        await retryPolicy.ExecuteAsync(CreateTestAppAsync);
+        await CreateTestAppAsync();
     }
 
     Task IAsyncLifetime.DisposeAsync()
@@ -46,11 +44,15 @@ public class TestApp : IAsyncLifetime
 
     async Task CreateTestAppAsync()
     {
-        // It might be tempting to do pack -> restore -> build --no-restore -> publish --no-build (and parallelize over publish modes)
+        // It might be tempting to do restore -> build --no-restore -> publish --no-build (and parallelize over publish modes)
         // But this would fail because of https://github.com/dotnet/sdk/issues/17526 and probably because of other unforeseen bugs
         // preventing from running multiple `dotnet publish` commands with different parameters.
 
-        await PackAsync();
+        // The test app references Serilog.Settings.Configuration, and through it Serilog, as projects. Everything is restored and
+        // built under an artifacts path inside the working directory, so that `bin` and `obj` under `src` are left exactly as the
+        // main build produced them: `Build.ps1` packs those outputs with `--no-build` once the tests have run. It also means that
+        // the test runs for different target frameworks never write to the same files.
+
         await RestoreAsync();
         foreach (var publishMode in GetPublishModes())
         {
@@ -58,27 +60,13 @@ public class TestApp : IAsyncLifetime
         }
     }
 
-    async Task PackAsync()
-    {
-        var projectFile = GetFile("src", "Serilog.Settings.Configuration", "Serilog.Settings.Configuration.csproj");
-        var packArgs = new[] {
-            "pack", projectFile.FullName,
-            "--configuration", "Release",
-            "--output", _workingDirectory.FullName,
-            "-p:Version=0.0.0-IntegrationTest.0",
-        };
-        await RunDotnetAsync(_workingDirectory, packArgs);
-    }
-
     async Task RestoreAsync()
     {
-        // Can't use "--source . --source https://api.nuget.org/v3/index.json" because of https://github.com/dotnet/sdk/issues/27202 => a nuget.config file is used instead.
-        // It also has the benefit of using settings _only_ from the specified config file, ignoring the global nuget.config where package source mapping could interfere with the local source.
         var restoreArgs = new[] {
             "restore",
-            "--configfile", "nuget.config",
+            "--artifacts-path", _artifactsDirectory.FullName,
             "-p:Configuration=Release",
-            $"-p:TargetFramework={TargetFramework}",
+            $"-p:TestAppTargetFramework={TargetFramework}",
         };
         await RunDotnetAsync(_workingDirectory, restoreArgs);
     }
@@ -96,8 +84,9 @@ public class TestApp : IAsyncLifetime
             "publish",
             "--no-restore",
             "--configuration", "Release",
+            "--artifacts-path", _artifactsDirectory.FullName,
             "--output", outputDirectory.FullName,
-            $"-p:TargetFramework={TargetFramework}"
+            $"-p:TestAppTargetFramework={TargetFramework}"
         };
         var autoGenerateBindingRedirects = $"-p:AutoGenerateBindingRedirects={publishMode is PublishMode.Standard}";
         var publishSingleFile = $"-p:PublishSingleFile={publishMode is PublishMode.SingleFile or PublishMode.SelfContained}";
@@ -156,8 +145,6 @@ public class TestApp : IAsyncLifetime
     }
 
     static DirectoryInfo GetDirectory(params string[] paths) => new(GetFullPath(paths));
-
-    static FileInfo GetFile(params string[] paths) => new(GetFullPath(paths));
 
     static string GetFullPath(params string[] paths) => Path.GetFullPath(Path.Combine(new[] { GetThisDirectory(), "..", "..", ".." }.Concat(paths).ToArray()));
 

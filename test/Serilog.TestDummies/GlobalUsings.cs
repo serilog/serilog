@@ -4,5 +4,5 @@ global using Serilog.Configuration;
 global using Serilog.Core;
 global using Serilog.Events;
 global using Serilog.Formatting;
-global using TestDummies.Console;
-global using TestDummies.Console.Themes;
+global using Serilog.TestDummies.Console;
+global using Serilog.TestDummies.Console.Themes;

@@ -24,9 +24,9 @@ public class DllScanningAssemblyFinderTests
         DirectoryInfo GetOrCreateDirectory(string name)
             => Directory.Exists(name) ? new DirectoryInfo(name) : Directory.CreateDirectory(name);
 
-        File.Copy("TestDummies.dll", $"{BinDir1}/customSink1.dll", true);
-        File.Copy("TestDummies.dll", $"{BinDir2}/customSink2.dll", true);
-        File.Copy("TestDummies.dll", $"{BinDir3}/thirdpartydependency.dll", true);
+        File.Copy("Serilog.Settings.Configuration.TestDummies.dll", $"{BinDir1}/customSink1.dll", true);
+        File.Copy("Serilog.Settings.Configuration.TestDummies.dll", $"{BinDir2}/customSink2.dll", true);
+        File.Copy("Serilog.Settings.Configuration.TestDummies.dll", $"{BinDir3}/thirdpartydependency.dll", true);
 
         var ad = AppDomain.CreateDomain("serilog", null,
             new AppDomainSetup

@@ -1,4 +1,4 @@
-namespace TestDummies;
+namespace Serilog.TestDummies;
 
 public class DummyWithLevelSwitchSink : ILogEventSink
 {

@@ -1,4 +1,4 @@
-namespace TestDummies.Console.Themes;
+namespace Serilog.TestDummies.Console.Themes;
 
 public abstract class ConsoleTheme
 {

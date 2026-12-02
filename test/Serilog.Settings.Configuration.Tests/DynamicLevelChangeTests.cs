@@ -13,7 +13,7 @@ public class DynamicLevelChangeTests
     const string DefaultConfig = """
         {
             "Serilog": {
-                "Using": [ "TestDummies" ],
+                "Using": [ "Serilog.Settings.Configuration.TestDummies" ],
                 "MinimumLevel": {
                     "Default": "Information",
                     "Override": {

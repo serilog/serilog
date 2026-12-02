@@ -1075,7 +1075,7 @@ public class ObjectArgumentValueTests
         const string json = """
             {
                 "Ctor": {
-                    "type": "Serilog.Settings.Configuration.Tests.Support.GenericClass`1[[TestDummies.DummyLoggerConfigurationExtensions+Binding, TestDummies]], Serilog.Settings.Configuration.Tests",
+                    "type": "Serilog.Settings.Configuration.Tests.Support.GenericClass`1[[TestDummies.DummyLoggerConfigurationExtensions+Binding, Serilog.Settings.Configuration.TestDummies]], Serilog.Settings.Configuration.Tests",
                     "value": { "foo" : "bar" }
                 }
             }

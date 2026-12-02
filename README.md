@@ -12,6 +12,7 @@ here.
 | [Serilog](src/Serilog/README.md) | [`src/Serilog`](src/Serilog) | [![NuGet Version](https://img.shields.io/nuget/v/Serilog.svg?style=flat)](https://www.nuget.org/packages/Serilog/) |
 | [Serilog.Expressions](src/Serilog.Expressions/README.md) | [`src/Serilog.Expressions`](src/Serilog.Expressions) | [![NuGet Version](https://img.shields.io/nuget/v/Serilog.Expressions.svg?style=flat)](https://www.nuget.org/packages/Serilog.Expressions/) |
 | [Serilog.Formatting.Compact](src/Serilog.Formatting.Compact/README.md) | [`src/Serilog.Formatting.Compact`](src/Serilog.Formatting.Compact) | [![NuGet Version](https://img.shields.io/nuget/v/Serilog.Formatting.Compact.svg?style=flat)](https://www.nuget.org/packages/Serilog.Formatting.Compact/) |
+| [Serilog.Settings.Configuration](src/Serilog.Settings.Configuration/README.md) | [`src/Serilog.Settings.Configuration`](src/Serilog.Settings.Configuration) | [![NuGet Version](https://img.shields.io/nuget/v/Serilog.Settings.Configuration.svg?style=flat)](https://www.nuget.org/packages/Serilog.Settings.Configuration/) |
 | [Serilog.Sinks.Async](src/Serilog.Sinks.Async/README.md) | [`src/Serilog.Sinks.Async`](src/Serilog.Sinks.Async) | [![NuGet Version](https://img.shields.io/nuget/v/Serilog.Sinks.Async.svg?style=flat)](https://www.nuget.org/packages/Serilog.Sinks.Async/) |
 
 _Serilog is copyright &copy; Serilog Contributors - Provided under the [Apache License, Version 2.0](https://apache.org/licenses/LICENSE-2.0.html). Needle and thread logo a derivative of work by [Kenneth Appiah](https://www.kensets.com/)._
