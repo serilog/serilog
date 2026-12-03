@@ -175,7 +175,7 @@ public class SettingValueConversionsTests
     [InlineData("Random.Namespace.ClassWithStaticAccessors::InterfaceProperty, Serilog.Tests", typeof(IAmAnInterface))]
     // good full type name, but missing or wrong assembly
     [InlineData("Serilog.Tests.Support.ClassWithStaticAccessors::InterfaceProperty", typeof(IAmAnInterface))]
-    [InlineData("Serilog.Tests.Support.ClassWithStaticAccessors::InterfaceProperty, TestDummies", typeof(IAmAnInterface))]
+    [InlineData("Serilog.Tests.Support.ClassWithStaticAccessors::InterfaceProperty, Serilog.TestDummies", typeof(IAmAnInterface))]
     public void StaticAccessorOnUnknownTypeThrowsTypeLoadException(string input, Type targetType)
     {
         Assert.Throws<TypeLoadException>(() =>

@@ -352,7 +352,7 @@ public class KeyValuePairSettingsTests
         var settings = new Dictionary<string, string>
         {
             ["using:TestDummies"] = typeof(DummyLoggerConfigurationExtensions).Assembly.FullName!,
-            ["write-to:DummyConsole.theme"] = "TestDummies.Console.Themes.ConsoleThemes::Theme1, TestDummies"
+            ["write-to:DummyConsole.theme"] = "Serilog.TestDummies.Console.Themes.ConsoleThemes::Theme1, Serilog.TestDummies"
         };
 
         DummyConsoleSink.Theme = null;
