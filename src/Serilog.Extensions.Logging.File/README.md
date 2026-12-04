@@ -1,4 +1,4 @@
-# Serilog.Extensions.Logging.File&nbsp;[![Build status](https://github.com/serilog/serilog-extensions-logging-file/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/serilog/serilog-extensions-logging-file/actions)&nbsp;[![NuGet Version](http://img.shields.io/nuget/v/Serilog.Extensions.Logging.File.svg?style=flat)](https://www.nuget.org/packages/Serilog.Extensions.Logging.File/)
+# Serilog.Extensions.Logging.File&nbsp;[![Build status](https://github.com/serilog/serilog/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/serilog/serilog/actions)&nbsp;[![NuGet Version](http://img.shields.io/nuget/v/Serilog.Extensions.Logging.File.svg?style=flat)](https://www.nuget.org/packages/Serilog.Extensions.Logging.File/)
 
 This package makes it a one-liner - `loggingBuilder.AddFile()` - to configure top-quality file logging for ASP.NET Core apps.
 
@@ -11,18 +11,18 @@ This package makes it a one-liner - `loggingBuilder.AddFile()` - to configure to
 
 You can get started quickly with this package, and later migrate to the full Serilog API if you need more sophisticated log file configuration.
 
-### Versioning
+**Versioning:** This package tracks the versioning and target framework support of its
+[_Serilog.Extensions.Logging_](https://nuget.org/packages/Serilog.Extensions.Logging) and [_Microsoft.Extensions.Logging_](https://nuget.org/packages/Microsoft.Extensions.Logging) dependencies. Most users should choose the version of _Serilog.Extensions.Logging.File_ that matches
+their application's target framework. I.e. if you're targeting .NET 11.x, choose an 11.x version of _Serilog.Extensions.Logging.File_, and so on.
 
-This package tracks the version of ASP.NET Core that it targets. If you're using 9.x.x of ASP.NET Core, use 9.x.x of _Serilog.Extensions.Logging.File_, and so on.
-
-> If the version you're using doesn't have a corresponding _Serilog.Extensions.Logging.File_ release, target v3.x of this package.
+> If the version you're targeting doesn't have a corresponding _Serilog.Extensions.Logging.File_ release, use v3.x of this package.
 
 ### Getting started
 
 **1.** Add [the NuGet package](https://nuget.org/packages/serilog.extensions.logging.file) as a dependency of your project either with the package manager or directly to the CSPROJ file:
 
 ```xml
-<PackageReference Include="Serilog.Extensions.Logging.File" Version="9.0.0" />
+<PackageReference Include="Serilog.Extensions.Logging.File" Version="11.0.0" />
 ```
 
 **2.** In your `Program` class, configure logging on the host builder, and call `AddFile()` on the provided `ILoggingBuilder`:
@@ -162,14 +162,14 @@ In addition to the properties shown above, the `"Logging"` configuration support
 
 ### Using the full Serilog API
 
-This package is opinionated, providing the most common/recommended options supported by Serilog. For more sophisticated configuration, using Serilog directly is recommended. See the instructions in [Serilog.AspNetCore](https://github.com/serilog/serilog-aspnetcore) to get started.
+This package is opinionated, providing the most common/recommended options supported by Serilog. For more sophisticated configuration, using Serilog directly is recommended. See the instructions in [Serilog.AspNetCore](https://github.com/serilog/serilog/tree/main/src/Serilog.AspNetCore) to get started.
 
 The following packages are used to provide `loggingBuilder.AddFile()`:
 
- * [Serilog](https://github.com/serilog/serilog) - the core logging pipeline
- * [Serilog.Formatting.Compact](https://github.com/serilog/serilog-formatting-compact) - JSON event formatting
- * [Serilog.Extensions.Logging](https://github.com/serilog/serilog-extensions-logging) - ASP.NET Core integration
- * [Serilog.Sinks.Async](https://github.com/serilog/serilog-sinks-async) - wrapper to perform log writes asynchronously
- * [Serilog.Sinks.RollingFile](https://github.com/serilog/serilog-sinks-rollingfile) - rolling file output
+ * [Serilog](https://github.com/serilog/serilog/tree/main/src/Serilog) - the core logging pipeline
+ * [Serilog.Formatting.Compact](https://github.com/serilog/serilog/tree/main/src/Serilog.Formatting.Compact) - JSON event formatting
+ * [Serilog.Extensions.Logging](https://github.com/serilog/serilog/tree/main/src/Serilog.Extensions.Logging) - ASP.NET Core integration
+ * [Serilog.Sinks.Async](https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.Async) - wrapper to perform log writes asynchronously
+ * [Serilog.Sinks.File](https://github.com/serilog/serilog-sinks-file) - rolling file output
 
 If you decide to switch to the full Serilog API and need help, please drop into the [Gitter channel](https://gitter.im/serilog/serilog) or post your question on [Stack Overflow](http://stackoverflow.com/questions/tagged/serilog).

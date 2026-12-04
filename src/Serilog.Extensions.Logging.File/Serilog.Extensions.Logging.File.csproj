@@ -1,36 +1,32 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <Description>Add file logging to ASP.NET Core apps with one line of code.</Description>
     <Authors>Serilog Contributors</Authors>
-    <TargetFrameworks>netstandard2.0;netstandard2.1;net8.0;net9.0</TargetFrameworks>
+    <!-- These must match the target frameworks of Serilog.Extensions.Logging. -->
+    <TargetFrameworks>net462;netstandard2.0;netstandard2.1;net10.0;net11.0</TargetFrameworks>
     <PackageTags>asp.net;core;logging;file</PackageTags>
-    <PackageIcon>serilog-extension-nuget.png</PackageIcon>
-    <PackageLicenseFile>LICENSE</PackageLicenseFile>
-    <PackageProjectUrl>https://github.com/serilog/serilog-extensions-logging-file</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/serilog/serilog-extensions-logging-file</RepositoryUrl>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageProjectUrl>https://github.com/serilog/serilog/tree/main/src/Serilog.Extensions.Logging.File</PackageProjectUrl>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <RootNamespace />
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include="../../assets/serilog-extension-nuget.png" Visible="false" Pack="true" PackagePath="" />
-    <None Include="../../LICENSE" Visible="false" Pack="true" PackagePath="" />
-    <None Include="../../README.md" Visible="false" Pack="true" PackagePath="" />
-  </ItemGroup>
-  
-  <ItemGroup>
-    <!-- This dependency tracks the major and minor versions of this package. -->
-    <PackageReference Include="Serilog.Extensions.Logging" Version="9.0.0-*" />
-    <PackageReference Include="Microsoft.Extensions.Configuration" Version="9.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="9.0.0" />
+    <None Include="..\..\assets\icon.png" Pack="true" Visible="false" PackagePath="" />
+    <None Include="README.md" Pack="true" Visible="false" PackagePath="" />
+    <ProjectReference Include="..\Serilog\Serilog.csproj" />
+    <ProjectReference Include="..\Serilog.Formatting.Compact\Serilog.Formatting.Compact.csproj" />
+    <ProjectReference Include="..\Serilog.Sinks.Async\Serilog.Sinks.Async.csproj" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Serilog" Version="4.2.0-*" />
-    <PackageReference Include="Serilog.Sinks.Async" Version="2.1.0" />
-    <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
-    <PackageReference Include="Serilog.Formatting.Compact" Version="3.0.0" />
+    <!-- The versions of all references in this group must match the major and minor components of the version in Version.props. -->
+    <ProjectReference Include="..\Serilog.Extensions.Logging\Serilog.Extensions.Logging.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.0" />
   </ItemGroup>
 
 </Project>
