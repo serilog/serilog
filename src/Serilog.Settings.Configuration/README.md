@@ -46,7 +46,7 @@ static void Main(string[] args)
 }
 ```
 
-This example relies on the _[Microsoft.Extensions.Configuration.Json](https://www.nuget.org/packages/Microsoft.Extensions.Configuration.Json/)_, _[Serilog.Sinks.Console](https://github.com/serilog/serilog-sinks-console)_, _[Serilog.Sinks.File](https://github.com/serilog/serilog-sinks-file)_, _[Serilog.Enrichers.Environment](https://github.com/serilog/serilog-enrichers-environment)_ and _[Serilog.Enrichers.Thread](https://github.com/serilog/serilog-enrichers-thread)_ packages also being installed.
+This example relies on the _[Microsoft.Extensions.Configuration.Json](https://www.nuget.org/packages/Microsoft.Extensions.Configuration.Json/)_, _[Serilog.Sinks.Console](https://github.com/serilog/serilog-sinks-console)_, _[Serilog.Sinks.File](https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.File)_, _[Serilog.Enrichers.Environment](https://github.com/serilog/serilog-enrichers-environment)_ and _[Serilog.Enrichers.Thread](https://github.com/serilog/serilog-enrichers-thread)_ packages also being installed.
 
 For a more sophisticated example go to the [sample](https://github.com/serilog/serilog/tree/main/example/Serilog.Settings.Configuration.Sample) folder.
 
@@ -293,7 +293,7 @@ ILoggingFilterSwitch filterSwitch = filterSwitches["filterSwitch"];
 
 ### Nested configuration sections
 
-Some Serilog packages require a reference to a logger configuration object. The sample program in this project illustrates this with the following entry configuring the _[Serilog.Sinks.Async](https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.Async)_ package to wrap the _[Serilog.Sinks.File](https://github.com/serilog/serilog-sinks-file)_ package. The `configure` parameter references the File sink configuration:
+Some Serilog packages require a reference to a logger configuration object. The sample program in this project illustrates this with the following entry configuring the _[Serilog.Sinks.Async](https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.Async)_ package to wrap the _[Serilog.Sinks.File](https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.File)_ package. The `configure` parameter references the File sink configuration:
 
 ```yaml
 "WriteTo:Async": {

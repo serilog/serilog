@@ -170,6 +170,6 @@ The following packages are used to provide `loggingBuilder.AddFile()`:
  * [Serilog.Formatting.Compact](https://github.com/serilog/serilog/tree/main/src/Serilog.Formatting.Compact) - JSON event formatting
  * [Serilog.Extensions.Logging](https://github.com/serilog/serilog/tree/main/src/Serilog.Extensions.Logging) - ASP.NET Core integration
  * [Serilog.Sinks.Async](https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.Async) - wrapper to perform log writes asynchronously
- * [Serilog.Sinks.File](https://github.com/serilog/serilog-sinks-file) - rolling file output
+ * [Serilog.Sinks.File](https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.File) - rolling file output
 
 If you decide to switch to the full Serilog API and need help, please drop into the [Gitter channel](https://gitter.im/serilog/serilog) or post your question on [Stack Overflow](http://stackoverflow.com/questions/tagged/serilog).

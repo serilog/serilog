@@ -129,7 +129,7 @@ In XML and JSON configuration formats, environment variables can be used in sett
 
 ### JSON `appsettings.json` configuration
 
-To use the file sink with _Microsoft.Extensions.Configuration_, for example with ASP.NET Core or .NET Core, use the [Serilog.Settings.Configuration](https://github.com/serilog/serilog-settings-configuration) package. First install that package if you have not already done so:
+To use the file sink with _Microsoft.Extensions.Configuration_, for example with ASP.NET Core or .NET Core, use the [Serilog.Settings.Configuration](https://github.com/serilog/serilog/tree/main/src/Serilog.Settings.Configuration) package. First install that package if you have not already done so:
 
 ```powershell
 Install-Package Serilog.Settings.Configuration
@@ -180,7 +180,7 @@ The default format above corresponds to an output template like:
 
 ##### JSON event formatting
 
-To write events to the file in an alternative format such as [JSON](https://github.com/serilog/serilog-formatting-compact), pass an `ITextFormatter` as the first argument:
+To write events to the file in an alternative format such as [JSON](https://github.com/serilog/serilog/tree/main/src/Serilog.Formatting.Compact), pass an `ITextFormatter` as the first argument:
 
 ```csharp
     // Install-Package Serilog.Formatting.Compact

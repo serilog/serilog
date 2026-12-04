@@ -18,7 +18,7 @@ Install from [NuGet](https://nuget.org/packages/Serilog.Formatting.Compact):
 dotnet add package Serilog.Formatting.Compact
 ```
 
-The formatter is used in conjunction with sinks that accept `ITextFormatter`. For example, the [file](https://github.com/serilog/serilog-sinks-file) sink:
+The formatter is used in conjunction with sinks that accept `ITextFormatter`. For example, the [file](https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.File) sink:
 
 ```csharp
 Log.Logger = new LoggerConfiguration()

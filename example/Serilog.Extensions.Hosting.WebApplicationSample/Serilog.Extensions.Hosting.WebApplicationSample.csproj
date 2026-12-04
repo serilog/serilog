@@ -8,11 +8,11 @@
     <ItemGroup>
       <ProjectReference Include="..\..\src\Serilog.Extensions.Hosting\Serilog.Extensions.Hosting.csproj" />
       <ProjectReference Include="..\..\src\Serilog.Settings.Configuration\Serilog.Settings.Configuration.csproj" />
+      <ProjectReference Include="..\..\src\Serilog.Sinks.File\Serilog.Sinks.File.csproj" />
     </ItemGroup>
 
     <ItemGroup>
       <PackageReference Include="serilog.sinks.console" Version="6.1.1" />
-      <PackageReference Include="serilog.sinks.file" Version="7.0.0" />
     </ItemGroup>
 
 </Project>

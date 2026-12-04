@@ -38,7 +38,7 @@ in the package. To check expression syntax without throwing, see the
 
 #### An `appSettings.json` JSON configuration example
 
-In [`appSettings.json` configuration](https://github.com/serilog/serilog-settings-configuration)
+In [`appSettings.json` configuration](https://github.com/serilog/serilog/tree/main/src/Serilog.Settings.Configuration)
 this is written as:
 
 ```json
@@ -109,7 +109,7 @@ Templates support customizable color themes when used with the `Console` sink:
 
 ![Screenshot showing colored terminal output](https://raw.githubusercontent.com/serilog/serilog/main/assets/serilog-expressions-screenshot.png)
 
-Newline-delimited JSON (for example, replicating the [CLEF format](https://github.com/serilog/serilog-formatting-compact)) can be generated
+Newline-delimited JSON (for example, replicating the [CLEF format](https://github.com/serilog/serilog/tree/main/src/Serilog.Formatting.Compact)) can be generated
 using object literals:
 
 ```csharp

@@ -14,7 +14,7 @@
 
 namespace Serilog.Expressions;
 
-// See https://github.com/serilog/serilog-formatting-compact#reified-properties
+// See https://github.com/serilog/serilog/tree/main/src/Serilog.Formatting.Compact#reified-properties
 static class BuiltInProperty
 {
     public const string Exception = "x";
