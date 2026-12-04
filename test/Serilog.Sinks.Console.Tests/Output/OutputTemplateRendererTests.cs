@@ -1,8 +1,5 @@
-﻿using System;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Globalization;
-using System.IO;
-using System.Linq;
 using Serilog.Events;
 using Serilog.Parsing;
 using Serilog.Sinks.Console.Tests.Support;

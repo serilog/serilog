@@ -4,7 +4,7 @@ Serilog is a diagnostic logging library for .NET applications. It is easy to set
 
 [![Serilog](https://raw.githubusercontent.com/serilog/serilog.github.io/master/images/serilog-180px.png)](https://serilog.net)
 
-Like many other libraries for .NET, Serilog provides diagnostic logging to [files](https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.File), the [console](https://github.com/serilog/serilog-sinks-console), and [many other outputs](https://github.com/serilog/serilog/wiki/Provided-Sinks).
+Like many other libraries for .NET, Serilog provides diagnostic logging to [files](https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.File), the [console](https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.Console), and [many other outputs](https://github.com/serilog/serilog/wiki/Provided-Sinks).
 
 ```csharp
 using var log = new LoggerConfiguration()

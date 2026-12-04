@@ -13,7 +13,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0-*" />
     <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.0-*" />
-    <PackageReference Include="Serilog.Sinks.Console" Version="6.0.0" />
+    <ProjectReference Include="..\..\src\Serilog.Sinks.Console\Serilog.Sinks.Console.csproj" />
   </ItemGroup>
 
 </Project>

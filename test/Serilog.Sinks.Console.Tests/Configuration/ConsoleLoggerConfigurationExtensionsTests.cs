@@ -1,7 +1,4 @@
-﻿using System;
-using System.IO;
-using System.Linq;
-using Xunit;
+﻿using Xunit;
 using Serilog.Sinks.SystemConsole.Themes;
 
 namespace Serilog.Sinks.Console.Tests.Configuration;

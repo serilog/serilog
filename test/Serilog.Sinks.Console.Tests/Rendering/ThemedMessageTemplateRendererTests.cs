@@ -1,10 +1,7 @@
 ﻿using Serilog.Sinks.SystemConsole.Formatting;
 using Serilog.Sinks.SystemConsole.Rendering;
 using Serilog.Sinks.SystemConsole.Themes;
-using System;
 using System.Globalization;
-using System.IO;
-using System.Linq;
 using System.Text;
 using Xunit;
 

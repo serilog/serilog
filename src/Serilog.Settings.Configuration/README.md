@@ -46,7 +46,7 @@ static void Main(string[] args)
 }
 ```
 
-This example relies on the _[Microsoft.Extensions.Configuration.Json](https://www.nuget.org/packages/Microsoft.Extensions.Configuration.Json/)_, _[Serilog.Sinks.Console](https://github.com/serilog/serilog-sinks-console)_, _[Serilog.Sinks.File](https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.File)_, _[Serilog.Enrichers.Environment](https://github.com/serilog/serilog-enrichers-environment)_ and _[Serilog.Enrichers.Thread](https://github.com/serilog/serilog-enrichers-thread)_ packages also being installed.
+This example relies on the [Microsoft.Extensions.Configuration.Json](https://www.nuget.org/packages/Microsoft.Extensions.Configuration.Json/)_, _[Serilog.Sinks.Console](https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.Console)_, _[Serilog.Sinks.File](https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.File)_, _[Serilog.Enrichers.Environment](https://github.com/serilog/serilog-enrichers-environment)_ and _[Serilog.Enrichers.Thread](https://github.com/serilog/serilog-enrichers-thread) packages also being installed.
 
 For a more sophisticated example go to the [sample](https://github.com/serilog/serilog/tree/main/example/Serilog.Settings.Configuration.Sample) folder.
 
