@@ -1,6 +1,0 @@
-<Project>
-  <PropertyGroup>
-    <!-- This must track the version of the targeted Serilog.Extensions.Logging package. -->
-    <VersionPrefix>9.0.0</VersionPrefix>
-  </PropertyGroup>
-</Project>
