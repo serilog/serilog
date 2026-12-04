@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Tests target .NET Framework 4.6.2 plus the latest RTM of .NET Framework -->
+    <TargetFrameworks Condition=" '$(OS)' == 'Windows_NT'">net48;net462</TargetFrameworks>
+    <!-- All (Microsoft-) supported .NET RTMs are tested -->
+    <TargetFrameworks>$(TargetFrameworks);net11.0;net10.0;net9.0;net8.0</TargetFrameworks>
+    <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
+    <!-- Shouldly finds `Approval/Serilog.Sinks.Console.approved.txt` through the source paths in the PDB. -->
+    <DeterministicSourcePaths>false</DeterministicSourcePaths>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Serilog.Sinks.Console\Serilog.Sinks.Console.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.10.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.1" PrivateAssets="all" />
+    <PackageReference Include="xunit" Version="2.8.1" />
+    <PackageReference Include="System.ValueTuple" Version="4.5.0" Condition=" '$(TargetFramework)' == 'net462' " />
+    <PackageReference Include="Shouldly" Version="4.1.0" />
+    <!-- The API approval test runs on the latest .NET target only. When a later .NET TFM is added above, move this
+         condition and the `#if NET11_0` in `Approval/ApiApprovalTests.cs` to it, and re-approve
+         `Approval/Serilog.Sinks.Console.approved.txt` if the generated API differs. -->
+    <PackageReference Include="PublicApiGenerator" Version="11.0.0" Condition=" '$(TargetFramework)' == 'net11.0' " />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Support\TracingConsoleTheme.cs" />
+  </ItemGroup>
+
+</Project>

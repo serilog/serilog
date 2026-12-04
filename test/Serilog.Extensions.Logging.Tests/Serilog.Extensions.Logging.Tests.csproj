@@ -3,6 +3,8 @@
   <PropertyGroup>
     <TargetFrameworks Condition=" '$(OS)' == 'Windows_NT'">net48</TargetFrameworks>
     <TargetFrameworks>$(TargetFrameworks);net10.0;net11.0</TargetFrameworks>
+    <!-- Shouldly finds `Serilog.Extensions.Logging.approved.txt` through the source paths in the PDB. -->
+    <DeterministicSourcePaths>false</DeterministicSourcePaths>
   </PropertyGroup>
 
   <PropertyGroup Condition=" '$(TargetFramework)' == 'net48' ">
@@ -18,6 +20,9 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="all" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="Shouldly" Version="4.3.0" />
+    <!-- The API approval test runs on the latest .NET target only. When a later .NET TFM is added above, move the
+         `#if NET11_0` in `ApiApprovalTests.cs` to it, and re-approve `Serilog.Extensions.Logging.approved.txt`
+         if the generated API differs. -->
     <PackageReference Include="PublicApiGenerator" Version="11.5.0" />
   </ItemGroup>
 

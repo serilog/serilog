@@ -1,4 +1,4 @@
-#if NET7_0
+#if NET11_0
 
 using PublicApiGenerator;
 using Shouldly;

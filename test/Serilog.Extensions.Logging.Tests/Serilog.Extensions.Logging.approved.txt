@@ -5,14 +5,14 @@ namespace Serilog.Extensions.Logging
         public static Microsoft.Extensions.Logging.LogLevel ToExtensionsLevel(Serilog.Events.LogEventLevel logEventLevel) { }
         public static Serilog.Events.LogEventLevel ToSerilogLevel(Microsoft.Extensions.Logging.LogLevel logLevel) { }
     }
-    public class LoggerProviderCollection : System.IDisposable
+    public sealed class LoggerProviderCollection : System.IDisposable
     {
         public LoggerProviderCollection() { }
         public System.Collections.Generic.IEnumerable<Microsoft.Extensions.Logging.ILoggerProvider> Providers { get; }
         public void AddProvider(Microsoft.Extensions.Logging.ILoggerProvider provider) { }
         public void Dispose() { }
     }
-    public class SerilogLoggerFactory : Microsoft.Extensions.Logging.ILoggerFactory, System.IDisposable
+    public sealed class SerilogLoggerFactory : Microsoft.Extensions.Logging.ILoggerFactory, System.IDisposable
     {
         public SerilogLoggerFactory(Serilog.ILogger? logger = null, bool dispose = false, Serilog.Extensions.Logging.LoggerProviderCollection? providerCollection = null) { }
         public void AddProvider(Microsoft.Extensions.Logging.ILoggerProvider provider) { }
@@ -20,13 +20,15 @@ namespace Serilog.Extensions.Logging
         public void Dispose() { }
     }
     [Microsoft.Extensions.Logging.ProviderAlias("Serilog")]
-    public class SerilogLoggerProvider : Microsoft.Extensions.Logging.ILoggerProvider, Serilog.Core.ILogEventEnricher, System.IDisposable
+    public sealed class SerilogLoggerProvider : Microsoft.Extensions.Logging.ILoggerProvider, Microsoft.Extensions.Logging.ISupportExternalScope, Serilog.Core.ILogEventEnricher, System.IAsyncDisposable, System.IDisposable
     {
         public SerilogLoggerProvider(Serilog.ILogger? logger = null, bool dispose = false) { }
         public System.IDisposable BeginScope<T>(T state) { }
         public Microsoft.Extensions.Logging.ILogger CreateLogger(string name) { }
         public void Dispose() { }
+        public System.Threading.Tasks.ValueTask DisposeAsync() { }
         public void Enrich(Serilog.Events.LogEvent logEvent, Serilog.Core.ILogEventPropertyFactory propertyFactory) { }
+        public void SetScopeProvider(Microsoft.Extensions.Logging.IExternalScopeProvider scopeProvider) { }
     }
 }
 namespace Serilog

@@ -21,9 +21,10 @@
   <ItemGroup>
     <ProjectReference Include="..\Serilog\Serilog.csproj" />
     <ProjectReference Include="..\Serilog.Formatting.Compact\Serilog.Formatting.Compact.csproj" />
-    <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
+    <ProjectReference Include="..\Serilog.Sinks.Console\Serilog.Sinks.Console.csproj" />
+    <!-- Convert this to a `ProjectReference` for the 12.0.0 release. -->
     <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
-    <PackageReference Include="Serilog.Sinks.Debug" Version="3.0.0" />
+    <ProjectReference Include="..\Serilog.Sinks.Debug\Serilog.Sinks.Debug.csproj" />
   </ItemGroup>
 
   <ItemGroup>

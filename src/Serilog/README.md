@@ -4,7 +4,7 @@ Serilog is a diagnostic logging library for .NET applications. It is easy to set
 
 [![Serilog](https://raw.githubusercontent.com/serilog/serilog.github.io/master/images/serilog-180px.png)](https://serilog.net)
 
-Like many other libraries for .NET, Serilog provides diagnostic logging to [files](https://github.com/serilog/serilog-sinks-file), the [console](https://github.com/serilog/serilog-sinks-console), and [many other outputs](https://github.com/serilog/serilog/wiki/Provided-Sinks).
+Like many other libraries for .NET, Serilog provides diagnostic logging to [files](https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.File), the [console](https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.Console), and [many other outputs](https://github.com/serilog/serilog/wiki/Provided-Sinks).
 
 ```csharp
 using var log = new LoggerConfiguration()
@@ -28,7 +28,7 @@ Serilog uses [message templates](https://messagetemplates.org), a simple DSL tha
 
 The example above records two properties, `Position` and `Elapsed`, in the log event. The `@` operator in front of `Position` tells Serilog to _serialize_ the object passed in, rather than convert it using `ToString()`. Serilog's deep and rich support for structured event data opens up a huge range of diagnostic possibilities not available when using traditional loggers.
 
-Rendered into [JSON format](https://github.com/serilog/serilog-formatting-compact) for example, these properties appear alongside the timestamp, level, and message like:
+Rendered into [JSON format](https://github.com/serilog/serilog/tree/main/src/Serilog.Formatting.Compact) for example, these properties appear alongside the timestamp, level, and message like:
 
 ```json
 {"Position": {"Latitude": 25, "Longitude": 134}, "Elapsed": 34}
@@ -48,10 +48,10 @@ Supporting structured data doesn't mean giving up text: when Serilog writes even
 
  * **Community-backed and actively developed**
  * Format-based logging API with familiar [levels](https://github.com/serilog/serilog/wiki/Configuration-Basics#minimum-level) like `Debug`, `Information`, `Warning`, `Error`, and so-on
- * Discoverable C# configuration syntax and optional [XML](https://github.com/serilog/serilog-settings-appsettings) or [JSON](https://github.com/serilog/serilog-settings-configuration) configuration support
+ * Discoverable C# configuration syntax and optional [XML](https://github.com/serilog/serilog-settings-appsettings) or [JSON](https://github.com/serilog/serilog/tree/main/src/Serilog.Settings.Configuration) configuration support
  * Efficient when enabled, extremely low overhead when a logging level is switched off
  * Mature [OpenTelemetry Protocol (OTLP)](https://github.com/serilog/serilog-sinks-opentelemetry) support
- * Best-in-class .NET Core support, including [rich integration with ASP.NET Core](https://github.com/serilog/serilog-aspnetcore)
+ * Best-in-class .NET Core support, including [rich integration with ASP.NET Core](https://github.com/serilog/serilog/tree/main/src/Serilog.AspNetCore)
  * A [comprehensive range of sinks](https://github.com/serilog/serilog/wiki/Provided-Sinks), including files, the console, on-premises and cloud-based log servers, databases, and message queues
  * Sophisticated [enrichment](https://github.com/serilog/serilog/wiki/Enrichment) of log events with contextual information, including scoped (`LogContext`) properties, thread and process identifiers, and domain-specific correlation ids such as `HttpRequestId`
  * Zero-shared-state `Logger` objects, with an optional global static `Log` class

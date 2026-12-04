@@ -18,11 +18,11 @@
     </PackageReference>
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="BenchmarkDotNet" Version="0.14.0" />
-    <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="../../src/Serilog.Sinks.Async/Serilog.Sinks.Async.csproj" />
+    <ProjectReference Include="../../src/Serilog.Sinks.File/Serilog.Sinks.File.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,6 +1,6 @@
 # Serilog.Sinks.Async [![Build status](https://github.com/serilog/serilog/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/serilog/serilog/actions) [![NuGet](https://img.shields.io/nuget/v/Serilog.Sinks.Async.svg)](https://www.nuget.org/packages/Serilog.Sinks.Async)
 
-An asynchronous wrapper for other [Serilog](https://serilog.net) sinks. Use this sink to reduce the overhead of logging calls by delegating work to a background thread. This is especially suited to non-batching sinks like the [File](https://github.com/serilog/serilog-sinks-file) and [RollingFile](https://github.com/serilog/serilog-sinks-rollingfile) sinks that may be affected by I/O bottlenecks.
+An asynchronous wrapper for other [Serilog](https://serilog.net) sinks. Use this sink to reduce the overhead of logging calls by delegating work to a background thread. This is especially suited to non-batching sinks like the [File](https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.File) and [RollingFile](https://github.com/serilog/serilog-sinks-rollingfile) sinks that may be affected by I/O bottlenecks.
 
 **Note:** many of the network-based sinks (_CouchDB_, _Elasticsearch_, _MongoDB_, _Seq_, _Splunk_...) already perform asynchronous batching natively and do not benefit from this wrapper.
 
@@ -82,7 +82,7 @@ When the buffer size limit is reached, the default behavior is to drop any furth
 
 ### XML `<appSettings>` and JSON configuration
 
-Using [Serilog.Settings.Configuration](https://github.com/serilog/serilog-settings-configuration) JSON:
+Using [Serilog.Settings.Configuration](https://github.com/serilog/serilog/tree/main/src/Serilog.Settings.Configuration) JSON:
 
 ```json
 {
