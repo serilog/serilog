@@ -11,8 +11,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using System.Collections.Generic;
-
 namespace Serilog.Sinks.Email;
 
 class EmailMessage(string from, IEnumerable<string> to, string subject, string body, bool isBodyHtml)
