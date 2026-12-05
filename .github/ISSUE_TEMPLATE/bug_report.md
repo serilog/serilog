@@ -7,12 +7,19 @@ assignees: ''
 
 ---
 
-The Serilog maintainers want you to have a great experience using Serilog, and will happily track down and resolve bugs. We all have limited time, though, so please think through all of the factors that might be involved and include as much useful information as possible 😊.
-
-ℹ If the problem is caused by a sink or other extension package, please track down the correct repository for that package and create the report there: this tracker is for the packages under [`src/`](https://github.com/serilog/serilog/tree/main/src) in this repository only.
+> This issue tracker is for the packages under [`src/`](https://github.com/serilog/serilog/tree/main/src) in this repository only.
+>
+> Please report any possible vulnerabilities using the Security tab in the repository header.
+>
+> Do not submit bug reports without describing their impact on your own usage. Impact information is used when triaging bugs, and those affecting only hypothetical use cases may be closed without action.
+>
+> If an issue is important to you, prefer writing the issue report by hand. Issue reports take substantial time to read and understand. While the Serilog maintainers want you to have a great experience using Serilog, time constraints mean that we'll generally close reports that don't nail down _Description_ and _Impact_ in a handful of clear sentences.
 
 **Description**
 What's going wrong?
+
+**Impact**
+How does this affect your personal project, or a project of the company you are working for?
 
 **Reproduction**
 Please provide code samples showing how you're configuring and calling Serilog to produce the behavior.
