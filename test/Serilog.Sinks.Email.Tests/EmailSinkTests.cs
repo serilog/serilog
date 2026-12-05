@@ -2,10 +2,6 @@
 using Serilog.Events;
 using Serilog.Formatting.Display;
 using Serilog.Parsing;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Serilog.Configuration;
 using Serilog.Sinks.Email.Tests.Support;
 using Xunit;
@@ -91,13 +87,15 @@ public class EmailSinkTests
 
         var emailSink = CreateDefaultEmailSink(emailConnectionInfo, transport);
 
+        // ReSharper disable once NotResolvedInText
+        var exception = new ArgumentOutOfRangeException("parameter1", "Message of the exception");
+
         await emailSink.EmitBatchAsync(new[]
         {
             new LogEvent(
                 DateTimeOffset.Now,
                 LogEventLevel.Error,
-                // ReSharper disable once NotResolvedInText
-                new ArgumentOutOfRangeException("parameter1", "Message of the exception"),
+                exception,
                 new MessageTemplate("Subject",
                     new MessageTemplateToken[]
                     {
@@ -111,8 +109,7 @@ public class EmailSinkTests
 
         Assert.Equal("[Error] A multiline" + Environment.NewLine
                                            + "Message" + Environment.NewLine
-                                           + "System.ArgumentOutOfRangeException: Message of the exception"
-                                           + " (Parameter 'parameter1')"
+                                           + "System.ArgumentOutOfRangeException: " + exception.Message
                                            + Environment.NewLine + "", actual.Body);
         Assert.Equal("[Error] A message", actual.Subject);
         Assert.Equal("from@localhost.local", actual.From);
