@@ -4,25 +4,11 @@ using Serilog.Events;
 using Serilog.Sinks.File.Tests.Support;
 using Serilog.Configuration;
 using Serilog.Core;
-using Serilog.Debugging;
-using Xunit.Abstractions;
 
 namespace Serilog.Sinks.File.Tests;
 
-public class RollingFileSinkTests : IDisposable
+public class RollingFileSinkTests
 {
-    readonly ITestOutputHelper _testOutputHelper;
-
-    public RollingFileSinkTests(ITestOutputHelper testOutputHelper)
-    {
-        _testOutputHelper = testOutputHelper;
-    }
-
-    public void Dispose()
-    {
-        SelfLog.Disable();
-    }
-
     [Fact]
     public void LogEventsAreEmittedToTheFileNamedAccordingToTheEventTimestamp()
     {
@@ -211,7 +197,6 @@ public class RollingFileSinkTests : IDisposable
             e4 = Some.InformationEvent(e1.Timestamp.AddMinutes(31));
         LogEvent[] logEvents = new[] { e1, e2, e3, e4 };
 
-        SelfLog.Enable(_testOutputHelper.WriteLine);
         foreach (var logEvent in logEvents)
         {
             Clock.SetTestDateTimeNow(logEvent.Timestamp.DateTime);
@@ -248,7 +233,6 @@ public class RollingFileSinkTests : IDisposable
             e4 = Some.InformationEvent(e1.Timestamp.AddMinutes(31));
         LogEvent[] logEvents = new[] { e1, e2, e3, e4 };
 
-        SelfLog.Enable(_testOutputHelper.WriteLine);
         foreach (var logEvent in logEvents)
         {
             Clock.SetTestDateTimeNow(logEvent.Timestamp.DateTime);
