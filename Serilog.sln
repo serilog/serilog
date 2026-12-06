@@ -135,7 +135,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Serilog.Sinks.Email.Tests",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Serilog.Sinks.Email.TestHarness", "test\Serilog.Sinks.Email.TestHarness\Serilog.Sinks.Email.TestHarness.csproj", "{9D768413-1632-4E9B-9828-2A788271467D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AotTestApp", "example\AotTestApp\AotTestApp.csproj", "{1792BE07-45DF-42D4-BD7C-0857E884F33F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Serilog.AotTestApp", "example\Serilog.AotTestApp\Serilog.AotTestApp.csproj", "{1792BE07-45DF-42D4-BD7C-0857E884F33F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
