@@ -22,5 +22,6 @@ here.
 | [Serilog.Sinks.Debug](src/Serilog.Sinks.Debug/README.md) | [`src/Serilog.Sinks.Debug`](src/Serilog.Sinks.Debug) | [![NuGet Version](https://img.shields.io/nuget/v/Serilog.Sinks.Debug.svg?style=flat)](https://www.nuget.org/packages/Serilog.Sinks.Debug/) |
 | [Serilog.Sinks.Email](src/Serilog.Sinks.Email/README.md) | [`src/Serilog.Sinks.Email`](src/Serilog.Sinks.Email) | [![NuGet Version](https://img.shields.io/nuget/v/Serilog.Sinks.Email.svg?style=flat)](https://www.nuget.org/packages/Serilog.Sinks.Email/) |
 | [Serilog.Sinks.File](src/Serilog.Sinks.File/README.md) | [`src/Serilog.Sinks.File`](src/Serilog.Sinks.File) | [![NuGet Version](https://img.shields.io/nuget/v/Serilog.Sinks.File.svg?style=flat)](https://www.nuget.org/packages/Serilog.Sinks.File/) |
+| [Serilog.Sinks.Map](src/Serilog.Sinks.Map/README.md) | [`src/Serilog.Sinks.Map`](src/Serilog.Sinks.Map) | [![NuGet Version](https://img.shields.io/nuget/v/Serilog.Sinks.Map.svg?style=flat)](https://www.nuget.org/packages/Serilog.Sinks.Map/) |
 
 _Serilog is copyright &copy; Serilog Contributors - Provided under the [Apache License, Version 2.0](https://apache.org/licenses/LICENSE-2.0.html). Needle and thread logo a derivative of work by [Kenneth Appiah](https://www.kensets.com/)._

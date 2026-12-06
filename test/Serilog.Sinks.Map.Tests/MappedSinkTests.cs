@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using Serilog.Events;
+﻿using Serilog.Events;
 using Serilog.Sinks.Map.Tests.Support;
 using Xunit;
 
@@ -13,7 +12,7 @@ public class MappedSinkTests
         var a = Some.LogEvent("Hello, {Name}!", "Alice");
         var b = Some.LogEvent("Hello, {Name}!", "Bob");
 
-        var received = new List<(string, LogEvent)>();
+        var received = new List<(string?, LogEvent)>();
 
         var log = new LoggerConfiguration()
             .WriteTo.Map("Name", (name, wt) => wt.Sink(new DelegatingSink(e => received.Add((name, e)))))
@@ -157,9 +156,9 @@ public class MappedSinkTests
     [Fact]
     public void NullReferenceTypeKeysAreSupported()
     {
-        var a = Some.LogEvent("Hello, {Name}!", new object[] { null });
+        var a = Some.LogEvent("Hello, {Name}!", new object?[] { null });
 
-        var received = new List<(string, LogEvent)>();
+        var received = new List<(string?, LogEvent)>();
 
         var log = new LoggerConfiguration()
             .WriteTo.Map("Name", (name, wt) => wt.Sink(new DelegatingSink(e => received.Add((name, e)))))
@@ -176,7 +175,7 @@ public class MappedSinkTests
     {
         var a = Some.LogEvent("Hello, {Name}!", 123_456);
 
-        var received = new List<(string, LogEvent)>();
+        var received = new List<(string?, LogEvent)>();
 
         var log = new LoggerConfiguration()
             .WriteTo.Map("Name", (name, wt) => wt.Sink(new DelegatingSink(e => received.Add((name, e)))))
@@ -243,7 +242,7 @@ public class MappedSinkTests
     [Fact]
     public void DefaultKeyIsUsedWhenNullValueIsAttachedToLogEvent()
     {
-        var a = Some.LogEvent("Hello, {Name}!", (object)null);
+        var a = Some.LogEvent("Hello, {Name}!", (object?)null);
 
         var received = new List<(string, LogEvent)>();
 
@@ -260,7 +259,7 @@ public class MappedSinkTests
     [Fact]
     public void DefaultKeyIsUsedWhenGenericNullValueIsAttachedToLogEvent()
     {
-        var a = Some.LogEvent("Hello, {Name}!", (object)null);
+        var a = Some.LogEvent("Hello, {Name}!", (object?)null);
 
         var received = new List<(string, LogEvent)>();
 
@@ -273,7 +272,7 @@ public class MappedSinkTests
         Assert.Single(received);
         Assert.Equal("anonymous", received[0].Item1);
     }
-        
+
     [Fact]
     public void SinksAreDisposedWithMapSinkDispose()
     {

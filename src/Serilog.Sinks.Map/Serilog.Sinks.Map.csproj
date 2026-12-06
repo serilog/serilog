@@ -2,7 +2,6 @@
 
     <PropertyGroup>
         <Description>A Serilog sink wrapper that dispatches events based on a property value.</Description>
-        <VersionPrefix>2.0.1</VersionPrefix>
         <RootNamespace>Serilog</RootNamespace>
         <Authors>Serilog Contributors</Authors>
         <Copyright>Copyright © Serilog Contributors</Copyright>
@@ -11,33 +10,23 @@
         <!-- Policy is to trim TFM-specific builds to `netstandard2.0`, `net6.0`,
         all active LTS versions, and optionally the latest RTM version, when releasing new
         major Serilog versions. -->
-        <TargetFrameworks>$(TargetFrameworks);net8.0;net6.0;netstandard2.0</TargetFrameworks>
-        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-        <GenerateDocumentationFile>true</GenerateDocumentationFile>
-        <AssemblyOriginatorKeyFile>../../assets/Serilog.snk</AssemblyOriginatorKeyFile>
-        <SignAssembly>true</SignAssembly>
-        <PublicSign Condition=" '$(OS)' != 'Windows_NT' ">true</PublicSign>
+        <TargetFrameworks>$(TargetFrameworks);net10.0;net9.0;net8.0;net6.0;netstandard2.0</TargetFrameworks>
         <PackageTags>serilog</PackageTags>
         <PackageIcon>icon.png</PackageIcon>
         <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-        <PackageProjectUrl>https://github.com/serilog/serilog-sinks-map</PackageProjectUrl>
+        <PackageProjectUrl>https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.Map</PackageProjectUrl>
         <GenerateAssemblyVersionAttribute>true</GenerateAssemblyVersionAttribute>
-        <LangVersion>latest</LangVersion>
-        <ImplicitUsings>enable</ImplicitUsings>
         <PackageReadmeFile>README.md</PackageReadmeFile>
-        <Nullable>enable</Nullable>
-        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
-        <IncludeSymbols>true</IncludeSymbols>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Serilog" Version="4.0.0"/>
+        <ProjectReference Include="..\Serilog\Serilog.csproj" />
         <PackageReference Include="Nullable" Version="1.3.1" PrivateAssets="all" />
     </ItemGroup>
 
     <ItemGroup>
         <None Include="..\..\assets\icon.png" Pack="true" Visible="false" PackagePath=""/>
-        <None Include="..\..\README.md" Pack="true" Visible="false" PackagePath=""/>
+        <None Include="README.md" Pack="true" Visible="false" PackagePath=""/>
     </ItemGroup>
 
 </Project>
