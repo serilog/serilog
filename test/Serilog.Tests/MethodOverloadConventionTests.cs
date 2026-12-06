@@ -13,13 +13,18 @@ namespace Serilog.Tests;
 /// against classes that implement the ILogger interface
 /// </summary>
 [Collection("Log.Logger")]
-public class MethodOverloadConventionTests
+public class MethodOverloadConventionTests: IDisposable
 {
     const string Write = "Write";
 
     //this is used as both the variable name for message template parameter
     // and as the argument for the MessageTemplateFormatMethodAttr
     const string MessageTemplate = "messageTemplate";
+
+    public void Dispose()
+    {
+        Log.CloseAndFlush();
+    }
 
 #if FEATURE_DEFAULT_INTERFACE
 
