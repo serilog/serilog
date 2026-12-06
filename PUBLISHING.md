@@ -31,7 +31,6 @@ serilog/
   Build.ps1
   Directory.Build.props
   .github/
-    CODEOWNERS
     workflows/
       ci.yml              builds and tests pull requests
       publish.yml         builds, tests and publishes pushes

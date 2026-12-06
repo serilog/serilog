@@ -16,14 +16,14 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.0" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" PrivateAssets="all" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="Shouldly" Version="4.3.0" />
     <!-- The API approval test runs on the latest .NET target only. When a later .NET TFM is added above, move the
          `#if NET11_0` in `ApiApprovalTests.cs` to it, and re-approve `Serilog.Extensions.Logging.approved.txt`
          if the generated API differs. -->
-    <PackageReference Include="PublicApiGenerator" Version="11.5.0" />
+    <PackageReference Include="PublicApiGenerator" Version="11.5.4" />
   </ItemGroup>
 
 </Project>

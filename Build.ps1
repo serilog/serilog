@@ -157,7 +157,7 @@ try {
     foreach ($test in Get-ChildItem test/*.Tests) {
         Write-Output "build: Testing project in $test"
 
-        dotnet test $test -c Release --no-build --no-restore
+        dotnet test $test -c Release --no-build --no-restore --blame-hang-timeout 30m
         if ($LASTEXITCODE -ne 0) { throw 'Testing failed' }
     }
 

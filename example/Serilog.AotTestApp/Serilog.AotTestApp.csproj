@@ -8,6 +8,7 @@
     <PublishAot>true</PublishAot>
     <SelfContained>true</SelfContained>
     <UseCurrentRuntimeIdentifier>true</UseCurrentRuntimeIdentifier>
+    <RootNamespace>AotTestApp</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
