@@ -15,19 +15,22 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.10.0" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.1" PrivateAssets="all" />
-    <PackageReference Include="xunit" Version="2.8.1" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" PrivateAssets="all" />
+    <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="System.ValueTuple" Version="4.5.0" Condition=" '$(TargetFramework)' == 'net462' " />
-    <PackageReference Include="Shouldly" Version="4.1.0" />
+    <PackageReference Include="Shouldly" Version="4.3.0" />
     <!-- The API approval test runs on the latest .NET target only. When a later .NET TFM is added above, move this
          condition and the `#if NET11_0` in `Approval/ApiApprovalTests.cs` to it, and re-approve
          `Approval/Serilog.Sinks.Console.approved.txt` if the generated API differs. -->
-    <PackageReference Include="PublicApiGenerator" Version="11.0.0" Condition=" '$(TargetFramework)' == 'net11.0' " />
   </ItemGroup>
 
   <ItemGroup>
     <Compile Remove="Support\TracingConsoleTheme.cs" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <PackageReference Include="PublicApiGenerator" Version="11.5.4" />
   </ItemGroup>
 
 </Project>
