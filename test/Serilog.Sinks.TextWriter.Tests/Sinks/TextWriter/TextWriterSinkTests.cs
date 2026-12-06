@@ -1,6 +1,4 @@
-﻿using System;
-using System.Globalization;
-using System.IO;
+﻿using System.Globalization;
 using Serilog.Formatting.Display;
 using Xunit;
 using Serilog.Tests.Support;

@@ -1,8 +1,4 @@
-﻿using System;
-using System.IO;
-using System.Linq;
-using System.Threading;
-using Serilog.Events;
+﻿using Serilog.Events;
 using Serilog.Parsing;
 
 namespace Serilog.Tests.Support
@@ -21,7 +17,7 @@ namespace Serilog.Tests.Support
             return Int() + 0.123m;
         }
 
-        public static string String(string tag = null)
+        public static string String(string? tag = null)
         {
             return (tag ?? "") + "__" + Int();
         }

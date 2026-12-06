@@ -1,5 +1,4 @@
-﻿using System;
-using Serilog.Core;
+﻿using Serilog.Core;
 using Serilog.Events;
 
 namespace Serilog.Tests.Support
@@ -21,13 +20,13 @@ namespace Serilog.Tests.Support
 
         public static LogEvent GetLogEvent(Action<ILogger> writeAction)
         {
-            LogEvent result = null;
+            LogEvent? result = null;
             var l = new LoggerConfiguration()
                 .WriteTo.Sink(new DelegatingSink(le => result = le))
                 .CreateLogger();
 
             writeAction(l);
-            return result;
+            return result!;
         }
     }
 }

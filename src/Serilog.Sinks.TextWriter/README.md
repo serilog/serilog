@@ -2,7 +2,7 @@
 
 The System.IO.TextWriter sink for Serilog.
 
-[![Build status](https://ci.appveyor.com/api/projects/status/rkbgynaaav6g6789?svg=true)](https://ci.appveyor.com/project/serilog/serilog-sinks-textwriter) [![NuGet Version](http://img.shields.io/nuget/v/Serilog.Sinks.TextWriter.svg?style=flat)](https://www.nuget.org/packages/Serilog.Sinks.TextWriter/)
+[![Build status](https://github.com/serilog/serilog/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/serilog/serilog/actions) [![NuGet Version](http://img.shields.io/nuget/v/Serilog.Sinks.TextWriter.svg?style=flat)](https://www.nuget.org/packages/Serilog.Sinks.TextWriter/)
 
 Writes to a specified `System.IO.TextWriter` and can thus be attached to practically any text-based .NET output and the in-memory `System.IO.StringWriter` class.
 
