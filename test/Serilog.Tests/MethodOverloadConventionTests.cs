@@ -12,7 +12,7 @@ namespace Serilog.Tests;
 /// The goal of these tests is to test API conformance,
 /// against classes that implement the ILogger interface
 /// </summary>
-[Collection("Log.Logger")]
+[Collection(SharedStaticStateTests.CollectionName)]
 public class MethodOverloadConventionTests: IDisposable
 {
     const string Write = "Write";

@@ -8,6 +8,7 @@ using Xunit;
 
 namespace Serilog.Sinks.Email.Tests;
 
+[Collection(SharedStaticStateTests.CollectionName)]
 public class EmailSinkTests
 {
     [Fact(Skip = "Requires a localhost mail server")]

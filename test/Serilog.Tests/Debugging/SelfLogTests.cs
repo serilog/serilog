@@ -1,5 +1,6 @@
 namespace Serilog.Tests.Debugging;
 
+[Collection(SharedStaticStateTests.CollectionName)]
 public class SelfLogTests
 {
     [ThreadStatic]
