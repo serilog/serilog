@@ -149,7 +149,7 @@ public class EmailSinkTests
         var sink = new EmailSink(emailConnectionInfo, emailTransport);
 
         using (var emailLogger = new LoggerConfiguration()
-                   .WriteTo.Sink(sink, new BatchingOptions())
+                   .WriteTo.Sink(sink, new BatchingOptions { EagerlyEmitFirstEvent = false, BufferingTimeLimit = TimeSpan.FromSeconds(30) })
                    .CreateLogger())
         {
             emailLogger.Information("Information");
