@@ -1,19 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks Condition=" '$(OS)' == 'Windows_NT'">net471;net462</TargetFrameworks>
-    <!-- Policy is to trim TFM-specific builds to `netstandard2.0`, `net6.0`,
-        all active LTS versions, and optionally the latest RTM version, when releasing new
-        major Serilog versions. -->
-    <TargetFrameworks>$(TargetFrameworks);net9.0;net8.0;net6.0</TargetFrameworks>
+    <!-- Tests target .NET Framework 4.7.2 plus the latest RTM of .NET Framework -->
+    <TargetFrameworks Condition=" '$(OS)' == 'Windows_NT'">net48;net472</TargetFrameworks>
+    <!-- All (Microsoft-) supported .NET RTMs are tested -->
+    <TargetFrameworks>$(TargetFrameworks);net10.0;net9.0;net8.0</TargetFrameworks>
     <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
-    <GenerateDocumentationFile>false</GenerateDocumentationFile>
-    <IsPackable>False</IsPackable>
     <NoWarn>$(NoWarn);NU1701</NoWarn>
-    <LangVersion>12</LangVersion>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net471' OR '$(TargetFramework)' == 'net462'">
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net48' OR '$(TargetFramework)' == 'net472'">
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
   </PropertyGroup>
@@ -23,10 +19,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.13.0" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.0" PrivateAssets="all" />
-    <PackageReference Include="xunit" Version="2.8.0" />
-    <PackageReference Include="PublicApiGenerator" Version="11.4.5" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" PrivateAssets="all" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="PublicApiGenerator" Version="11.5.4" />
     <PackageReference Include="Shouldly" Version="4.3.0" />
     <PackageReference Include="OpenTelemetry.SemanticConventions" Version="1.0.0-rc9.9" />
   </ItemGroup>
