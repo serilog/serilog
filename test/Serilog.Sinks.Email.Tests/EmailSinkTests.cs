@@ -5,17 +5,11 @@ using Serilog.Parsing;
 using Serilog.Configuration;
 using Serilog.Sinks.Email.Tests.Support;
 using Xunit;
-using Xunit.Abstractions;
 
 namespace Serilog.Sinks.Email.Tests;
 
 public class EmailSinkTests
 {
-    public EmailSinkTests(ITestOutputHelper outputHelper)
-    {
-        SelfLog.Enable(outputHelper.WriteLine);
-    }
-
     [Fact(Skip = "Requires a localhost mail server")]
     public void Works()
     {
