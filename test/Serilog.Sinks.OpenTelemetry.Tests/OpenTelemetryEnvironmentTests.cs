@@ -161,7 +161,7 @@ public class OpenTelemetryEnvironmentTests
     }
 
     [Fact]
-    public void GzipCompressionApplieddWhenProtocolVariableIsHttpProtobuf()
+    public void GzipCompressionAppliedWhenProtocolVariableIsHttpProtobuf()
     {
         BatchedOpenTelemetrySinkOptions options = new()
         {
@@ -183,7 +183,7 @@ public class OpenTelemetryEnvironmentTests
     }
 
     [Fact]
-    public void UnrecognizedCompressionLeavesExistingValueUnchanged()
+    public void UnrecognizedCompressionSetsOptionToNone()
     {
         BatchedOpenTelemetrySinkOptions options = new()
         {
@@ -192,7 +192,7 @@ public class OpenTelemetryEnvironmentTests
 
         OpenTelemetryEnvironment.Configure(options, GetEnvVar);
 
-        Assert.Equal(OtlpCompression.GZip, options.Compression);
+        Assert.Equal(OtlpCompression.None, options.Compression);
         return;
 
         string? GetEnvVar(string name)
@@ -201,5 +201,18 @@ public class OpenTelemetryEnvironmentTests
                 "OTEL_EXPORTER_OTLP_COMPRESSION" => "tardis",
                 _ => null
             };
+    }
+
+    [Fact]
+    public void UnconfiguredCompressionLeavesExistingValueUnchanged()
+    {
+        BatchedOpenTelemetrySinkOptions options = new()
+        {
+            Compression = OtlpCompression.GZip
+        };
+
+        OpenTelemetryEnvironment.Configure(options, _ => null);
+
+        Assert.Equal(OtlpCompression.GZip, options.Compression);
     }
 }
