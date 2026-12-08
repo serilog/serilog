@@ -1,5 +1,6 @@
 namespace Serilog.Tests.Core;
 
+[Collection(SharedStaticStateTests.CollectionName)]
 public class LogEventPropertyCapturingTests
 {
     [Fact]

@@ -5,17 +5,12 @@ using Serilog.Parsing;
 using Serilog.Configuration;
 using Serilog.Sinks.Email.Tests.Support;
 using Xunit;
-using Xunit.Abstractions;
 
 namespace Serilog.Sinks.Email.Tests;
 
+[Collection(SharedStaticStateTests.CollectionName)]
 public class EmailSinkTests
 {
-    public EmailSinkTests(ITestOutputHelper outputHelper)
-    {
-        SelfLog.Enable(outputHelper.WriteLine);
-    }
-
     [Fact(Skip = "Requires a localhost mail server")]
     public void Works()
     {
@@ -149,7 +144,7 @@ public class EmailSinkTests
         var sink = new EmailSink(emailConnectionInfo, emailTransport);
 
         using (var emailLogger = new LoggerConfiguration()
-                   .WriteTo.Sink(sink, new BatchingOptions())
+                   .WriteTo.Sink(sink, new BatchingOptions { EagerlyEmitFirstEvent = false, BufferingTimeLimit = TimeSpan.FromSeconds(10) })
                    .CreateLogger())
         {
             emailLogger.Information("Information");

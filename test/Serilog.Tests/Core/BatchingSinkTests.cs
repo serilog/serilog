@@ -2,6 +2,7 @@ using Serilog.Core.Sinks.Batching;
 
 namespace Serilog.Core.Tests;
 
+[Collection(SharedStaticStateTests.CollectionName)]
 public class BatchingSinkTests
 {
     static readonly TimeSpan TinyWait = TimeSpan.FromMilliseconds(500);

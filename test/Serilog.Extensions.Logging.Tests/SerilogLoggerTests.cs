@@ -14,6 +14,7 @@ using Serilog.Core;
 
 namespace Serilog.Extensions.Logging.Tests;
 
+[Collection(SharedStaticStateTests.CollectionName)]
 public class SerilogLoggerTest
 {
     const string Name = "test";

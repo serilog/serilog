@@ -1,6 +1,6 @@
 namespace Serilog.Tests;
 
-[Collection("Log.Logger")]
+[Collection(SharedStaticStateTests.CollectionName)]
 public class LogTests
 {
     [Fact]
