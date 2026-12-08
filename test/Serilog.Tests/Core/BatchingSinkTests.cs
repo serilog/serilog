@@ -179,7 +179,15 @@ public class BatchingSinkTests
 
         var firstEvent = Some.InformationEvent();
         sink.Emit(firstEvent);
-        await firstBatchEntered.Task;
+        using var timeoutCts = new CancellationTokenSource();
+        var completed = await Task.WhenAny(firstBatchEntered.Task, Task.Delay(TimeSpan.FromSeconds(5), timeoutCts.Token));
+        timeoutCts.Cancel();
+        if (completed != firstBatchEntered.Task)
+        {
+            releaseFirstBatch.TrySetResult(true);
+            sink.Dispose();
+            Assert.Fail("Timed out waiting for the first batch to be emitted.");
+        }
 
         return (sink, releaseFirstBatch, emitted, firstEvent);
     }
