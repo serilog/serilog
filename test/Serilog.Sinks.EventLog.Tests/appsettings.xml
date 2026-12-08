@@ -1,0 +1,10 @@
+﻿<settings>
+  <Serilog>
+    <Using EventLog="Serilog.Sinks.EventLog"/>
+    <WriteTo Name="EventLog">
+      <Args source="EventLogSinkTests"
+            formatter="Serilog.Formatting.Json.JsonFormatter, Serilog"
+            manageEventSource="true" />
+    </WriteTo>
+  </Serilog>
+</settings>
