@@ -1,6 +1,6 @@
 # Serilog.Sinks.EventLog
 
-[![Build status](https://ci.appveyor.com/api/projects/status/j1iodeatf9ykrluf/branch/master?svg=true)](https://ci.appveyor.com/project/serilog/serilog-sinks-eventlog/branch/master) [![NuGet Version](http://img.shields.io/nuget/v/Serilog.Sinks.EventLog.svg?style=flat)](https://www.nuget.org/packages/Serilog.Sinks.EventLog/)
+[![Build status](https://github.com/serilog/serilog/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/serilog/serilog/actions) [![NuGet Version](http://img.shields.io/nuget/v/Serilog.Sinks.EventLog.svg?style=flat)](https://www.nuget.org/packages/Serilog.Sinks.EventLog/)
 
 A Serilog sink that writes events to the Windows Event Log.
 
@@ -29,7 +29,7 @@ Log.CloseAndFlush();
 
 Events will appear under the Application log with the specified source name:
 
-![Screenshot](https://raw.githubusercontent.com/serilog/serilog-sinks-eventlog/dev/assets/Screenshot.png)
+![Screenshot](https://raw.githubusercontent.com/serilog/serilog/main/assets/serilog-sinks-eventlog-screenshot.png)
 
 
 

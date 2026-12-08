@@ -1,6 +1,4 @@
-using System;
 using System.Diagnostics;
-using System.Linq;
 using Serilog.Formatting.Json;
 using Newtonsoft.Json.Linq;
 using Microsoft.Extensions.Configuration;
@@ -52,7 +50,7 @@ namespace Serilog.Sinks.EventLog.Tests
         static void AssertJsonCarriesMessageTemplate(string json, string messageTemplate)
         {
             var jsonObject = JObject.Parse(json);
-            Assert.Equal(messageTemplate, (string)jsonObject["MessageTemplate"]);
+            Assert.Equal(messageTemplate, (string?)jsonObject["MessageTemplate"]);
         }
 
         [Fact]
@@ -249,7 +247,7 @@ namespace Serilog.Sinks.EventLog.Tests
             return log.Entries.Cast<EventLogEntry>().Any(entry => entry.Message.Contains(partOfBody));
         }
 
-        static string EventLogMessageWithSpecificBody(string partOfBody)
+        static string? EventLogMessageWithSpecificBody(string partOfBody)
         {
             return ApplicationLog.Entries.Cast<EventLogEntry>().FirstOrDefault(entry => entry.Message.Contains(partOfBody))?.Message;
         }
