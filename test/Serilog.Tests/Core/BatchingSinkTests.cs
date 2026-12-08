@@ -2,10 +2,11 @@ using Serilog.Core.Sinks.Batching;
 
 namespace Serilog.Core.Tests;
 
+[Collection(SharedStaticStateTests.CollectionName)]
 public class BatchingSinkTests
 {
-    static readonly TimeSpan TinyWait = TimeSpan.FromSeconds(2);
-    static readonly TimeSpan MicroWait = TimeSpan.FromMilliseconds(10);
+    static readonly TimeSpan TinyWait = TimeSpan.FromMilliseconds(500);
+    static readonly TimeSpan MicroWait = TimeSpan.FromMilliseconds(1);
 
     [Fact]
     public void WhenAnEventIsEnqueuedItIsWrittenToABatchOnDispose()
