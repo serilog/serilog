@@ -22,7 +22,7 @@ namespace Serilog.Sinks.OpenTelemetry.Tests.Support;
 static class Some
 {
     static int _nextInt;
-    
+
     public const string TestMessageTemplate = "Message template {Variable}";
 
     internal static LogEvent DefaultSerilogEvent()
@@ -71,8 +71,9 @@ static class Some
 
     public sealed class TestActivity(ActivityListener listener, ActivitySource source, Activity activity) : IDisposable
     {
+        // ReSharper disable once MemberHidesStaticFromOuterClass
         public Activity Activity => activity;
-        
+
         public void Dispose()
         {
             activity.Dispose();
@@ -85,7 +86,7 @@ static class Some
     {
         using var listener = new ActivityListener();
         listener.ShouldListenTo = _ => true;
-        listener.Sample = (ref ActivityCreationOptions<ActivityContext> _) => ActivitySamplingResult.AllData;
+        listener.Sample = (ref _) => ActivitySamplingResult.AllData;
         ActivitySource.AddActivityListener(listener);
 
         var source = new ActivitySource(String(), "1.0.0");

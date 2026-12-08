@@ -59,7 +59,7 @@ public class OtlpEventBuilderTests
     {
         var logRecord = new LogRecord();
         var logEvent = Some.DefaultSerilogEvent();
-        
+
         var prop = new LogEventProperty("property_name", new ScalarValue("ok"));
         var propertyKeyValue = PrimitiveConversions.NewStringAttribute("property_name", "ok");
 
@@ -121,28 +121,28 @@ public class OtlpEventBuilderTests
     public void IncludeMessageTemplateMD5Hash()
     {
         var logEvent = Some.SerilogEvent(messageTemplate: Some.TestMessageTemplate);
-        
+
         var (logRecord, _) = OtlpEventBuilder.ToLogRecord(logEvent, null, IncludedData.MessageTemplateMD5HashAttribute);
-        
+
         var expectedHash = PrimitiveConversions.Md5Hash(Some.TestMessageTemplate);
         var expectedAttribute = new KeyValue { Key = SemanticConventions.AttributeMessageTemplateMD5Hash, Value = new() { StringValue = expectedHash }};
         Assert.Contains(expectedAttribute, logRecord.Attributes);
     }
-    
+
     [Fact]
     public void IncludeMessageTemplateText()
     {
-        var messageTemplate = "Hello, {Name}";
+        const string messageTemplate = "Hello, {Name}";
         var properties = new List<LogEventProperty> { new("Name", new ScalarValue("World")) };
 
         var logEvent = Some.SerilogEvent(messageTemplate, properties);
-        
+
         var (logRecord, _) = OtlpEventBuilder.ToLogRecord(logEvent, null, IncludedData.MessageTemplateTextAttribute);
 
         var expectedAttribute = new KeyValue { Key = SemanticConventions.AttributeMessageTemplateText, Value = new() { StringValue = messageTemplate } };
         Assert.Contains(expectedAttribute, logRecord.Attributes);
     }
-    
+
     [Fact]
     public void IncludeTraceIdWhenActivityIsNull()
     {
@@ -160,7 +160,7 @@ public class OtlpEventBuilderTests
     {
         using var listener = new ActivityListener();
         listener.ShouldListenTo = _ => true;
-        listener.Sample = (ref ActivityCreationOptions<ActivityContext> _) => ActivitySamplingResult.AllData;
+        listener.Sample = (ref _) => ActivitySamplingResult.AllData;
         #if NETFRAMEWORK
         Activity.DefaultIdFormat = ActivityIdFormat.W3C;
         #endif
@@ -171,7 +171,7 @@ public class OtlpEventBuilderTests
         Assert.NotNull(Activity.Current);
 
         var logEvent = CollectingSink.CollectSingle(log => log.Information("Hello, trace and span!"));
-        
+
         var (logRecord, _) = OtlpEventBuilder.ToLogRecord(logEvent, null, IncludedData.TraceIdField | IncludedData.SpanIdField);
 
         Assert.Equal(logRecord.TraceId, PrimitiveConversions.ToOpenTelemetryTraceId(Activity.Current.TraceId.ToHexString()));
@@ -188,24 +188,24 @@ public class OtlpEventBuilderTests
         Assert.NotNull(logRecord.Body);
         Assert.Equal(messageTemplate, logRecord.Body.StringValue);
     }
-    
+
     [Fact]
     public void NoRenderingsIncludedWhenNoneInTemplate()
     {
         var logEvent = Some.SerilogEvent(messageTemplate: "Hello, {Name}", properties: new [] { new LogEventProperty("Name", new ScalarValue("World"))});
-        
+
         var (logRecord, _) = OtlpEventBuilder.ToLogRecord(logEvent, null, IncludedData.MessageTemplateRenderingsAttribute);
-        
+
         Assert.DoesNotContain(SemanticConventions.AttributeMessageTemplateRenderings, logRecord.Attributes.Select(a => a.Key));
     }
-    
+
     [Fact]
     public void RenderingsIncludedWhenPresentInTemplate()
     {
         var logEvent = CollectingSink.CollectSingle(log => log.Information("{First:0} {Second} {Third:0.00}", 123.456, 234.567, 345.678));
-        
+
         var (logRecord, _) = OtlpEventBuilder.ToLogRecord(logEvent, null, IncludedData.MessageTemplateRenderingsAttribute);
-        
+
         var expectedAttribute = new KeyValue { Key = SemanticConventions.AttributeMessageTemplateRenderings, Value = new()
         {
             ArrayValue = new ArrayValue {
@@ -219,14 +219,14 @@ public class OtlpEventBuilderTests
         }};
         Assert.Contains(expectedAttribute, logRecord.Attributes);
     }
-    
+
     [Fact]
     public void RenderingsNotIncludedWhenIncludedDataDoesNotSpecifyThem()
     {
         var logEvent = CollectingSink.CollectSingle(log => log.Information("{First:0}", 123.456));
-        
+
         var (logRecord, _) = OtlpEventBuilder.ToLogRecord(logEvent, null, OpenTelemetrySinkOptions.DefaultIncludedData);
-        
+
         Assert.DoesNotContain(SemanticConventions.AttributeMessageTemplateRenderings, logRecord.Attributes.Select(a => a.Key));
     }
 
@@ -235,11 +235,11 @@ public class OtlpEventBuilderTests
     {
         var contextType = typeof(OtlpEventBuilderTests);
         var logEvent = CollectingSink.CollectSingle(log => log.ForContext(contextType).Information("Hello, world!"));
-        
+
         var (logRecord, scopeName) = OtlpEventBuilder.ToLogRecord(logEvent, null, OpenTelemetrySinkOptions.DefaultIncludedData);
-        
+
         Assert.Equal(contextType.FullName, scopeName);
-        Assert.DoesNotContain(Core.Constants.SourceContextPropertyName, logRecord.Attributes.Select(a => a.Key));        
+        Assert.DoesNotContain(Core.Constants.SourceContextPropertyName, logRecord.Attributes.Select(a => a.Key));
     }
 
     [Fact]
@@ -247,9 +247,9 @@ public class OtlpEventBuilderTests
     {
         var contextType = typeof(OtlpEventBuilderTests);
         var logEvent = CollectingSink.CollectSingle(log => log.ForContext(contextType).Information("Hello, world!"));
-        
+
         var (logRecord, scopeName) = OtlpEventBuilder.ToLogRecord(logEvent, null, OpenTelemetrySinkOptions.DefaultIncludedData | IncludedData.SourceContextAttribute);
-        
+
         Assert.Equal(contextType.FullName, scopeName);
         var ctx = Assert.Single(logRecord.Attributes, a => a.Key == Core.Constants.SourceContextPropertyName);
         Assert.Equal(contextType.FullName, ctx.Value.StringValue);
@@ -281,13 +281,13 @@ public class OtlpEventBuilderTests
                 new KeyValuePair<string, object?>("Tag2", 42)
             ])
         );
-        
+
         var logEvent = EventWithSpanLinks(link1);
 
         var (span, _) = OtlpEventBuilder.ToSpan(logEvent, OpenTelemetrySinkOptions.DefaultIncludedData);
-        
+
         Assert.Equal(2, span.Links[0].Attributes.Count);
-        
+
         Assert.True(span.Links[0].Attributes.Single(kv => kv.Key == "Tag1").Value.BoolValue);
         Assert.Equal(42, span.Links[0].Attributes.Single(kv => kv.Key == "Tag2").Value.IntValue);
     }
@@ -343,7 +343,7 @@ public class OtlpEventBuilderTests
     {
         var linksProperty = new LogEventProperty(Constants.SpanLinksPropertyName,
             new SequenceValue(links.Select(l => new ScalarValue(l))));
-        
+
         return Some.SerilogEvent("Hello, world!", new List<LogEventProperty> { linksProperty });
     }
 }

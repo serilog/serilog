@@ -9,11 +9,11 @@ public class OpenTelemetryEnvironmentTests
     public void ConfigureFillsOptionsWithEnvironmentVariableValues()
     {
         BatchedOpenTelemetrySinkOptions options = new();
-        var endpoint = "http://localhost";
-        var protocol = OtlpProtocol.Grpc;
-        var headers = "header1=1,header2=2";
-        var resourceAttributes = "name1=1,name2=2";
-        var serviceName = "my-service";
+        const string endpoint = "http://localhost";
+        const OtlpProtocol protocol = OtlpProtocol.Grpc;
+        const string headers = "header1=1,header2=2";
+        const string resourceAttributes = "name1=1,name2=2";
+        const string serviceName = "my-service";
 
         OpenTelemetryEnvironment.Configure(options, GetEnvVar);
 
@@ -64,8 +64,8 @@ public class OpenTelemetryEnvironmentTests
     public void ConfigureAppendPathToEndpointIfProtocolIsHttpProtobufAndEndpointDoesntEndsWithProperValue()
     {
         BatchedOpenTelemetrySinkOptions options = new();
-        var endpoint = "http://localhost";
-        var protocol = OtlpProtocol.HttpProtobuf;
+        const string endpoint = "http://localhost";
+        const OtlpProtocol protocol = OtlpProtocol.HttpProtobuf;
 
         OpenTelemetryEnvironment.Configure(options, GetEnvVar);
 
@@ -86,7 +86,7 @@ public class OpenTelemetryEnvironmentTests
     public void ConfigureThrowsIfHeaderEnvIsInvalidFormat()
     {
         BatchedOpenTelemetrySinkOptions options = new();
-        var headers = "header1";
+        const string headers = "header1";
 
         var exception = Assert.Throws<ArgumentException>(() => OpenTelemetryEnvironment.Configure(options, GetEnvVar));
 
@@ -104,7 +104,7 @@ public class OpenTelemetryEnvironmentTests
     public void ConfigureThrowsIfResourceAttributesEnvIsInvalidFormat()
     {
         BatchedOpenTelemetrySinkOptions options = new();
-        var resourceAttributes = "resource1";
+        const string resourceAttributes = "resource1";
 
         var exception = Assert.Throws<ArgumentException>(() => OpenTelemetryEnvironment.Configure(options, GetEnvVar));
 
@@ -116,5 +116,90 @@ public class OpenTelemetryEnvironmentTests
                  "OTEL_RESOURCE_ATTRIBUTES" => resourceAttributes,
                  _ => null
              };
+    }
+
+    [Fact]
+    public void GzipCompressionIgnoredWhenProtocolIsGrpc()
+    {
+        BatchedOpenTelemetrySinkOptions options = new()
+        {
+            Protocol = OtlpProtocol.Grpc
+        };
+
+        OpenTelemetryEnvironment.Configure(options, GetEnvVar);
+
+        Assert.Equal(OtlpCompression.None, options.Compression);
+        return;
+
+        string? GetEnvVar(string name)
+            => name switch
+            {
+                "OTEL_EXPORTER_OTLP_COMPRESSION" => "gzip",
+                _ => null
+            };
+    }
+
+    [Fact]
+    public void GzipCompressionApplieddWhenProtocolIsHttpProtobuf()
+    {
+        BatchedOpenTelemetrySinkOptions options = new()
+        {
+            Protocol = OtlpProtocol.HttpProtobuf
+        };
+
+        OpenTelemetryEnvironment.Configure(options, GetEnvVar);
+
+        Assert.Equal(OtlpCompression.GZip, options.Compression);
+        return;
+
+        string? GetEnvVar(string name)
+            => name switch
+            {
+                "OTEL_EXPORTER_OTLP_COMPRESSION" => "gzip",
+                _ => null
+            };
+    }
+
+    [Fact]
+    public void GzipCompressionApplieddWhenProtocolVariableIsHttpProtobuf()
+    {
+        BatchedOpenTelemetrySinkOptions options = new()
+        {
+            Protocol = OtlpProtocol.Grpc
+        };
+
+        OpenTelemetryEnvironment.Configure(options, GetEnvVar);
+
+        Assert.Equal(OtlpCompression.GZip, options.Compression);
+        return;
+
+        string? GetEnvVar(string name)
+            => name switch
+            {
+                "OTEL_EXPORTER_OTLP_PROTOCOL" => "http/protobuf",
+                "OTEL_EXPORTER_OTLP_COMPRESSION" => "gzip",
+                _ => null
+            };
+    }
+
+    [Fact]
+    public void UnrecognizedCompressionLeavesExistingValueUnchanged()
+    {
+        BatchedOpenTelemetrySinkOptions options = new()
+        {
+            Compression = OtlpCompression.GZip
+        };
+
+        OpenTelemetryEnvironment.Configure(options, GetEnvVar);
+
+        Assert.Equal(OtlpCompression.GZip, options.Compression);
+        return;
+
+        string? GetEnvVar(string name)
+            => name switch
+            {
+                "OTEL_EXPORTER_OTLP_COMPRESSION" => "tardis",
+                _ => null
+            };
     }
 }

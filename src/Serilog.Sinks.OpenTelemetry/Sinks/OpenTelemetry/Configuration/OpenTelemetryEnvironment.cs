@@ -34,8 +34,9 @@ static class OpenTelemetryEnvironment
 
         options.Compression = getConfigurationVariable(CompressionVarName) switch
         {
-            "gzip" => OtlpCompression.GZip,
-            _ => OtlpCompression.None
+            "gzip" when options.Protocol == OtlpProtocol.HttpProtobuf => OtlpCompression.GZip,
+            not null => OtlpCompression.None,
+            _ => options.Compression,
         };
 
         if (getConfigurationVariable(EndpointVarName) is { Length: > 1 } endpoint)

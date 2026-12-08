@@ -1,5 +1,4 @@
 ﻿using System.IO.Compression;
-using System.Net.Http;
 using Google.Protobuf;
 using OpenTelemetry.Proto.Common.V1;
 using Serilog.Sinks.OpenTelemetry.Exporters;
