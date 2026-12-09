@@ -9,7 +9,7 @@ namespace Serilog.Enrichers.Process.Tests
         [Fact]
         public void ProcessIdEnricherIsApplied()
         {
-            LogEvent evt = null;
+            LogEvent? evt = null;
             var log = new LoggerConfiguration()
                 .Enrich.WithProcessId()
                 .WriteTo.Sink(new DelegatingSink(e => evt = e))
