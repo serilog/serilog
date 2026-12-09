@@ -87,6 +87,12 @@ public class RequestLoggingOptions
     public Func<HttpContext, string, double, int, IEnumerable<LogEventProperty>> GetMessageTemplateProperties { get; set; }
 
     /// <summary>
+    /// Selects the status code to log for an unhandled exception before the response starts.
+    /// Defaults to 500. Client aborts bypass the selector and use 499.
+    /// </summary>
+    public Func<Exception, int>? StatusCodeSelector { get; set; }
+
+    /// <summary>
     /// Constructor
     /// </summary>
     public RequestLoggingOptions()

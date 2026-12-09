@@ -32,6 +32,7 @@ class RequestLoggingMiddleware
     readonly Func<HttpContext, string, double, int, IEnumerable<LogEventProperty>> _getMessageTemplateProperties;
     readonly ILogger? _logger;
     readonly bool _includeQueryInRequestPath;
+    readonly Func<Exception, int>? _statusCodeSelector;
     static readonly LogEventProperty[] NoProperties = [];
 
     public RequestLoggingMiddleware(RequestDelegate next, DiagnosticContext diagnosticContext, RequestLoggingOptions options)
@@ -46,6 +47,7 @@ class RequestLoggingMiddleware
         _logger = options.Logger?.ForContext<RequestLoggingMiddleware>();
         _includeQueryInRequestPath = options.IncludeQueryInRequestPath;
         _getMessageTemplateProperties = options.GetMessageTemplateProperties;
+        _statusCodeSelector = options.StatusCodeSelector;
     }
 
     // ReSharper disable once UnusedMember.Global
@@ -60,13 +62,12 @@ class RequestLoggingMiddleware
         {
             await _next(httpContext);
             var elapsedMs = GetElapsedMilliseconds(start, Stopwatch.GetTimestamp());
-            var statusCode = httpContext.Response.StatusCode;
-            LogCompletion(httpContext, collector, statusCode, elapsedMs, null);
+            LogCompletion(httpContext, collector, elapsedMs, null);
         }
         catch (Exception ex)
             // Never caught, because `LogCompletion()` returns false. This ensures e.g. the developer exception page is still
             // shown, although it does also mean we see a duplicate "unhandled exception" event from ASP.NET Core.
-            when (LogCompletion(httpContext, collector, 500, GetElapsedMilliseconds(start, Stopwatch.GetTimestamp()), ex))
+            when (LogCompletion(httpContext, collector, GetElapsedMilliseconds(start, Stopwatch.GetTimestamp()), ex))
         {
         }
         finally
@@ -75,12 +76,23 @@ class RequestLoggingMiddleware
         }
     }
 
-    bool LogCompletion(HttpContext httpContext, DiagnosticContextCollector collector, int statusCode, double elapsedMs, Exception? ex)
+    bool LogCompletion(HttpContext httpContext, DiagnosticContextCollector collector, double elapsedMs, Exception? ex)
     {
         var logger = _logger ?? Log.ForContext<RequestLoggingMiddleware>();
         var level = _getLevel(httpContext, elapsedMs, ex);
 
         if (!logger.IsEnabled(level)) return false;
+
+        var isRequestAborted = ex is OperationCanceledException or IOException &&
+                               httpContext.RequestAborted.IsCancellationRequested;
+        var response = httpContext.Response;
+        var statusCode = response.StatusCode;
+        if (ex != null && !response.HasStarted)
+        {
+            statusCode = isRequestAborted
+                ? 499
+                : _statusCodeSelector?.Invoke(ex) ?? StatusCodes.Status500InternalServerError;
+        }
 
         _enrichDiagnosticContext?.Invoke(_diagnosticContext, httpContext);
 
@@ -93,10 +105,6 @@ class RequestLoggingMiddleware
         var (traceId, spanId) = Activity.Current is { } activity ?
             (activity.TraceId, activity.SpanId) :
             (default(ActivityTraceId), default(ActivitySpanId));
-
-        var isRequestAborted =
-            (ex is OperationCanceledException || ex is IOException) &&
-            httpContext.RequestAborted.IsCancellationRequested;
 
         var eventException = isRequestAborted ? collectedException : ex ?? collectedException;
 
