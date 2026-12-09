@@ -29,7 +29,7 @@ namespace Serilog.Sinks.EventLog;
 public class EventLogSink : ILogEventSink
 {
     const string ApplicationLogName = "Application";
-    const int MaximumPayloadLengthChars = 31839;
+    const int MaximumPayloadLengthChars = 30_000;
     const int MaximumSourceNameLengthChars = 212;
     const int SourceMovedEventId = 3;
 
