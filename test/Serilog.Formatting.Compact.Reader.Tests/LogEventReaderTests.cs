@@ -1,11 +1,6 @@
 ﻿using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Serilog.Events;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Threading;
-using System.Threading.Tasks;
 using Xunit;
 
 namespace Serilog.Formatting.Compact.Reader.Tests;
@@ -72,7 +67,7 @@ public class LogEventReaderTests
     public void HandlesDefaultJsonNetSerialization()
     {
         const string document = "{\"@t\":\"2016-10-12T04:20:58.0554314Z\",\"@m\":\"Hello\"}";
-        var jObject = JsonConvert.DeserializeObject<JObject>(document);
+        var jObject = JsonConvert.DeserializeObject<JObject>(document)!;
         var evt = LogEventReader.ReadFromJObject(jObject);
 
         Assert.Equal(DateTimeOffset.Parse("2016-10-12T04:20:58.0554314Z"), evt.Timestamp);

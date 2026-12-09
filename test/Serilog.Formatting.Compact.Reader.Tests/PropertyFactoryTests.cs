@@ -21,7 +21,7 @@ public class PropertyFactoryTests
     public void InvalidPropertyNamesAreSubstituted()
     {
         const string name = "";
-        var p = PropertyFactory.CreateProperty(name, new JValue((object)null), null);
+        var p = PropertyFactory.CreateProperty(name, new JValue((object?)null), null);
         Assert.NotEqual(name, p.Name);
     }
 }

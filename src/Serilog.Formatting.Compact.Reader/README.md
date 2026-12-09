@@ -1,6 +1,6 @@
-# Serilog.Formatting.Compact.Reader [![Build status](https://ci.appveyor.com/api/projects/status/ujbxvlokc05d28nx?svg=true)](https://ci.appveyor.com/project/serilog/serilog-formatting-compact-reader) [![NuGet Pre Release](https://img.shields.io/nuget/vpre/Serilog.Formatting.Compact.Reader.svg)](https://www.nuget.org/packages/serilog.formatting.compact.reader)
+# Serilog.Formatting.Compact.Reader [![Build status](https://github.com/serilog/serilog/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/serilog/serilog/actions) [![NuGet Pre Release](https://img.shields.io/nuget/vpre/Serilog.Formatting.Compact.Reader.svg)](https://www.nuget.org/packages/serilog.formatting.compact.reader)
 
-This package reads (deserializes) JSON log files created by [Serilog.Formatting.Compact](https://github.com/serilog/serilog-formatting-compact) back into Serilog `LogEvent`s.
+This package reads (deserializes) JSON log files created by [Serilog.Formatting.Compact](https://github.com/serilog/serilog/tree/main/src/Serilog.Formatting.Compact) back into Serilog `LogEvent`s.
 
 ### Example
 
@@ -51,7 +51,7 @@ while (reader.TryRead(out var evt))
 
 Output from the logger:
 
-![Screenshot](https://raw.githubusercontent.com/nblumhardt/serilog-formatting-compact-reader/dev/asset/Screenshot.png)
+![Screenshot](https://raw.githubusercontent.com/serilog/serilog/main/assets/serilog-formatting-compact-reader-screenshot.png)
 
 ### Limitations
 
