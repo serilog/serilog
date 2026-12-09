@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Description>Serilog event sink that writes to the Windows Event Log.</Description>
+        <Copyright>Copyright © Serilog Contributors</Copyright>
+        <Authors>Jeremy Clarke;Fabian Wetzel</Authors>
+        <!-- .NET Framework version targeting is frozen at these two TFMs. -->
+        <TargetFrameworks Condition=" '$(OS)' == 'Windows_NT'">net471;net462</TargetFrameworks>
+        <!-- Policy is to trim TFM-specific builds to `netstandard2.0`, `net6.0`,
+        all active LTS versions, and optionally the latest RTM version, when releasing new
+        major Serilog versions. -->
+        <TargetFrameworks>$(TargetFrameworks);net10.0;net9.0;net8.0;net6.0;netstandard2.0</TargetFrameworks>
+        <PackageTags>serilog;logging;eventlog;event;log;viewer</PackageTags>
+        <RootNamespace>Serilog</RootNamespace>
+        <PackageIcon>icon.png</PackageIcon>
+        <PackageProjectUrl>https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.EventLog</PackageProjectUrl>
+        <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Serilog\Serilog.csproj" />
+        <PackageReference Include="PolySharp" Version="1.14.1" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup Condition="$(TargetFrameworkIdentifier) != '.NETFramework'">
+        <PackageReference Include="System.Diagnostics.EventLog" Version="10.0.16" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="..\..\assets\icon.png" Pack="true" Visible="false" PackagePath="" />
+        <None Include="README.md" Pack="true" Visible="false" PackagePath="" />
+    </ItemGroup>
+
+</Project>
