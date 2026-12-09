@@ -12,11 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using System;
-using System.Collections.Generic;
 using System.Configuration;
-using System.IO;
-using System.Linq;
 using Serilog.Configuration;
 using Serilog.Debugging;
 
@@ -56,7 +52,7 @@ namespace Serilog.Settings.AppSettings
             else
             {
                 settings = ConfigurationManager.AppSettings.AllKeys
-                    .Select(k => new KeyValuePair<string, string>(k, ConfigurationManager.AppSettings[k]!));
+                    .Select(k => new KeyValuePair<string, string>(k!, ConfigurationManager.AppSettings[k]!));
             }
 
             var pairs = settings

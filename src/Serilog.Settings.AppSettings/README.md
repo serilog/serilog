@@ -1,4 +1,4 @@
-# Serilog.Settings.AppSettings [![Build status](https://ci.appveyor.com/api/projects/status/lpkpthfap819flva?svg=true)](https://ci.appveyor.com/project/serilog/serilog-settings-appsettings) [![NuGet Version](http://img.shields.io/nuget/v/Serilog.Settings.AppSettings.svg?style=flat)](https://www.nuget.org/packages/Serilog.Settings.AppSettings/) [![Join the chat at https://gitter.im/serilog/serilog](https://img.shields.io/gitter/room/serilog/serilog.svg)](https://gitter.im/serilog/serilog)
+# Serilog.Settings.AppSettings [![Build status](https://github.com/serilog/serilog/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/serilog/serilog/actions) [![NuGet Version](http://img.shields.io/nuget/v/Serilog.Settings.AppSettings.svg?style=flat)](https://www.nuget.org/packages/Serilog.Settings.AppSettings/) [![Join the chat at https://gitter.im/serilog/serilog](https://img.shields.io/gitter/room/serilog/serilog.svg)](https://gitter.im/serilog/serilog)
 
 An XML `<appSettings>` reader for [Serilog](https://serilog.net).
 
@@ -133,7 +133,7 @@ Filters can be specified using the _Serilog.Filters.Expressions_ package; see th
 
 When configuring sink settings with values from enumerations, use the member name, without specifying the name of the enumeration.
 
-For example, to configure the `RollingInterval` of the [File Sink](https://github.com/serilog/serilog-sinks-file) to create a new log file per day, use `Day` instead of `RollingInterval.Day`:
+For example, to configure the `RollingInterval` of the [File Sink](https://github.com/serilog/serilog/tree/main/src/Serilog.Sinks.File) to create a new log file per day, use `Day` instead of `RollingInterval.Day`:
 
 ```xml
     <add key="serilog:write-to:File.rollingInterval" value="Day"/>

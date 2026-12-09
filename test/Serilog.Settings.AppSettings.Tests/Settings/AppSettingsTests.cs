@@ -1,6 +1,4 @@
-﻿using System;
-using System.IO;
-using Serilog.Events;
+﻿using Serilog.Events;
 using Serilog.Tests.Support;
 using Serilog.Context;
 using Xunit;
@@ -28,16 +26,16 @@ namespace Serilog.Tests.AppSettings.Tests
         [Fact]
         public void EnvironmentVariableExpansionIsApplied()
         {
-            LogEvent evt = null;
+            LogEvent? evt = null;
             var log = new LoggerConfiguration()
-                .ReadFrom.AppSettings(filePath: GetConfigPath()) 
+                .ReadFrom.AppSettings(filePath: GetConfigPath())
                 .WriteTo.Sink(new DelegatingSink(e => evt = e))
                 .CreateLogger();
 
             log.Information("Has a Path property with value expanded from the environment variable");
 
             Assert.NotNull(evt);
-            Assert.NotEmpty((string)evt.Properties["Path"].LiteralValue());
+            Assert.NotEmpty((string)evt.Properties["Path"].LiteralValue()!);
             Assert.NotEqual("%PATH%", evt.Properties["Path"].LiteralValue());
         }
 
@@ -81,7 +79,7 @@ namespace Serilog.Tests.AppSettings.Tests
         [Fact]
         public void ThreadIdEnricherIsApplied()
         {
-            LogEvent evt = null;
+            LogEvent? evt = null;
             var log = new LoggerConfiguration()
                 .ReadFrom.AppSettings(filePath: GetConfigPath())
                 .WriteTo.Sink(new DelegatingSink(e => evt = e))
@@ -97,7 +95,7 @@ namespace Serilog.Tests.AppSettings.Tests
         [Fact]
         public void MachineNameEnricherIsApplied()
         {
-            LogEvent evt = null;
+            LogEvent? evt = null;
             var log = new LoggerConfiguration()
                 .ReadFrom.AppSettings(filePath: GetConfigPath())
                 .WriteTo.Sink(new DelegatingSink(e => evt = e))
@@ -107,13 +105,13 @@ namespace Serilog.Tests.AppSettings.Tests
 
             Assert.NotNull(evt);
             Assert.NotNull(evt.Properties["MachineName"]);
-            Assert.NotEmpty((string)evt.Properties["MachineName"].LiteralValue());
+            Assert.NotEmpty((string)evt.Properties["MachineName"].LiteralValue()!);
         }
 
         [Fact]
         public void EnrivonmentUserNameEnricherIsApplied()
         {
-            LogEvent evt = null;
+            LogEvent? evt = null;
             var log = new LoggerConfiguration()
                 .ReadFrom.AppSettings(filePath: GetConfigPath())
                 .WriteTo.Sink(new DelegatingSink(e => evt = e))
@@ -123,13 +121,13 @@ namespace Serilog.Tests.AppSettings.Tests
 
             Assert.NotNull(evt);
             Assert.NotNull(evt.Properties["EnvironmentUserName"]);
-            Assert.NotEmpty((string)evt.Properties["EnvironmentUserName"].LiteralValue());
+            Assert.NotEmpty((string)evt.Properties["EnvironmentUserName"].LiteralValue()!);
         }
 
         [Fact]
         public void ProcessIdEnricherIsApplied()
         {
-            LogEvent evt = null;
+            LogEvent? evt = null;
             var log = new LoggerConfiguration()
                 .ReadFrom.AppSettings(filePath: GetConfigPath())
                 .WriteTo.Sink(new DelegatingSink(e => evt = e))
@@ -145,7 +143,7 @@ namespace Serilog.Tests.AppSettings.Tests
         [Fact]
         public void LogContextEnricherIsApplied()
         {
-            LogEvent evt = null;
+            LogEvent? evt = null;
             var log = new LoggerConfiguration()
                 .ReadFrom.AppSettings(filePath: GetConfigPath())
                 .WriteTo.Sink(new DelegatingSink(e => evt = e))
@@ -159,7 +157,7 @@ namespace Serilog.Tests.AppSettings.Tests
             Assert.NotNull(evt);
             Assert.NotNull(evt.Properties["A"]);
             Assert.NotNull(evt.Properties["A"].LiteralValue() as int?);
-            Assert.Equal(1, (int)evt.Properties["A"].LiteralValue());
+            Assert.Equal(1, (int)evt.Properties["A"].LiteralValue()!);
         }
     }
 }
