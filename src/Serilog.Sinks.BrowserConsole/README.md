@@ -1,4 +1,4 @@
-# Serilog.Sinks.BrowserConsole [![Build status](https://ci.appveyor.com/api/projects/status/s458q719m2pfwnyk?svg=true)](https://ci.appveyor.com/project/serilog/serilog-sinks-browserconsole) [![NuGet Pre Release](https://img.shields.io/nuget/vpre/Serilog.Sinks.BrowserConsole.svg)](https://nuget.org/packages/Serilog.Sinks.BrowserConsole)
+# Serilog.Sinks.BrowserConsole [![Build status](https://github.com/serilog/serilog/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/serilog/serilog/actions) [![NuGet Pre Release](https://img.shields.io/nuget/vpre/Serilog.Sinks.BrowserConsole.svg)](https://nuget.org/packages/Serilog.Sinks.BrowserConsole)
 
 A Serilog sink that takes advantage of the unique features of the browser console in the Blazor/WASM applications.
 
@@ -8,7 +8,7 @@ A Serilog sink that takes advantage of the unique features of the browser consol
 
 The sink writes log events to the browser console. Unlike the normal Serilog console sink, which writes out formatted text, this sink takes advantage of the unique capabilities of the browser console to print interactive, fully-structured data.
 
-![Serilog.Sinks.BrowserConsole](https://raw.githubusercontent.com/serilog/serilog-sinks-browserconsole/dev/assets/Screenshot.png)
+![Serilog.Sinks.BrowserConsole](https://raw.githubusercontent.com/serilog/serilog/main/assets/serilog-sinks-browserconsole-screenshot.png)
 
 ### Getting started
 
@@ -24,4 +24,4 @@ Log.Logger = new LoggerConfiguration()
 Log.Information("Hello, browser!");
 ```
 
-A more detailed example is available [in this repository](https://github.com/serilog/serilog-sinks-browserconsole/tree/dev/example/ExampleClient).
+A more detailed example is available [in this repository](https://github.com/serilog/serilog/tree/main/example/Serilog.Sinks.BrowserConsole.Sample).

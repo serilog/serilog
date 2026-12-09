@@ -20,10 +20,11 @@ using Serilog.Sinks.BrowserConsole.Output;
 
 namespace Serilog.Sinks.BrowserConsole;
 
-class BrowserConsoleSink : ILogEventSink
+class BrowserConsoleSink : ILogEventSink, ISetLoggingFailureListener
 {
     readonly IJSRuntime _runtime;
     readonly OutputTemplateRenderer _formatter;
+    ILoggingFailureListener _failureListener = SelfLog.FailureListener;
 
     public BrowserConsoleSink(IJSRuntime? runtime, OutputTemplateRenderer formatter)
     {
@@ -36,9 +37,18 @@ class BrowserConsoleSink : ILogEventSink
         ArgumentNullException.ThrowIfNull(logEvent);
         var outputStream = SelectConsoleMethod(logEvent.Level);
         var args = _formatter.Format(logEvent);
+#pragma warning disable BL0016 // JS interop call is not guarded with a try/catch block. The caller handles exceptions thrown from `Emit()`.
         _runtime.InvokeAsync<string>(outputStream, args)
             .AsTask()
-            .ContinueWith(t => SelfLog.WriteLine("Failed to emit log event: {0}", t.Exception), TaskContinuationOptions.OnlyOnFaulted);
+            .ContinueWith(
+                t => _failureListener.OnLoggingFailed(this, LoggingFailureKind.Permanent, "console interop call failed", [logEvent], t.Exception),
+                TaskContinuationOptions.OnlyOnFaulted);
+#pragma warning restore BL0016
+    }
+
+    public void SetFailureListener(ILoggingFailureListener failureListener)
+    {
+        _failureListener = failureListener ?? throw new ArgumentNullException(nameof(failureListener));
     }
 
     static string SelectConsoleMethod(LogEventLevel logLevel) =>
