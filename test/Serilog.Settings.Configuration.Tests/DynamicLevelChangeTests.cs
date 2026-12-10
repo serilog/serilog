@@ -86,6 +86,42 @@ public class DynamicLevelChangeTests
         Assert.Empty(DummyConsoleSink.Emitted);
     }
 
+    [Fact]
+    public void ShouldRespectDynamicLevelChangesToOff()
+    {
+        using var logger = new LoggerConfiguration()
+            .ReadFrom
+            .Configuration(new ConfigurationBuilder().Add(_configSource).Build())
+            .CreateLogger();
+
+        var overridden = logger.ForContext(Constants.SourceContextPropertyName, "Root.Test");
+
+        DummyConsoleSink.Emitted.Clear();
+        logger.Fatal("Emitted");
+        overridden.Fatal("Emitted");
+        Assert.Equal(2, DummyConsoleSink.Emitted.Count);
+
+        DummyConsoleSink.Emitted.Clear();
+        _configSource.Set("Serilog:MinimumLevel:Override:Root.Test", "Off");
+        _configSource.Reload();
+        logger.Fatal("Emitted");
+        overridden.Fatal("Suppressed");
+        Assert.Single(DummyConsoleSink.Emitted);
+
+        DummyConsoleSink.Emitted.Clear();
+        _configSource.Set("Serilog:MinimumLevel:Default", "Off");
+        _configSource.Reload();
+        logger.Fatal("Suppressed");
+        Assert.Empty(DummyConsoleSink.Emitted);
+
+        DummyConsoleSink.Emitted.Clear();
+        _configSource.Set("Serilog:MinimumLevel:Default", "Information");
+        _configSource.Set("Serilog:LevelSwitches:$mySwitch", "Off");
+        _configSource.Reload();
+        logger.Fatal("Suppressed");
+        Assert.Empty(DummyConsoleSink.Emitted);
+    }
+
     void UpdateConfig(LogEventLevel? minimumLevel = null, LogEventLevel? switchLevel = null, LogEventLevel? overrideLevel = null, string? filterExpression = null)
     {
         if (minimumLevel.HasValue)
