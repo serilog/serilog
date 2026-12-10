@@ -35,7 +35,7 @@ public static class FileLoggerExtensions
         var minimumLevel = GetMinimumLogLevel(configuration);
         var levelOverrides = GetLevelOverrides(configuration);
 
-        return loggerFactory.AddFile(config.PathFormat!, minimumLevel, levelOverrides, config.Json, config.FileSizeLimitBytes, config.RetainedFileCountLimit, config.OutputTemplate);
+        return loggerFactory.AddFile(config!.PathFormat!, minimumLevel, levelOverrides, config.Json, config.FileSizeLimitBytes, config.RetainedFileCountLimit, config.OutputTemplate);
     }
 
     /// <summary>
@@ -89,7 +89,7 @@ public static class FileLoggerExtensions
         var minimumLevel = GetMinimumLogLevel(configuration);
         var levelOverrides = GetLevelOverrides(configuration);
 
-        return loggingBuilder.AddFile(config.PathFormat!, minimumLevel, levelOverrides, config.Json, config.FileSizeLimitBytes, config.RetainedFileCountLimit, config.OutputTemplate);
+        return loggingBuilder.AddFile(config!.PathFormat!, minimumLevel, levelOverrides, config.Json, config.FileSizeLimitBytes, config.RetainedFileCountLimit, config.OutputTemplate);
     }
 
     /// <summary>
