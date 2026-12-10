@@ -455,9 +455,14 @@ Pull request builds fail if a declared version goes backwards relative to the ba
 
 ```powershell
 if ($env:GITHUB_BASE_REF) {
+    $parents = @("$(git rev-list --parents -n 1 HEAD)" -split ' ' | Select-Object -Skip 1)
+    if ($parents.Count -ne 2) {
+        throw "Expected HEAD to be a pull request merge commit with two parents, but it has $($parents.Count)"
+    }
+
     foreach ($p in $plan) {
         $file = "src/$($p.Id)/Version.props"
-        $old = git show "origin/$($env:GITHUB_BASE_REF):$file" 2> $null
+        $old = git show "HEAD^1:$file" 2> $null
         if ($LASTEXITCODE -ne 0) { continue }   # new package, nothing to compare
 
         $oldVersion = "$(([xml]($old -join "`n")).Project.PropertyGroup.VersionPrefix)".Trim()
@@ -470,6 +475,8 @@ if ($env:GITHUB_BASE_REF) {
 ```
 
 The comparison casts to `[version]` because string comparison puts `6.10.0` below `6.9.0`. Comparing against the pull request's base branch, not against nuget.org, is what lets `release/6.x` ship `6.1.1` while `main` declares `7.0.0`.
+
+The base is read from `HEAD^1`, the first parent of the merge commit that GitHub builds for a pull request, and not from the tip of the base branch. Re-running a job reuses its original merge commit, so a release on the base branch in the meantime would otherwise make every package it bumped appear to go backwards. The check throws if `HEAD` is not a two-parent merge commit, which is what a change to how `ci.yml` checks out the code would produce.
 
 ## References between packages
 

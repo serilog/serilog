@@ -116,9 +116,16 @@ try {
 
     # On pull requests, a declared version must not go backwards relative to the base branch.
     if ($env:GITHUB_BASE_REF) {
+        # The base is the first parent of the merge commit under test, not the tip of the base
+        # branch: re-runs reuse the original merge commit, and the tip may have moved on since.
+        $parents = @("$(git rev-list --parents -n 1 HEAD)" -split ' ' | Select-Object -Skip 1)
+        if ($parents.Count -ne 2) {
+            throw "Expected HEAD to be a pull request merge commit with two parents, but it has $($parents.Count)"
+        }
+
         foreach ($p in $plan) {
             $file = "src/$($p.Id)/Version.props"
-            $old = git show "origin/$($env:GITHUB_BASE_REF):$file" 2> $null
+            $old = git show "HEAD^1:$file" 2> $null
             if ($LASTEXITCODE -ne 0) { continue }   # new package, nothing to compare
 
             $oldVersion = "$(([xml]($old -join "`n")).Project.PropertyGroup.VersionPrefix)".Trim()
