@@ -1,4 +1,5 @@
-﻿using Serilog.Events;
+﻿using System.Globalization;
+using Serilog.Events;
 using Serilog.Expressions.Tests.Support;
 using Serilog.Formatting;
 using Serilog.Formatting.Compact;
@@ -164,5 +165,49 @@ public class FormatParityTests
     {
         AssertWriteParity(LogEventLevel.Information, null, "Hello, world!");
         AssertWriteParity(LogEventLevel.Debug, new(), "Hello, {Name}, {Number:000}, {Another:#.00}", "world", 42, 3.1);
+        AssertWriteParity(LogEventLevel.Information, null, "Date-only {DateOnly}, time-only {TimeOnly}", new DateOnly(2023, 1, 2), new TimeOnly(13, 45, 30));
+    }
+
+    [Fact]
+    public void DateOnlyAndTimeOnlyParityIsMaintainedUnderNonInvariantCulture()
+    {
+        var originalCulture = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = new CultureInfo("fr-FR");
+            AssertWriteParity(LogEventLevel.Information, null, "Date-only {DateOnly}, time-only {TimeOnly}", new DateOnly(2023, 1, 2), new TimeOnly(13, 45, 30));
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = originalCulture;
+        }
+    }
+
+    [Fact]
+    public void DateOnlyAndTimeOnlyParityIsMaintainedUnderNonGregorianCalendar()
+    {
+        CultureInfo culture;
+        try
+        {
+            culture = new CultureInfo("th-TH");
+        }
+        catch (CultureNotFoundException)
+        {
+            return;
+        }
+
+        if (culture.DateTimeFormat.Calendar is not ThaiBuddhistCalendar)
+            return;
+
+        var originalCulture = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = culture;
+            AssertWriteParity(LogEventLevel.Information, null, "Date-only {DateOnly}, time-only {TimeOnly}", new DateOnly(2023, 1, 2), new TimeOnly(13, 45, 30));
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = originalCulture;
+        }
     }
 }
