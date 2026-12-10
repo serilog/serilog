@@ -35,7 +35,7 @@ public static class FileLoggerExtensions
         var minimumLevel = GetMinimumLogLevel(configuration);
         var levelOverrides = GetLevelOverrides(configuration);
 
-        return loggerFactory.AddFile(config!.PathFormat!, minimumLevel, levelOverrides, config.Json, config.FileSizeLimitBytes, config.RetainedFileCountLimit, config.OutputTemplate);
+        return loggerFactory.AddFile(config.PathFormat!, minimumLevel, levelOverrides, config.Json, config.FileSizeLimitBytes, config.RetainedFileCountLimit, config.OutputTemplate);
     }
 
     /// <summary>
@@ -89,7 +89,7 @@ public static class FileLoggerExtensions
         var minimumLevel = GetMinimumLogLevel(configuration);
         var levelOverrides = GetLevelOverrides(configuration);
 
-        return loggingBuilder.AddFile(config!.PathFormat!, minimumLevel, levelOverrides, config.Json, config.FileSizeLimitBytes, config.RetainedFileCountLimit, config.OutputTemplate);
+        return loggingBuilder.AddFile(config.PathFormat!, minimumLevel, levelOverrides, config.Json, config.FileSizeLimitBytes, config.RetainedFileCountLimit, config.OutputTemplate);
     }
 
     /// <summary>
@@ -134,8 +134,8 @@ public static class FileLoggerExtensions
 
         if (outputTemplate == null) throw new ArgumentNullException(nameof(outputTemplate));
 
-        var formatter = isJson ?
-            (ITextFormatter)new RenderedCompactJsonFormatter() :
+        ITextFormatter formatter = isJson ?
+            new RenderedCompactJsonFormatter() :
             new MessageTemplateTextFormatter(outputTemplate);
 
         var path = Environment.ExpandEnvironmentVariables(pathFormat);
@@ -145,7 +145,7 @@ public static class FileLoggerExtensions
         }
         else
         {
-            SelfLog.WriteLine("The log file name `{0}` should end with `{Date}`; other formats or rolling strategies are not supported", path);
+            SelfLog.WriteLine("The log file name `{0}` should end with `{{Date}}`; other formats or rolling strategies are not supported", path);
         }
 
         var configuration = new LoggerConfiguration()
