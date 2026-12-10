@@ -88,4 +88,16 @@ public class FailureAwareBatchSchedulerTests
         Assert.True(shouldDropBatch);
         Assert.True(shouldDropQueue);
     }
+
+    [Fact]
+    public void WhenIntervalsAreAtTimeSpanMaxValueFailuresDoNotOverflow()
+    {
+        var scheduler = new FailureAwareBatchScheduler(TimeSpan.MaxValue, TimeSpan.MaxValue, new TestTimeProvider());
+
+        scheduler.MarkFailure(out _, out _);
+        scheduler.MarkFailure(out var shouldDropBatch, out var shouldDropQueue);
+
+        Assert.False(shouldDropBatch);
+        Assert.False(shouldDropQueue);
+    }
 }

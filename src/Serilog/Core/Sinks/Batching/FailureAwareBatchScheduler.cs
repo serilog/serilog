@@ -69,8 +69,7 @@ class FailureAwareBatchScheduler
 
         // Once we're up against the time limit, we'll try each subsequent batch once and then drop it.
         var now = _timeProvider.GetElapsedTime(_firstFailureTimestamp.Value);
-        var wouldRetryAt = now.Add(NextInterval);
-        shouldDropBatch = wouldRetryAt >= _retryTimeLimit;
+        shouldDropBatch = NextInterval >= _retryTimeLimit - now;
 
         if (shouldDropBatch)
         {

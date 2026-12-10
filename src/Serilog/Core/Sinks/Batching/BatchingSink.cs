@@ -127,10 +127,12 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
             // consideration in order for the sink to function robustly (i.e. to avoid hot/infinite looping).
 
             Task? fillBatch = null;
+            CancellationTokenSource? fillCancellation = null;
             try
             {
                 var interval = _batchScheduler.NextInterval;
-                fillBatch = Task.Delay(interval > MaxTaskDelay ? MaxTaskDelay : interval);
+                fillCancellation = CancellationTokenSource.CreateLinkedTokenSource(_shutdownSignal.Token);
+                fillBatch = Task.Delay(interval > MaxTaskDelay ? MaxTaskDelay : interval, fillCancellation.Token);
                 do
                 {
                     while (_currentBatch.Count < _batchSizeLimit &&
@@ -147,6 +149,7 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
             {
                 _failureListener.OnLoggingFailed(this, LoggingFailureKind.Permanent, "failed filling a batch", _currentBatch, ex);
                 _currentBatch.Clear();
+                fillCancellation?.Dispose();
                 DrainOnFailure(LoggingFailureKind.Final, "dropping remaining queued events after batch fill failure", ex, ignoreShutdownSignal: true);
                 return;
             }
@@ -188,6 +191,9 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
                 // make `fillBatch` cancellable (and thus fallible).
                 await Task.WhenAny(fillBatch!, _waitForShutdownSignal).ConfigureAwait(false);
             }
+
+            fillCancellation?.Cancel();
+            fillCancellation?.Dispose();
         }
         while (!_shutdownSignal.IsCancellationRequested);
 
