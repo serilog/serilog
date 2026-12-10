@@ -27,6 +27,9 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
         , IAsyncDisposable
 #endif
 {
+    // Task.Delay rejects intervals beyond the runtime's maximum.
+    static readonly TimeSpan MaxTaskDelay = TimeSpan.FromMilliseconds(int.MaxValue);
+
     // Buffers events from the write- to the read side.
     readonly Channel<LogEvent> _queue;
 
@@ -123,18 +126,30 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
             // any failure modes within it haven't been accounted for in the rest of the sink design, and would need
             // consideration in order for the sink to function robustly (i.e. to avoid hot/infinite looping).
 
-            var fillBatch = Task.Delay(_batchScheduler.NextInterval);
-            do
+            Task? fillBatch = null;
+            try
             {
-                while (_currentBatch.Count < _batchSizeLimit &&
-                       !_shutdownSignal.IsCancellationRequested &&
-                       _queue.Reader.TryRead(out var next))
+                var interval = _batchScheduler.NextInterval;
+                fillBatch = Task.Delay(interval > MaxTaskDelay ? MaxTaskDelay : interval);
+                do
                 {
-                    _currentBatch.Enqueue(next);
-                }
-            } while ((_currentBatch.Count < _batchSizeLimit && !isEagerBatch || _currentBatch.Count == 0) &&
-                     !_shutdownSignal.IsCancellationRequested &&
-                     await TryWaitToReadAsync(_queue.Reader, fillBatch, _shutdownSignal.Token).ConfigureAwait(false));
+                    while (_currentBatch.Count < _batchSizeLimit &&
+                           !_shutdownSignal.IsCancellationRequested &&
+                           _queue.Reader.TryRead(out var next))
+                    {
+                        _currentBatch.Enqueue(next);
+                    }
+                } while ((_currentBatch.Count < _batchSizeLimit && !isEagerBatch || _currentBatch.Count == 0) &&
+                         !_shutdownSignal.IsCancellationRequested &&
+                         await TryWaitToReadAsync(_queue.Reader, fillBatch, _shutdownSignal.Token).ConfigureAwait(false));
+            }
+            catch (Exception ex)
+            {
+                _failureListener.OnLoggingFailed(this, LoggingFailureKind.Permanent, "failed filling a batch", _currentBatch, ex);
+                _currentBatch.Clear();
+                DrainOnFailure(LoggingFailureKind.Final, "dropping remaining queued events after batch fill failure", ex, ignoreShutdownSignal: true);
+                return;
+            }
 
             try
             {
@@ -171,7 +186,7 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
                 // Wait out the remainder of the batch fill time so that we don't overwhelm the server. With each
                 // successive failure the interval will increase. Needs special handling so that we don't need to
                 // make `fillBatch` cancellable (and thus fallible).
-                await Task.WhenAny(fillBatch, _waitForShutdownSignal).ConfigureAwait(false);
+                await Task.WhenAny(fillBatch!, _waitForShutdownSignal).ConfigureAwait(false);
             }
         }
         while (!_shutdownSignal.IsCancellationRequested);
