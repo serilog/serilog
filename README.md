@@ -1,11 +1,6 @@
 # Serilog
 
-> :wave: Hi! You've popped in at a slightly awkward time. We're in the process of migrating a number of core Serilog
-> packages from their own repositories back into this central one. If the package you're looking for isn't listed
-> in the table below, [try searching here](https://github.com/orgs/serilog/repositories).
-
-Serilog is a diagnostic logging library for .NET applications. The core Serilog library and selected extensions are maintained
-here.
+Serilog is a diagnostic logging library for .NET applications. The core Serilog library is maintained here, along with selected sinks and extensions.
 
 | README | Source | NuGet |
 | ------- | ------ | ----- |
