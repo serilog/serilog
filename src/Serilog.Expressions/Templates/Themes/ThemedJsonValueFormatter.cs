@@ -234,11 +234,15 @@ class ThemedJsonValueFormatter : LogEventPropertyValueVisitor<TextWriter, int>
             if (value is DateTime or DateTimeOffset)
             {
                 using (_scalar.Set(output, ref count))
-                    WriteQuotedFormattedValue((IFormattable)value, "O", output);
+                {
+                    output.Write('"');
+                    output.Write(((IFormattable)value).ToString("O", CultureInfo.InvariantCulture));
+                    output.Write('"');
+                }
                 return count;
             }
 
-#if NET6_0_OR_GREATER
+#if DATE_AND_TIME_ONLY
             if (value is DateOnly dateOnly)
             {
                 using (_scalar.Set(output, ref count))
@@ -253,7 +257,11 @@ class ThemedJsonValueFormatter : LogEventPropertyValueVisitor<TextWriter, int>
             if (value is TimeOnly timeOnly)
             {
                 using (_scalar.Set(output, ref count))
-                    WriteQuotedFormattedValue(timeOnly, "O", output);
+                {
+                    output.Write('"');
+                    output.Write(timeOnly.ToString("O", CultureInfo.InvariantCulture));
+                    output.Write('"');
+                }
                 return count;
             }
 #endif
@@ -263,12 +271,5 @@ class ThemedJsonValueFormatter : LogEventPropertyValueVisitor<TextWriter, int>
             JsonValueFormatter.WriteQuotedJsonString(value.ToString() ?? "", output);
 
         return count;
-    }
-
-    static void WriteQuotedFormattedValue(IFormattable value, string format, TextWriter output)
-    {
-        output.Write('"');
-        output.Write(value.ToString(format, CultureInfo.InvariantCulture));
-        output.Write('"');
     }
 }

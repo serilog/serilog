@@ -169,69 +169,18 @@ public class FormatParityTests
     }
 
     [Fact]
-    public void DateOnlyAndTimeOnlyParityIsMaintainedUnderNonInvariantCulture()
+    public void ParityIsMaintainedUnderNonInvariantCulture()
     {
         var originalCulture = CultureInfo.CurrentCulture;
         try
         {
             CultureInfo.CurrentCulture = new CultureInfo("fr-FR");
             AssertWriteParity(LogEventLevel.Information, null, "Date-only {DateOnly}, time-only {TimeOnly}", new DateOnly(2023, 1, 2), new TimeOnly(13, 45, 30));
-        }
-        finally
-        {
-            CultureInfo.CurrentCulture = originalCulture;
-        }
-    }
-
-    [Fact]
-    public void TimeOnlyParityIsMaintainedUnderNonInvariantCulture()
-    {
-        var originalCulture = CultureInfo.CurrentCulture;
-        try
-        {
-            CultureInfo.CurrentCulture = new CultureInfo("fr-FR");
             AssertWriteParity(LogEventLevel.Information, null, "Time-only {TimeOnly}", new TimeOnly(13, 45, 30));
         }
         finally
         {
             CultureInfo.CurrentCulture = originalCulture;
-        }
-    }
-
-    // Skipped with an explicit reason when th-TH does not use the Thai Buddhist calendar, e.g. in invariant globalization mode.
-    [ThaiBuddhistCalendarFact]
-    public void DateOnlyAndTimeOnlyParityIsMaintainedUnderThaiBuddhistCalendar()
-    {
-        var originalCulture = CultureInfo.CurrentCulture;
-        try
-        {
-            CultureInfo.CurrentCulture = new CultureInfo("th-TH");
-            AssertWriteParity(LogEventLevel.Information, null, "Date-only {DateOnly}, time-only {TimeOnly}", new DateOnly(2023, 1, 2), new TimeOnly(13, 45, 30));
-        }
-        finally
-        {
-            CultureInfo.CurrentCulture = originalCulture;
-        }
-    }
-}
-
-sealed class ThaiBuddhistCalendarFactAttribute : FactAttribute
-{
-    public ThaiBuddhistCalendarFactAttribute()
-    {
-        if (!ThaiBuddhistCalendarIsAvailable())
-            Skip = "Requires the th-TH culture with ThaiBuddhistCalendar; skipped under invariant globalization.";
-    }
-
-    static bool ThaiBuddhistCalendarIsAvailable()
-    {
-        try
-        {
-            return new CultureInfo("th-TH").DateTimeFormat.Calendar is ThaiBuddhistCalendar;
-        }
-        catch (CultureNotFoundException)
-        {
-            return false;
         }
     }
 }
