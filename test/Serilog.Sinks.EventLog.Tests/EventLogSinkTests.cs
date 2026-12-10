@@ -15,7 +15,7 @@ namespace Serilog.Sinks.EventLog.Tests
         const string CustomLogName = "serilog-eventlog-sink";
         const string EventLogSource = "EventLogSinkTests";
 
-        [WindowsFact]
+        [EventLogFact]
         public void EmittingJsonFormattedEventsWorks()
         {
             var log = new LoggerConfiguration()
@@ -29,7 +29,7 @@ namespace Serilog.Sinks.EventLog.Tests
             AssertJsonCarriesMessageTemplate(messageFromLogEvent, message);
         }
 
-        [WindowsFact]
+        [EventLogFact]
         public void EmittingJsonFormattedEventsFromAppSettingsWorks()
         {
             var log = new LoggerConfiguration()
@@ -54,7 +54,7 @@ namespace Serilog.Sinks.EventLog.Tests
             Assert.Equal(messageTemplate, (string?)jsonObject["MessageTemplate"]);
         }
 
-        [WindowsFact]
+        [EventLogFact]
         public void EmittingNormalEventsWorks()
         {
             var log = new LoggerConfiguration()
@@ -67,7 +67,7 @@ namespace Serilog.Sinks.EventLog.Tests
                 "The message was not found in the event log.");
         }
 
-        [WindowsFact]
+        [EventLogFact]
         public void UsingAngleBracketsInSourceWorks()
         {
             var log = new LoggerConfiguration()
@@ -81,7 +81,7 @@ namespace Serilog.Sinks.EventLog.Tests
                 "The message was not found in the event log.");
         }
 
-        [WindowsFact]
+        [EventLogFact]
         public void UsingSuperLongSourceNamesAreCorrectlyTrimmed()
         {
             for (var i = 199; i < 270; i+=10)
@@ -97,7 +97,7 @@ namespace Serilog.Sinks.EventLog.Tests
             }
         }
 
-        [WindowsFact]
+        [EventLogFact]
         public void UsingSuperLongLogMessageWorks()
         {
             var charcounts = new[]
@@ -124,7 +124,7 @@ namespace Serilog.Sinks.EventLog.Tests
             }
         }
 
-        [WindowsFact]
+        [EventLogFact]
         public void UsingSpecialCharsWorks()
         {
             var log = new LoggerConfiguration()
@@ -137,7 +137,7 @@ namespace Serilog.Sinks.EventLog.Tests
             Assert.True(EventLogMessageWithSpecificBodyExists(guid), "The message was not found in the event log.");
         }
 
-        [WindowsFact]
+        [EventLogFact]
         public void UsingCustomEventLogWorks()
         {
             var log = new LoggerConfiguration()
@@ -155,7 +155,7 @@ namespace Serilog.Sinks.EventLog.Tests
                 "The message was not found in the event log.");
         }
 
-        [WindowsFact]
+        [EventLogFact]
         public void UsingExistingSourceInCustomEventLogLogsRestartWarningAndLogsToApplicationLog()
         {
             var source = Guid.NewGuid().ToString("D");
@@ -180,7 +180,7 @@ namespace Serilog.Sinks.EventLog.Tests
             System.Diagnostics.EventLog.DeleteEventSource(source);
         }
 
-        [WindowsFact]
+        [EventLogFact]
         public void UsingCustomEventIdProviderLogsMessagesWithSuppliedEventId()
         {
             var log = new LoggerConfiguration()
@@ -202,7 +202,7 @@ namespace Serilog.Sinks.EventLog.Tests
                 "The message was with unknown event id not found in target event log.");
         }
 
-        [WindowsFact]
+        [EventLogFact]
         public void UsingCustomCategoryProviderLogsMessagesWithSuppliedCategory()
         {
             var log = new LoggerConfiguration()

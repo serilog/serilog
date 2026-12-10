@@ -12,9 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-using System;
 using System.Diagnostics;
-using System.IO;
 using Serilog.Core;
 using Serilog.Debugging;
 using Serilog.Events;
@@ -29,7 +27,7 @@ namespace Serilog.Sinks.EventLog;
 public class EventLogSink : ILogEventSink
 {
     const string ApplicationLogName = "Application";
-    const int MaximumPayloadLengthChars = 31839;
+    const int MaximumPayloadLengthChars = 30_000;
     const int MaximumSourceNameLengthChars = 212;
     const int SourceMovedEventId = 3;
 
