@@ -24,7 +24,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.0" />
     <ProjectReference Include="..\..\src\Serilog.Sinks.Console\Serilog.Sinks.Console.csproj" />
-    <PackageReference Include="Serilog.Enrichers.Environment" Version="3.0.1" />
+    <ProjectReference Include="..\..\src\Serilog.Enrichers.Environment\Serilog.Enrichers.Environment.csproj" />
     <ProjectReference Include="..\..\src\Serilog.Enrichers.Thread\Serilog.Enrichers.Thread.csproj" />
     <PackageReference Include="PolySharp" Version="1.15.0" PrivateAssets="all" />
   </ItemGroup>
