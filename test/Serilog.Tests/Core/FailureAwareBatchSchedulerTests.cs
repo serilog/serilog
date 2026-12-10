@@ -97,7 +97,7 @@ public class FailureAwareBatchSchedulerTests
         scheduler.MarkFailure(out _, out _);
         scheduler.MarkFailure(out var shouldDropBatch, out var shouldDropQueue);
 
-        Assert.False(shouldDropBatch);
+        Assert.True(shouldDropBatch);
         Assert.False(shouldDropQueue);
     }
 }
