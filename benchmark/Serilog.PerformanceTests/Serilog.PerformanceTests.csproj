@@ -17,6 +17,10 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" PrivateAssets="all" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="BenchmarkDotNet" Version="0.16.0-preview.2" />
+    <!-- Pin transitive to patched version, avoiding CVE warnings (GHSA-jhxf-6qff-p2jg). BenchmarkDotNet 0.16.0-preview.2
+         is the latest available and depends on a vulnerable System.Text.Json; remove this once an updated BenchmarkDotNet
+         brings in a patched version itself. -->
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
 
   <Import Project="..\..\src\Serilog\Serilog.targets" />

@@ -25,7 +25,7 @@
 
   <ItemGroup>
     <!-- The versions of all references in this group must match the major and minor components of the version in Version.props. -->
-    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Extensions.DependencyModel" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.DependencyModel" Version="11.0.1" />
   </ItemGroup>
 </Project>

@@ -133,7 +133,7 @@ class ConfigurationReader : IConfigurationReader
             }
             else
             {
-                var initialLevel = ParseLogEventLevel(switchInitialLevel);
+                var initialLevel = ParseLogEventLevel(switchInitialLevel!);
                 newSwitch = new LoggingLevelSwitch(initialLevel);
             }
 
@@ -177,7 +177,7 @@ class ConfigurationReader : IConfigurationReader
             }
             else if (!string.IsNullOrEmpty(overridenLevelOrSwitch))
             {
-                var overrideSwitch = _resolutionContext.LookUpLevelSwitchByName(overridenLevelOrSwitch);
+                var overrideSwitch = _resolutionContext.LookUpLevelSwitchByName(overridenLevelOrSwitch!);
                 // not calling ApplyMinimumLevel local function because here we have a reference to a LogLevelSwitch already
                 loggerConfiguration.MinimumLevel.Override(overridePrefix, overrideSwitch);
             }
