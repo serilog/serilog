@@ -47,6 +47,7 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
     readonly FailureAwareBatchScheduler _batchScheduler;
     readonly Queue<LogEvent> _currentBatch = new();
     readonly Task _waitForShutdownSignal;
+    readonly string? _targetSinkTypeName;
     Task<bool>? _cachedWaitToRead;
     ILoggingFailureListener _failureListener = SelfLog.FailureListener;
 
@@ -68,9 +69,12 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
             throw new ArgumentOutOfRangeException(nameof(options), "The retry time limit must not be negative.");
 
         _targetSink = batchedSink ?? throw new ArgumentNullException(nameof(batchedSink));
+        _targetSinkTypeName = _targetSink.GetType().FullName;
         _batchSizeLimit = options.BatchSizeLimit;
         _queue = options.QueueLimit is { } limit
-            ? Channel.CreateBounded<LogEvent>(new BoundedChannelOptions(limit) { SingleReader = true })
+            ? Channel.CreateBounded<LogEvent>(
+                new BoundedChannelOptions(limit) { SingleReader = true, FullMode = BoundedChannelFullMode.DropWrite },
+                OnEventDropped)
             : Channel.CreateUnbounded<LogEvent>(new UnboundedChannelOptions { SingleReader = true });
         _batchScheduler = new FailureAwareBatchScheduler(options.BufferingTimeLimit, options.RetryTimeLimit);
         _eagerlyEmitFirstEvent = options.EagerlyEmitFirstEvent;
@@ -104,6 +108,11 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
 
         _queue.Writer.TryWrite(logEvent);
     }
+
+    void OnEventDropped(LogEvent logEvent) =>
+        SelfMetrics.BatchingDroppedEvents.Add(
+            1,
+            new KeyValuePair<string, object?>(SelfMetrics.TagNames.BatchedSinkType, _targetSinkTypeName));
 
     async Task LoopAsync()
     {
@@ -210,17 +219,17 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
         {
             await _targetSink.EmitBatchAsync(_currentBatch).ConfigureAwait(false);
         }
-        catch (Exception ex) when (RecordEmitBatchDuration(startTimestamp, ex))
+        catch (Exception ex) when (RecordEmitBatchMetrics(startTimestamp, ex))
         {
         }
 
-        RecordEmitBatchDuration(startTimestamp, error: null);
+        RecordEmitBatchMetrics(startTimestamp, error: null);
     }
 
     // Always returns false, so that it can be used from an exception filter.
-    bool RecordEmitBatchDuration(long startTimestamp, Exception? error)
+    bool RecordEmitBatchMetrics(long startTimestamp, Exception? error)
     {
-        var tags = new TagList { { SelfMetrics.TagNames.BatchedSinkType, _targetSink.GetType().FullName } };
+        var tags = new TagList { { SelfMetrics.TagNames.BatchedSinkType, _targetSinkTypeName } };
         if (error != null)
         {
             tags.Add(SelfMetrics.TagNames.ErrorType, error.GetType().FullName);
@@ -232,6 +241,8 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
         var elapsedMilliseconds = (Stopwatch.GetTimestamp() - startTimestamp) * 1000.0 / Stopwatch.Frequency;
 #endif
         SelfMetrics.BatchingEmitBatchDuration.Record(elapsedMilliseconds, tags);
+
+        SelfMetrics.BatchingEmitBatchSize.Record(_currentBatch.Count, tags);
 
         return false;
     }
