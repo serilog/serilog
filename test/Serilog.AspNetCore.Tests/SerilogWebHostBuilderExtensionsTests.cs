@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.Features;
 using Serilog.Filters;
 using Serilog.AspNetCore.Tests.Support;
 using Serilog.Events;
@@ -108,6 +109,59 @@ public class SerilogWebHostBuilderExtensionsTests : IClassFixture<SerilogWebAppl
         var completionEvent = sink.Writes.First(logEvent => Matching.FromSource<RequestLoggingMiddleware>()(logEvent));
 
         Assert.Same(diagnosticContextException, completionEvent.Exception);
+    }
+
+    [Fact]
+    public async Task RequestLoggingMiddlewareShouldLogSelectedStatusCodeForUnhandledException()
+    {
+        var (sink, web) = Setup(
+            options => options.StatusCodeSelector = ex => ((BadHttpRequestException)ex).StatusCode,
+            actionCallback: _ => throw new BadHttpRequestException("Bad request"));
+
+        await Assert.ThrowsAsync<BadHttpRequestException>(() => web.CreateClient().GetAsync("/resource"));
+
+        var completionEvent = Assert.Single(sink.Writes, Matching.FromSource<RequestLoggingMiddleware>().Invoke);
+        Assert.Equal(StatusCodes.Status400BadRequest, completionEvent.Properties["StatusCode"].LiteralValue());
+    }
+
+    [Theory]
+    [InlineData(false, true, StatusCodes.Status499ClientClosedRequest)]
+    [InlineData(true, true, StatusCodes.Status499ClientClosedRequest)]
+    [InlineData(false, false, StatusCodes.Status500InternalServerError)]
+    public async Task RequestLoggingMiddlewareShouldLogStatusCodeForRequestCancellation(
+        bool useIOException, bool requestAborted, int expectedStatusCode)
+    {
+        Exception exception = useIOException ? new IOException() : new OperationCanceledException();
+        var (sink, web) = Setup(actionCallback: context =>
+        {
+            context.RequestAborted = new CancellationToken(requestAborted);
+            throw exception;
+        });
+
+        await Assert.ThrowsAsync(exception.GetType(), () => web.CreateClient().GetAsync("/resource"));
+
+        var completionEvent = Assert.Single(sink.Writes, Matching.FromSource<RequestLoggingMiddleware>().Invoke);
+        Assert.Equal(expectedStatusCode, completionEvent.Properties["StatusCode"].LiteralValue());
+    }
+
+    [Fact]
+    public async Task RequestLoggingMiddlewareShouldLogStartedResponseStatusCode()
+    {
+        var (sink, web) = Setup(
+            options => options.StatusCodeSelector = _ => StatusCodes.Status500InternalServerError,
+            actionCallback: context =>
+            {
+                context.Features.Set<IHttpResponseFeature>(new StartedResponseFeature
+                {
+                    StatusCode = StatusCodes.Status202Accepted
+                });
+                throw new InvalidOperationException();
+            });
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => web.CreateClient().GetAsync("/resource"));
+
+        var completionEvent = Assert.Single(sink.Writes, Matching.FromSource<RequestLoggingMiddleware>().Invoke);
+        Assert.Equal(StatusCodes.Status202Accepted, completionEvent.Properties["StatusCode"].LiteralValue());
     }
 
     [Theory]
@@ -252,5 +306,10 @@ public class SerilogWebHostBuilderExtensionsTests : IClassFixture<SerilogWebAppl
         var web = Setup(logger, true, configureOptions, actionCallback);
 
         return (sink, web);
+    }
+
+    sealed class StartedResponseFeature : HttpResponseFeature
+    {
+        public override bool HasStarted => true;
     }
 }
