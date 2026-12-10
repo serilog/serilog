@@ -1,5 +1,3 @@
-using System;
-
 namespace Serilog.Tests.Support
 {
     public class DelegateDisposable : IDisposable

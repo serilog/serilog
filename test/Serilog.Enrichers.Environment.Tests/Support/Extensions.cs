@@ -6,7 +6,7 @@ namespace Serilog.Tests.Support
     {
         public static object LiteralValue(this LogEventPropertyValue @this)
         {
-            return ((ScalarValue)@this).Value;
+            return ((ScalarValue)@this).Value!;
         }
     }
 }

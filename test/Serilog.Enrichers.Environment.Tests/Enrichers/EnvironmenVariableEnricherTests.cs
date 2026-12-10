@@ -1,5 +1,4 @@
-﻿using System;
-using Serilog.Events;
+﻿using Serilog.Events;
 using Serilog.Tests.Support;
 using Xunit;
 
@@ -12,7 +11,7 @@ namespace Serilog.Tests.Enrichers
         public void EnvironmentVariable_EnvVariableMissing_EnricherAcceptsNullValue()
         {
             Environment.SetEnvironmentVariable("CUSTOM_VARIABLE", null);
-            LogEvent evt = null;
+            LogEvent? evt = null;
             var log = new LoggerConfiguration()
                 .Enrich.WithEnvironmentVariable("CUSTOM_VARIABLE")
                 .WriteTo.Sink(new DelegatingSink(e => evt = e))
@@ -28,7 +27,7 @@ namespace Serilog.Tests.Enrichers
         public void EnvironmentVariable_PropertyValue_EnricherUsesSpecificPropertyValue()
         {
             Environment.SetEnvironmentVariable("CUSTOM_VARIABLE", null);
-            LogEvent evt = null;
+            LogEvent? evt = null;
             var log = new LoggerConfiguration()
                 .Enrich.WithEnvironmentVariable("CUSTOM_VARIABLE", "PropertyName")
                 .WriteTo.Sink(new DelegatingSink(e => evt = e))
@@ -44,7 +43,7 @@ namespace Serilog.Tests.Enrichers
         public void EnvironmentVariable_EnvVariableMissing_EnricherUsesSetValue()
         {
             Environment.SetEnvironmentVariable("CUSTOM_VARIABLE", "random-value");
-            LogEvent evt = null;
+            LogEvent? evt = null;
             var log = new LoggerConfiguration()
                 .Enrich.WithEnvironmentVariable("CUSTOM_VARIABLE")
                 .WriteTo.Sink(new DelegatingSink(e => evt = e))

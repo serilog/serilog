@@ -9,7 +9,7 @@ namespace Serilog.Tests.Enrichers
         [Fact]
         public void EnvironmentUserNameEnricherIsApplied()
         {
-            LogEvent evt = null;
+            LogEvent? evt = null;
             var log = new LoggerConfiguration()
                 .Enrich.WithEnvironmentUserName()
                 .WriteTo.Sink(new DelegatingSink(e => evt = e))
