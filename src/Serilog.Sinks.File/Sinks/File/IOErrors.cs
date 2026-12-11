@@ -16,13 +16,17 @@ namespace Serilog.Sinks.File;
 
 static class IOErrors
 {
+    // `ERROR_SHARING_VIOLATION` and `ERROR_LOCK_VIOLATION`, as HRESULTs.
+    const int WindowsSharingViolation = unchecked((int)0x80070020);
+    const int WindowsLockViolation = unchecked((int)0x80070021);
+
+    // On Unix, .NET reports a conflicting lock using the raw `EWOULDBLOCK` errno as the HRESULT. Each value
+    // is `EDEADLK` on the other platform family, which isn't produced when opening files.
+    const int LinuxWouldBlock = 11;
+    const int BsdWouldBlock = 35;
+
     public static bool IsLockedFile(IOException ex)
     {
-#if HRESULTS
-        var errorCode = System.Runtime.InteropServices.Marshal.GetHRForException(ex) & ((1 << 16) - 1);
-        return errorCode == 32 || errorCode == 33;
-#else
-        return true;
-#endif
+        return ex.HResult is WindowsSharingViolation or WindowsLockViolation or LinuxWouldBlock or BsdWouldBlock;
     }
 }

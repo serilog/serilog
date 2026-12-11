@@ -4,7 +4,7 @@ namespace Serilog.Sinks.File.Tests.Support;
 
 /// <inheritdoc />
 /// <summary>
-/// Demonstrates the use of <seealso cref="T:Serilog.FileLifecycleHooks" />, by failing to open for the given amount of times.
+/// Demonstrates the use of <seealso cref="FileLifecycleHooks" />, by failing to open for the given amount of times.
 /// </summary>
 class FailOpeningHook : FileLifecycleHooks
 {
@@ -27,7 +27,7 @@ class FailOpeningHook : FileLifecycleHooks
             var message = $"We failed on try {TimesOpened}, the file was locked: {_asFileLocked}";
 
             throw _asFileLocked
-                ? new IOException(message)
+                ? new IOException(message, unchecked((int)0x80070020)) // ERROR_SHARING_VIOLATION
                 : new Exception(message);
         }
 

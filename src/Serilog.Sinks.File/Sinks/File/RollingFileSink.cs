@@ -74,7 +74,7 @@ sealed class RollingFileSink : ILogEventSink, IFlushableFileSink, IDisposable, I
     {
         if (logEvent == null) throw new ArgumentNullException(nameof(logEvent));
 
-        bool failed;
+        string? failure = null;
         lock (_syncRoot)
         {
             if (_isDisposed) throw new ObjectDisposedException("The log file has been disposed.");
@@ -82,21 +82,30 @@ sealed class RollingFileSink : ILogEventSink, IFlushableFileSink, IDisposable, I
             var now = Clock.DateTimeNow;
             AlignCurrentFileTo(now);
 
-            while (_currentFile?.EmitOrOverflow(logEvent) == false && _rollOnFileSizeLimit)
+            while (_currentFile?.EmitOrOverflow(logEvent) == false)
             {
+                if (!_rollOnFileSizeLimit)
+                {
+                    failure = "the log file size limit has been reached and rolling on file size is not enabled";
+                    break;
+                }
+
                 AlignCurrentFileTo(now, nextSequence: true);
             }
 
-            failed = _currentFile == null;
+            if (_currentFile == null)
+            {
+                failure = "the target file could not be opened or created";
+            }
         }
 
-        if (failed)
+        if (failure != null)
         {
             // Support fallback chains without the overhead of throwing an exception.
             _failureListener.OnLoggingFailed(
                 this,
                 LoggingFailureKind.Permanent,
-                "the target file could not be opened or created",
+                failure,
                 [logEvent],
                 exception: null);
         }
@@ -194,7 +203,7 @@ sealed class RollingFileSink : ILogEventSink, IFlushableFileSink, IDisposable, I
                             LoggingFailureKind.Temporary,
                             $"file target {path} was locked, attempting to open next in sequence (attempt {attempt + 1})",
                             events: null,
-                            exception: null);
+                            ex);
                         sequence = (sequence ?? 0) + 1;
                         continue;
                     }
@@ -284,7 +293,7 @@ sealed class RollingFileSink : ILogEventSink, IFlushableFileSink, IDisposable, I
     {
         lock (_syncRoot)
         {
-            if (_currentFile == null) return;
+            if (_isDisposed) return;
             CloseFile();
             _isDisposed = true;
         }

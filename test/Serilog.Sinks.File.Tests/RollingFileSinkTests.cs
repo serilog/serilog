@@ -1,6 +1,8 @@
+using System.Globalization;
 using System.IO.Compression;
 using Xunit;
 using Serilog.Events;
+using Serilog.Formatting.Json;
 using Serilog.Sinks.File.Tests.Support;
 using Serilog.Configuration;
 using Serilog.Core;
@@ -20,7 +22,7 @@ public class RollingFileSinkTests
     {
         TestRollingEventSequence(
             (pf, wt) => wt.File(pf, shared: true, rollingInterval: RollingInterval.Day),
-            new[] { Some.InformationEvent() });
+            [Some.InformationEvent()]);
     }
 
     [Fact]
@@ -28,7 +30,7 @@ public class RollingFileSinkTests
     {
         TestRollingEventSequence(
             (pf, wt) => wt.File(pf, buffered: true, rollingInterval: RollingInterval.Day),
-            new[] { Some.InformationEvent() });
+            [Some.InformationEvent()]);
     }
 
     [Fact]
@@ -37,7 +39,7 @@ public class RollingFileSinkTests
         // Doesn't test flushing, but ensures we haven't broken basic logging
         TestRollingEventSequence(
             (pf, wt) => wt.File(pf, flushToDiskInterval: TimeSpan.FromMilliseconds(50), rollingInterval: RollingInterval.Day),
-            new[] { Some.InformationEvent() });
+            [Some.InformationEvent()]);
     }
 
     [Fact]
@@ -57,7 +59,7 @@ public class RollingFileSinkTests
 
         TestRollingEventSequence(
             (pf, wt) => wt.File(pf, retainedFileCountLimit: 2, rollingInterval: RollingInterval.Day),
-            new[] {e1, e2, e3},
+            [e1, e2, e3],
             files =>
             {
                 Assert.Equal(3, files.Count);
@@ -76,7 +78,7 @@ public class RollingFileSinkTests
 
         TestRollingEventSequence(
             (pf, wt) => wt.File(pf, retainedFileTimeLimit: TimeSpan.FromDays(1), rollingInterval: RollingInterval.Day),
-            new[] {e1, e2, e3},
+            [e1, e2, e3],
             files =>
             {
                 Assert.Equal(3, files.Count);
@@ -95,7 +97,7 @@ public class RollingFileSinkTests
 
         TestRollingEventSequence(
             (pf, wt) => wt.File(pf, retainedFileCountLimit: 2, retainedFileTimeLimit: TimeSpan.FromDays(1), rollingInterval: RollingInterval.Day),
-            new[] {e1, e2, e3},
+            [e1, e2, e3],
             files =>
             {
                 Assert.Equal(3, files.Count);
@@ -114,7 +116,7 @@ public class RollingFileSinkTests
 
         TestRollingEventSequence(
             (pf, wt) => wt.File(pf, retainedFileCountLimit: 2, retainedFileTimeLimit: TimeSpan.FromDays(10), rollingInterval: RollingInterval.Day),
-            new[] {e1, e2, e3},
+            [e1, e2, e3],
             files =>
             {
                 Assert.Equal(3, files.Count);
@@ -134,7 +136,7 @@ public class RollingFileSinkTests
 
         TestRollingEventSequence(
             (pf, wt) => wt.File(pf, retainedFileCountLimit: 2, rollingInterval: RollingInterval.Day, hooks: new ArchiveOldLogsHook(archiveDirectory)),
-            new[] {e1, e2, e3},
+            [e1, e2, e3],
             files =>
             {
                 Assert.Equal(3, files.Count);
@@ -157,7 +159,7 @@ public class RollingFileSinkTests
             e2 = Some.InformationEvent(e1.Timestamp.AddSeconds(1)),
             e3 = Some.InformationEvent(e1.Timestamp.AddMinutes(5)),
             e4 = Some.InformationEvent(e1.Timestamp.AddMinutes(31));
-        LogEvent[] logEvents = new[] { e1, e2, e3, e4 };
+        LogEvent[] logEvents = [e1, e2, e3, e4];
 
         foreach (var logEvent in logEvents)
         {
@@ -195,7 +197,7 @@ public class RollingFileSinkTests
             e2 = Some.InformationEvent(e1.Timestamp.AddSeconds(1)),
             e3 = Some.InformationEvent(e1.Timestamp.AddMinutes(5)),
             e4 = Some.InformationEvent(e1.Timestamp.AddMinutes(31));
-        LogEvent[] logEvents = new[] { e1, e2, e3, e4 };
+        LogEvent[] logEvents = [e1, e2, e3, e4];
 
         foreach (var logEvent in logEvents)
         {
@@ -231,7 +233,7 @@ public class RollingFileSinkTests
             e2 = Some.InformationEvent(e1.Timestamp.AddSeconds(1)),
             e3 = Some.InformationEvent(e1.Timestamp.AddMinutes(5)),
             e4 = Some.InformationEvent(e1.Timestamp.AddMinutes(31));
-        LogEvent[] logEvents = new[] { e1, e2, e3, e4 };
+        LogEvent[] logEvents = [e1, e2, e3, e4];
 
         foreach (var logEvent in logEvents)
         {
@@ -278,6 +280,96 @@ public class RollingFileSinkTests
     }
 
     [Fact]
+    public void WhenAFileHeaderExceedsTheSizeLimitEachFileAcceptsOneEvent()
+    {
+        var fileName = Some.String() + ".txt";
+        var header = new string('#', 100);
+        using var temp = new TempFolder();
+        using (var log = new LoggerConfiguration()
+            .WriteTo.File(Path.Combine(temp.Path, fileName), rollOnFileSizeLimit: true, fileSizeLimitBytes: 10,
+                hooks: new FileHeaderWriter(header), outputTemplate: "{Message}{NewLine}")
+            .CreateLogger())
+        {
+            log.Information("First");
+            log.Information("Second");
+            log.Information("Third");
+        }
+
+        var files = Directory.GetFiles(temp.Path)
+            .OrderBy(p => p, StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+
+        Assert.Equal(3, files.Length);
+        Assert.Equal([header, "First"], System.IO.File.ReadAllLines(files[0]));
+        Assert.Equal([header, "Second"], System.IO.File.ReadAllLines(files[1]));
+        Assert.Equal([header, "Third"], System.IO.File.ReadAllLines(files[2]));
+    }
+
+    [Fact]
+    public void WhenSizeLimitIsBreachedWithoutRollingOnSizeFailuresAreReported()
+    {
+        using var temp = new TempFolder();
+        var listener = new CapturingLoggingFailureListener();
+        using var sink = new RollingFileSink(Path.Combine(temp.Path, Some.String() + "-.txt"), new JsonFormatter(),
+            fileSizeLimitBytes: 1, retainedFileCountLimit: null, encoding: null, buffered: false, shared: false,
+            RollingInterval.Day, rollOnFileSizeLimit: false, hooks: null, retainedFileTimeLimit: null);
+        sink.SetFailureListener(listener);
+
+        LogEvent e1 = Some.InformationEvent(new DateTime(2012, 10, 28)),
+            e2 = Some.InformationEvent(e1.Timestamp.AddSeconds(1)),
+            e3 = Some.InformationEvent(e1.Timestamp.AddSeconds(2));
+
+        foreach (var logEvent in new[] { e1, e2, e3 })
+        {
+            Clock.SetTestDateTimeNow(logEvent.Timestamp.DateTime);
+            sink.Emit(logEvent);
+        }
+
+        Assert.Single(Directory.GetFiles(temp.Path));
+        Assert.Equal([e2, e3], listener.FailedEvents);
+    }
+
+    [Fact]
+    public void WhenDisposedBeforeAnyFileIsOpenedLaterEventsAreRejected()
+    {
+        using var temp = new TempFolder();
+        var sink = new RollingFileSink(Path.Combine(temp.Path, Some.String() + "-.txt"), new JsonFormatter(),
+            fileSizeLimitBytes: null, retainedFileCountLimit: null, encoding: null, buffered: false, shared: false,
+            RollingInterval.Day, rollOnFileSizeLimit: false, hooks: null, retainedFileTimeLimit: null);
+
+        sink.Dispose();
+
+        Clock.SetTestDateTimeNow(new DateTime(2012, 10, 28));
+        Assert.Throws<ObjectDisposedException>(() => sink.Emit(Some.InformationEvent()));
+        Assert.Empty(Directory.GetFiles(temp.Path));
+    }
+
+    [Fact]
+    public void WhenOpeningFailsWithANonLockIOErrorTheNextSequenceIsNotAttempted()
+    {
+        using var temp = new TempFolder();
+        var hook = new DiskFullHook();
+        using var sink = new RollingFileSink(Path.Combine(temp.Path, Some.String() + "-.txt"), new JsonFormatter(),
+            fileSizeLimitBytes: null, retainedFileCountLimit: null, encoding: null, buffered: false, shared: false,
+            RollingInterval.Day, rollOnFileSizeLimit: false, hook, retainedFileTimeLimit: null);
+
+        Clock.SetTestDateTimeNow(new DateTime(2012, 10, 28));
+        Assert.Throws<IOException>(() => sink.Emit(Some.InformationEvent()));
+        Assert.Equal(1, hook.TimesOpened);
+    }
+
+    sealed class DiskFullHook : FileLifecycleHooks
+    {
+        public int TimesOpened { get; private set; }
+
+        public override Stream OnFileOpened(string path, Stream underlyingStream, System.Text.Encoding encoding)
+        {
+            TimesOpened++;
+            throw new IOException("Disk full.");
+        }
+    }
+
+    [Fact]
     public void WhenStreamWrapperSpecifiedIsUsedForRolledFiles()
     {
         var gzipWrapper = new GZipHooks();
@@ -302,9 +394,11 @@ public class RollingFileSinkTests
                 log.Write(logEvent);
             }
 
-            files = Directory.GetFiles(temp.Path)
-                .OrderBy(p => p, StringComparer.OrdinalIgnoreCase)
-                .ToArray();
+            files =
+            [
+                .. Directory.GetFiles(temp.Path)
+                    .OrderBy(p => p, StringComparer.OrdinalIgnoreCase)
+            ];
 
             Assert.Equal(3, files.Length);
             Assert.True(files[0].EndsWith(fileName), files[0]);
@@ -403,6 +497,6 @@ public class RollingFileSinkTests
 
     static string ExpectedFileName(string fileName, DateTimeOffset timestamp, string pattern)
     {
-        return fileName.Replace(".txt", timestamp.ToString(pattern) + ".txt");
+        return fileName.Replace(".txt", timestamp.ToString(pattern, CultureInfo.InvariantCulture) + ".txt");
     }
 }
