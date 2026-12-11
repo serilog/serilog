@@ -332,6 +332,8 @@ public class ConfigurationReaderTests
     [InlineData("off", LevelAlias.Off)]
     [InlineData("Minimum", LevelAlias.Minimum)]
     [InlineData("Maximum", LevelAlias.Maximum)]
+    [InlineData(" Fatal ", LogEventLevel.Fatal)]
+    [InlineData(" Off ", LevelAlias.Off)]
     public void TryParseLogEventLevelHandlesAllLevelValues(string value, LogEventLevel expected)
     {
         Assert.True(ConfigurationReader.TryParseLogEventLevel(value, out var result));
@@ -343,6 +345,9 @@ public class ConfigurationReaderTests
     [InlineData("$switch")]
     [InlineData("")]
     [InlineData(null)]
+    [InlineData("3")]
+    [InlineData("42")]
+    [InlineData("Debug,Error")]
     public void TryParseLogEventLevelReturnsFalseForInvalidValues(string? value)
     {
         Assert.False(ConfigurationReader.TryParseLogEventLevel(value, out _));

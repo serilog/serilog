@@ -91,7 +91,7 @@ class KeyValuePairSettings : ILoggerSettings
         var declaredLevelSwitches = ParseNamedLevelSwitchDeclarationDirectives(directives);
 
         if (directives.TryGetValue(MinimumLevelDirective, out var minimumLevelDirective) &&
-            Enum.TryParse(minimumLevelDirective, out LogEventLevel minimumLevel))
+            TryParseLogEventLevel(minimumLevelDirective, out var minimumLevel))
         {
             loggerConfiguration.MinimumLevel.Is(minimumLevel);
         }
@@ -114,7 +114,7 @@ class KeyValuePairSettings : ILoggerSettings
         {
             var namespacePrefix = minimumLevelOverrideDirective.Key.Substring(MinimumLevelOverrideDirectivePrefix.Length);
 
-            if (Enum.TryParse(minimumLevelOverrideDirective.Value, out LogEventLevel overriddenLevel))
+            if (TryParseLogEventLevel(minimumLevelOverrideDirective.Value, out var overriddenLevel))
             {
                 loggerConfiguration.MinimumLevel.Override(namespacePrefix, overriddenLevel);
             }
@@ -192,13 +192,52 @@ class KeyValuePairSettings : ILoggerSettings
             }
             else
             {
-                var initialLevel = (LogEventLevel)Enum.Parse(typeof(LogEventLevel), switchInitialLevel);
+                if (!TryParseLogEventLevel(switchInitialLevel, out var initialLevel))
+                {
+                    throw new ArgumentException($"The value \"{switchInitialLevel}\" is not a valid initial level for the Level Switch \"{switchName}\".");
+                }
+
                 newSwitch = new(initialLevel);
             }
 
             namedSwitches.Add(switchName, newSwitch);
         }
         return namedSwitches;
+    }
+
+    internal static bool TryParseLogEventLevel(string? value, out LogEventLevel level)
+    {
+        var name = value?.Trim();
+
+        if (string.Equals(name, "Off", StringComparison.OrdinalIgnoreCase))
+        {
+            level = LevelAlias.Off;
+            return true;
+        }
+
+        if (string.Equals(name, "Minimum", StringComparison.OrdinalIgnoreCase))
+        {
+            level = LevelAlias.Minimum;
+            return true;
+        }
+
+        if (string.Equals(name, "Maximum", StringComparison.OrdinalIgnoreCase))
+        {
+            level = LevelAlias.Maximum;
+            return true;
+        }
+
+        // `Enum.TryParse()` also accepts numeric values and comma-separated lists, so the result is only used when
+        // the value is the name of a level.
+        if (Enum.TryParse(name, ignoreCase: true, out level) &&
+            Enum.IsDefined(typeof(LogEventLevel), level) &&
+            string.Equals(name, level.ToString(), StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        level = default;
+        return false;
     }
 
     static LoggingLevelSwitch LookUpSwitchByName(string switchName, IReadOnlyDictionary<string, LoggingLevelSwitch> declaredLevelSwitches)

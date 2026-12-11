@@ -193,7 +193,7 @@ public static class FileLoggerExtensions
         var levelOverrides = new Dictionary<string, LogLevel>();
         foreach (var overr in configuration.GetSection("LogLevel").GetChildren().Where(cfg => cfg.Key != "Default"))
         {
-            if (!Enum.TryParse(overr.Value, out LogLevel value))
+            if (!Enum.TryParse(overr.Value, ignoreCase: true, out LogLevel value))
             {
                 SelfLog.WriteLine("The level override setting `{0}` for `{1}` is invalid", overr.Value, overr.Key);
                 continue;

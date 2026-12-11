@@ -624,27 +624,35 @@ class ConfigurationReader : IConfigurationReader
 
     internal static bool TryParseLogEventLevel(string? value, out LogEventLevel level)
     {
-        // Try parsing as LevelAlias first (handles "Off", "Minimum", "Maximum")
-        if (string.Equals(value, "Off", StringComparison.OrdinalIgnoreCase))
+        var name = value?.Trim();
+
+        if (string.Equals(name, "Off", StringComparison.OrdinalIgnoreCase))
         {
             level = LevelAlias.Off;
             return true;
         }
 
-        if (string.Equals(value, "Minimum", StringComparison.OrdinalIgnoreCase))
+        if (string.Equals(name, "Minimum", StringComparison.OrdinalIgnoreCase))
         {
             level = LevelAlias.Minimum;
             return true;
         }
 
-        if (string.Equals(value, "Maximum", StringComparison.OrdinalIgnoreCase))
+        if (string.Equals(name, "Maximum", StringComparison.OrdinalIgnoreCase))
         {
             level = LevelAlias.Maximum;
             return true;
         }
 
-        // Try parsing as LogEventLevel enum
-        return Enum.TryParse(value, ignoreCase: true, out level);
+        if (Enum.TryParse(name, ignoreCase: true, out level) &&
+            Enum.IsDefined(typeof(LogEventLevel), level) &&
+            string.Equals(name, level.ToString(), StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        level = default;
+        return false;
     }
 
 }

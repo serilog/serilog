@@ -50,7 +50,7 @@ class FailureAwareBatchScheduler
             throw new ArgumentOutOfRangeException(nameof(bufferingTimeLimit), "The buffering time limit must be a positive timespan.");
 
         if (bufferingTimeLimit > MaximumBufferingTimeLimit)
-            throw new ArgumentOutOfRangeException(nameof(bufferingTimeLimit), "The buffering time limit must be less than `int.MaxValue` milliseconds.");
+            throw new ArgumentOutOfRangeException(nameof(bufferingTimeLimit), "The buffering time limit must not be greater than `int.MaxValue` milliseconds.");
 
         if (retryTimeLimit < TimeSpan.Zero)
             throw new ArgumentOutOfRangeException(nameof(retryTimeLimit), "The retry time limit must be a positive timespan.");
