@@ -123,11 +123,17 @@ class ObjectArgumentValue : ConfigurationArgumentValue
             },
         };
 
-        var type = typeDirective switch
+        Type? type = null;
+        if (!string.IsNullOrEmpty(typeDirective))
         {
-            not null => Type.GetType(section.GetValue<string>(typeDirective)!, throwOnError: false),
-            null => null,
-        };
+            var typeDirectiveValue = section.GetValue<string>(typeDirective!)!;
+            type = Type.GetType(typeDirectiveValue, throwOnError: false);
+            if (type == null)
+            {
+                // Non-throwing to preserve compatibility for now.
+                SelfLog.WriteLine($"Configured argument type {typeDirectiveValue} could not be loaded");
+            }
+        }
 
         if (type is null or { IsAbstract: true })
         {
