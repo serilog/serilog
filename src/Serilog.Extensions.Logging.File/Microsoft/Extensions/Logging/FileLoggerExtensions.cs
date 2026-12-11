@@ -96,7 +96,7 @@ public static class FileLoggerExtensions
     /// Adds a file logger initialized from the supplied configuration section.
     /// </summary>
     /// <param name="loggingBuilder">The logging builder.</param>
-    /// <param name="pathFormat">Filname to write. The filename may include {Date} to specify how the date portion of the
+    /// <param name="pathFormat">Filename to write. The filename may include {Date} to specify how the date portion of the
     /// filename is calculated. May include environment variables.</param>
     /// <param name="minimumLevel">The level below which events will be suppressed (the default is <see cref="LogLevel.Information"/>).</param>
     /// <param name="levelOverrides">A dictionary mapping logger name prefixes to minimum logging levels.</param>
@@ -179,7 +179,7 @@ public static class FileLoggerExtensions
         var defaultLevel = configuration["LogLevel:Default"];
         if (!string.IsNullOrWhiteSpace(defaultLevel))
         {
-            if (!Enum.TryParse(defaultLevel, out minimumLevel))
+            if (!Enum.TryParse(defaultLevel, ignoreCase: true, out minimumLevel))
             {
                 SelfLog.WriteLine("The minimum level setting `{0}` is invalid", defaultLevel);
                 minimumLevel = LogLevel.Information;
