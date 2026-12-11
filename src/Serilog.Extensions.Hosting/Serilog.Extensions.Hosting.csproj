@@ -31,7 +31,7 @@
     <None Include="README.md" Pack="true" Visible="false" PackagePath="" />
     <ProjectReference Include="..\Serilog\Serilog.csproj" />
     <ProjectReference Include="..\Serilog.Extensions.Logging\Serilog.Extensions.Logging.csproj" />
-    <PackageReference Include="PolySharp" Version="1.14.1" PrivateAssets="All" />
+    <PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="All" />
   </ItemGroup>
 
   <!-- The versions of all references in this group must match the major and minor components of the version in Version.props. -->
@@ -42,5 +42,5 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.0" />
   </ItemGroup>
-  
+
 </Project>

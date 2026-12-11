@@ -47,6 +47,6 @@
     </ItemGroup>
 
     <ItemGroup Condition=" '$(TargetFramework)' == 'netstandard2.0' or '$(TargetFramework)' == 'net471' or '$(TargetFramework)' == 'net462' ">
-        <PackageReference Include="Nullable" Version="1.3.1" PrivateAssets="all" />
+        <PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="all" />
     </ItemGroup>
 </Project>
