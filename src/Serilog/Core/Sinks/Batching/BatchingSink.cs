@@ -236,7 +236,7 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
         return false;
     }
 
-    internal void DrainOnFailure(LoggingFailureKind kind, string message, Exception? exception, bool ignoreShutdownSignal = false)
+    void DrainOnFailure(LoggingFailureKind kind, string message, Exception? exception, bool ignoreShutdownSignal = false)
     {
         const int bufferLimit = 1024;
         var buffer = new List<LogEvent>();
@@ -339,7 +339,7 @@ sealed class BatchingSink : ILogEventSink, IDisposable, ISetLoggingFailureListen
         }
 #endif
 
-    internal void SignalShutdown()
+    void SignalShutdown()
     {
         lock (_stateLock)
         {
