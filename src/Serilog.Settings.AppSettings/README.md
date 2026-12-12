@@ -85,7 +85,7 @@ Any environment variables specified in a setting value (e.g. `%TEMP%`) will be e
 
 ### Using sink extensions from additional assemblies
 
-To use sinks and enrichers from additional assemblies, specify them with a `serilog:using` key.
+To use sinks, enrichers, filters and destructuring configuration methods from additional assemblies, specify them with a `serilog:using` key.
 
 For example, to use configuration from the `Serilog.Sinks.EventLog` assembly:
 
@@ -102,6 +102,12 @@ For example, to add the property `Release` with the value `"1.2-develop"` to all
 
 ```xml 
     <add key="serilog:enrich:with-property:Release" value="1.2-develop" />
+```
+
+An enricher type can also be applied with the `serilog:enrich:With.enricher` setting, giving the assembly-qualified name of the enricher type — the app settings equivalent of `Enrich.With<TEnricher>()` in code:
+
+```xml
+    <add key="serilog:enrich:With.enricher" value="MyApp.MyEnricher, MyAssembly" />
 ```
 
 ### Adding minimum level overrides
@@ -127,7 +133,13 @@ and in XML
 
 ### Filtering
 
-Filters can be specified using the _Serilog.Filters.Expressions_ package; see the [README](https://github.com/serilog/serilog-filters-expressions) there for more information.
+A filter type can be applied with the `serilog:filter:With.filter` setting, giving the assembly-qualified name of the filter type — the app settings equivalent of `Filter.With<TFilter>()` in code:
+
+```xml
+    <add key="serilog:filter:With.filter" value="MyApp.MyFilter, MyAssembly" />
+```
+
+Filters can also be specified using the _Serilog.Filters.Expressions_ package; see the [README](https://github.com/serilog/serilog-filters-expressions) there for more information.
 
 ### Setting values from enumerations
 
@@ -162,3 +174,14 @@ and in XML
 <add key="serilog:destructure:AsScalar.scalarType" value="System.Version" />
 <add key="serilog:destructure:With.policy" value="My.CustomPolicy, MyAssembly, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" />
 ```
+
+Where code would use the generic overloads `Destructure.With<T>()` or `Destructure.AsScalar<T>()`, app settings give the type name as the setting value instead, as shown above (`With.policy` and `AsScalar.scalarType`). For `AsScalar`, either a short type name such as `System.Version` or an assembly-qualified name can be used; for `With.policy`, give the assembly-qualified name of a policy type with a parameterless constructor. Each callable method can be specified only once, since setting keys must be unique.
+
+Extension methods for `LoggerDestructuringConfiguration` from assemblies named with a `serilog:using` key can be called the same way, using the extension method name and its argument names. For example, an extension method `WithRedactedProperties(this LoggerDestructuringConfiguration, string propertyName)` can be configured with:
+
+```xml
+    <add key="serilog:using:MyApp" value="MyApp" />
+    <add key="serilog:destructure:WithRedactedProperties.propertyName" value="Password" />
+```
+
+Destructuring methods whose parameters cannot be represented in app settings — such as `ByTransforming<T>()` and `ByTransformingWhere<T>()`, which take a `Func<...>` in code — cannot be called from app settings. Use a destructuring policy (`With.policy`, above) or an extension method with settings-friendly parameters instead.
