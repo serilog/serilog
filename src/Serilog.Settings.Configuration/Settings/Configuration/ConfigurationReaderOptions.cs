@@ -16,6 +16,18 @@ public sealed class ConfigurationReaderOptions
     /// <param name="assemblies">A collection of assemblies that contains sinks and other types.</param>
     /// <exception cref="ArgumentNullException">The <paramref name="assemblies"/> argument is null.</exception>
     /// <exception cref="ArgumentException">The <paramref name="assemblies"/> argument is empty.</exception>
+    /// <example>
+    /// Read configuration using types from the Serilog and Serilog.Sinks.File assemblies:
+    /// <code>
+    /// var options = new ConfigurationReaderOptions(
+    ///     typeof(LoggerConfiguration).Assembly,                // Serilog
+    ///     typeof(FileLoggerConfigurationExtensions).Assembly); // Serilog.Sinks.File
+    ///
+    /// Log.Logger = new LoggerConfiguration()
+    ///     .ReadFrom.Configuration(configuration, options)
+    ///     .CreateLogger();
+    /// </code>
+    /// </example>
     public ConfigurationReaderOptions(params Assembly[] assemblies)
     {
         Assemblies = assemblies ?? throw new ArgumentNullException(nameof(assemblies));

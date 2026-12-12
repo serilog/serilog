@@ -4,22 +4,16 @@ using Serilog.Formatting;
 using Serilog.Settings.Configuration.Assemblies;
 using Serilog.Settings.Configuration.Tests.Support;
 using System.Reflection;
-using static Serilog.Settings.Configuration.Tests.DummyLoggerConfigurationExtensions;
 using static Serilog.Settings.Configuration.Tests.Support.ConfigurationReaderTestHelpers;
 
 namespace Serilog.Settings.Configuration.Tests;
 
 public class ConfigurationReaderTests
 {
-    readonly ConfigurationReader _configurationReader;
-
-    public ConfigurationReaderTests()
-    {
-        _configurationReader = new ConfigurationReader(
-            JsonStringConfigSource.LoadSection("{ \"Serilog\": {  } }", "Serilog"),
-            AssemblyFinder.ForSource(ConfigurationAssemblySource.UseLoadedAssemblies),
-            new ConfigurationReaderOptions());
-    }
+    readonly ConfigurationReader _configurationReader = new(
+        JsonStringConfigSource.LoadSection("{ \"Serilog\": {  } }", "Serilog"),
+        AssemblyFinder.ForSource(ConfigurationAssemblySource.UseLoadedAssemblies),
+        new ConfigurationReaderOptions());
 
     [Fact]
     public void WriteToSupportSimplifiedSyntax()
@@ -213,9 +207,9 @@ public class ConfigurationReaderTests
     public static IEnumerable<object[]> ObjectMinimumLevel =>
     [
         [GetConfigRoot(appsettingsJsonLevel: minimumLevelObjectTemplate.Format(LogEventLevel.Error)), LogEventLevel.Error],
-        [GetConfigRoot(appsettingsJsonLevel: minimumLevelObjectTemplate.Format(LogEventLevel.Error.ToString().ToUpper())), LogEventLevel.Error],
+        [GetConfigRoot(appsettingsJsonLevel: minimumLevelObjectTemplate.Format(nameof(LogEventLevel.Error).ToUpperInvariant())), LogEventLevel.Error],
         [GetConfigRoot(appsettingsDevelopmentJsonLevel: minimumLevelObjectTemplate.Format(LogEventLevel.Error)), LogEventLevel.Error],
-        [GetConfigRoot(envVariables: new Dictionary<string, string?>{{minimumLevelObjectKey, LogEventLevel.Error.ToString() } }), LogEventLevel.Error],
+        [GetConfigRoot(envVariables: new Dictionary<string, string?>{{minimumLevelObjectKey, nameof(LogEventLevel.Error) } }), LogEventLevel.Error],
         [GetConfigRoot(
             appsettingsJsonLevel: minimumLevelObjectTemplate.Format(LogEventLevel.Error),
             appsettingsDevelopmentJsonLevel: minimumLevelObjectTemplate.Format(LogEventLevel.Debug)),
@@ -331,6 +325,34 @@ public class ConfigurationReaderTests
         Assert.Throws<InvalidOperationException>(() => ConfigurationReader.ParseLogEventLevel(value));
     }
 
+    [Theory]
+    [InlineData("Information", LogEventLevel.Information)]
+    [InlineData("warning", LogEventLevel.Warning)]
+    [InlineData("Off", LevelAlias.Off)]
+    [InlineData("off", LevelAlias.Off)]
+    [InlineData("Minimum", LevelAlias.Minimum)]
+    [InlineData("Maximum", LevelAlias.Maximum)]
+    [InlineData(" Fatal ", LogEventLevel.Fatal)]
+    [InlineData(" Off ", LevelAlias.Off)]
+    public void TryParseLogEventLevelHandlesAllLevelValues(string value, LogEventLevel expected)
+    {
+        Assert.True(ConfigurationReader.TryParseLogEventLevel(value, out var result));
+        Assert.Equal(expected, result);
+    }
+
+    [Theory]
+    [InlineData("InvalidLevel")]
+    [InlineData("$switch")]
+    [InlineData("")]
+    [InlineData(null)]
+    [InlineData("3")]
+    [InlineData("42")]
+    [InlineData("Debug,Error")]
+    public void TryParseLogEventLevelReturnsFalseForInvalidValues(string? value)
+    {
+        Assert.False(ConfigurationReader.TryParseLogEventLevel(value, out _));
+    }
+
     [Fact]
     public void ParamsStringArrayParameter_WithNoArgsSupplied_IsMatchedAsOptional()
     {
@@ -416,7 +438,7 @@ public class ConfigurationReaderTests
     public void UnsupportedCollection_LogsToSelfLogAndReturnsNull()
     {
         var logs = new List<string>();
-        Serilog.Debugging.SelfLog.Enable(msg => logs.Add(msg));
+        Debugging.SelfLog.Enable(msg => logs.Add(msg));
 
         try
         {
@@ -428,14 +450,14 @@ public class ConfigurationReaderTests
             var method = typeof(BrokenLoggerConfigurationExtensions).GetMethod("DummyBrokenCollection")!;
             var param = method.GetParameters().Last();
 
-            var result = reader.GetImplicitValueForNotSpecifiedKey(param, method);
+            _ = reader.GetImplicitValueForNotSpecifiedKey(param, method);
 
             Assert.NotEmpty(logs);
             Assert.Contains(logs, l => l.Contains("Unable to create an implicit instance"));
         }
         finally
         {
-            Serilog.Debugging.SelfLog.Disable();
+            Debugging.SelfLog.Disable();
         }
     }
 }

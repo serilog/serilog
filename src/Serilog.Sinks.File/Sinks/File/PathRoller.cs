@@ -83,8 +83,11 @@ sealed class PathRoller
             var incGroup = match.Groups[SequenceNumberMatchGroup];
             if (incGroup.Captures.Count != 0)
             {
-                var incPart = incGroup.Captures[0].Value.Substring(1);
-                inc = int.Parse(incPart, CultureInfo.InvariantCulture);
+                var incPart = incGroup.Captures[0].Value[1..];
+                if (!int.TryParse(incPart, NumberStyles.None, CultureInfo.InvariantCulture, out var parsed))
+                    continue;
+
+                inc = parsed;
             }
 
             DateTime? period = null;

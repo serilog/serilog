@@ -22,7 +22,7 @@
   <ItemGroup>
     <None Include="..\..\assets\icon.png" Pack="true" Visible="false" PackagePath="" />
     <None Include="README.md" Pack="true" Visible="false" PackagePath="" />
-    <PackageReference Include="PolySharp" Version="1.15.0" PrivateAssets="All" />
+    <PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="All" />
     <ProjectReference Include="..\Serilog\Serilog.csproj" />
     <PackageReference Include="MailKit" Version="5.0.0" />
   </ItemGroup>

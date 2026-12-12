@@ -18,7 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Serilog\Serilog.csproj" />
-    <PackageReference Include="Nullable" Version="1.3.1" PrivateAssets="All" />
+    <PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="All" />
   </ItemGroup>
 
   <ItemGroup>
@@ -26,7 +26,7 @@
   </ItemGroup>
 
   <PropertyGroup Condition=" '$(TargetFrameworkIdentifier)' == '.NETFramework' ">
-    <DefineConstants>$(DefineConstants);ATOMIC_APPEND;HRESULTS</DefineConstants>
+    <DefineConstants>$(DefineConstants);ATOMIC_APPEND</DefineConstants>
   </PropertyGroup>
 
   <PropertyGroup Condition=" '$(TargetFrameworkIdentifier)' != '.NETFramework' ">

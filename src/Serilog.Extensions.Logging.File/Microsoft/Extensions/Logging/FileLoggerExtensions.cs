@@ -96,7 +96,7 @@ public static class FileLoggerExtensions
     /// Adds a file logger initialized from the supplied configuration section.
     /// </summary>
     /// <param name="loggingBuilder">The logging builder.</param>
-    /// <param name="pathFormat">Filname to write. The filename may include {Date} to specify how the date portion of the
+    /// <param name="pathFormat">Filename to write. The filename may include {Date} to specify how the date portion of the
     /// filename is calculated. May include environment variables.</param>
     /// <param name="minimumLevel">The level below which events will be suppressed (the default is <see cref="LogLevel.Information"/>).</param>
     /// <param name="levelOverrides">A dictionary mapping logger name prefixes to minimum logging levels.</param>
@@ -134,8 +134,8 @@ public static class FileLoggerExtensions
 
         if (outputTemplate == null) throw new ArgumentNullException(nameof(outputTemplate));
 
-        var formatter = isJson ?
-            (ITextFormatter)new RenderedCompactJsonFormatter() :
+        ITextFormatter formatter = isJson ?
+            new RenderedCompactJsonFormatter() :
             new MessageTemplateTextFormatter(outputTemplate);
 
         var path = Environment.ExpandEnvironmentVariables(pathFormat);
@@ -145,7 +145,7 @@ public static class FileLoggerExtensions
         }
         else
         {
-            SelfLog.WriteLine("The log file name `{0}` should end with `{Date}`; other formats or rolling strategies are not supported", path);
+            SelfLog.WriteLine("The log file name `{0}` should end with `{{Date}}`; other formats or rolling strategies are not supported", path);
         }
 
         var configuration = new LoggerConfiguration()
@@ -179,7 +179,7 @@ public static class FileLoggerExtensions
         var defaultLevel = configuration["LogLevel:Default"];
         if (!string.IsNullOrWhiteSpace(defaultLevel))
         {
-            if (!Enum.TryParse(defaultLevel, out minimumLevel))
+            if (!Enum.TryParse(defaultLevel, ignoreCase: true, out minimumLevel))
             {
                 SelfLog.WriteLine("The minimum level setting `{0}` is invalid", defaultLevel);
                 minimumLevel = LogLevel.Information;
@@ -193,7 +193,7 @@ public static class FileLoggerExtensions
         var levelOverrides = new Dictionary<string, LogLevel>();
         foreach (var overr in configuration.GetSection("LogLevel").GetChildren().Where(cfg => cfg.Key != "Default"))
         {
-            if (!Enum.TryParse(overr.Value, out LogLevel value))
+            if (!Enum.TryParse(overr.Value, ignoreCase: true, out LogLevel value))
             {
                 SelfLog.WriteLine("The level override setting `{0}` for `{1}` is invalid", overr.Value, overr.Key);
                 continue;

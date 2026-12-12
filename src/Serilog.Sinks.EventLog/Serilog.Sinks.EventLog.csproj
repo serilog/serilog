@@ -21,7 +21,7 @@
 
     <ItemGroup>
         <ProjectReference Include="..\Serilog\Serilog.csproj" />
-        <PackageReference Include="PolySharp" Version="1.14.1" PrivateAssets="all" />
+        <PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="all" />
     </ItemGroup>
 
     <ItemGroup Condition="$(TargetFrameworkIdentifier) != '.NETFramework'">

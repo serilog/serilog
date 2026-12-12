@@ -666,4 +666,97 @@ public class KeyValuePairSettingsTests
         log.ForContext("User", "the user").Write(Some.InformationEvent());
         Assert.NotNull(evt);
     }
+
+    [Theory]
+    [InlineData("Information", LogEventLevel.Information)]
+    [InlineData("warning", LogEventLevel.Warning)]
+    [InlineData(" Fatal ", LogEventLevel.Fatal)]
+    [InlineData("Off", LevelAlias.Off)]
+    [InlineData("off", LevelAlias.Off)]
+    [InlineData(" Off ", LevelAlias.Off)]
+    [InlineData("Minimum", LevelAlias.Minimum)]
+    [InlineData("Maximum", LevelAlias.Maximum)]
+    public void LevelNamesAndAliasesAreParsed(string value, LogEventLevel expected)
+    {
+        Assert.True(KeyValuePairSettings.TryParseLogEventLevel(value, out var result));
+        Assert.Equal(expected, result);
+    }
+
+    [Theory]
+    [InlineData("InvalidLevel")]
+    [InlineData("$switch")]
+    [InlineData("")]
+    [InlineData(null)]
+    [InlineData("3")]
+    [InlineData("42")]
+    [InlineData("Debug,Error")]
+    public void InvalidLevelsAreNotParsed(string? value)
+    {
+        Assert.False(KeyValuePairSettings.TryParseLogEventLevel(value, out _));
+    }
+
+    [Theory]
+    [InlineData("warning", false, true)]
+    [InlineData("Off", false, false)]
+    [InlineData("Minimum", true, true)]
+    public void MinimumLevelAcceptsAliasesAndIgnoresCase(string minimumLevel, bool informationEnabled, bool fatalEnabled)
+    {
+        var log = new LoggerConfiguration()
+            .ReadFrom.KeyValuePairs(new Dictionary<string, string>
+            {
+                ["minimum-level"] = minimumLevel
+            })
+            .CreateLogger();
+
+        Assert.Equal(informationEnabled, log.IsEnabled(LogEventLevel.Information));
+        Assert.Equal(fatalEnabled, log.IsEnabled(LogEventLevel.Fatal));
+    }
+
+    [Theory]
+    [InlineData("error", false, true)]
+    [InlineData("Off", false, false)]
+    public void MinimumLevelOverridesAcceptAliasesAndIgnoreCase(string overrideLevel, bool warningEnabled, bool fatalEnabled)
+    {
+        var log = new LoggerConfiguration()
+            .ReadFrom.KeyValuePairs(new Dictionary<string, string>
+            {
+                ["minimum-level:override:System"] = overrideLevel
+            })
+            .CreateLogger();
+
+        var systemLogger = log.ForContext<WeakReference>();
+        Assert.Equal(warningEnabled, systemLogger.IsEnabled(LogEventLevel.Warning));
+        Assert.Equal(fatalEnabled, systemLogger.IsEnabled(LogEventLevel.Fatal));
+        Assert.True(log.IsEnabled(LogEventLevel.Information));
+    }
+
+    [Theory]
+    [InlineData("warning", false, true)]
+    [InlineData("Off", false, false)]
+    public void LevelSwitchInitialLevelAcceptsAliasesAndIgnoresCase(string initialLevel, bool informationEnabled, bool fatalEnabled)
+    {
+        var log = new LoggerConfiguration()
+            .ReadFrom.KeyValuePairs(new Dictionary<string, string>
+            {
+                ["level-switch:$switch1"] = initialLevel,
+                ["minimum-level:controlled-by"] = "$switch1"
+            })
+            .CreateLogger();
+
+        Assert.Equal(informationEnabled, log.IsEnabled(LogEventLevel.Information));
+        Assert.Equal(fatalEnabled, log.IsEnabled(LogEventLevel.Fatal));
+    }
+
+    [Fact]
+    public void LevelSwitchWithInvalidInitialLevelThrows()
+    {
+        var ex = Assert.Throws<ArgumentException>(() => new LoggerConfiguration()
+            .ReadFrom.KeyValuePairs(new Dictionary<string, string>
+            {
+                ["level-switch:$switch1"] = "Loud"
+            }));
+
+        Assert.Contains("Loud", ex.Message);
+        Assert.Contains("$switch1", ex.Message);
+    }
 }

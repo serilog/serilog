@@ -32,6 +32,7 @@ public sealed class FileSink : IFileSink, IDisposable, ISetLoggingFailureListene
     readonly bool _buffered;
     readonly object _syncRoot = new();
     readonly WriteCountingStream? _countingStreamWrapper;
+    bool _isEmptyFileAwaitingFirstEvent;
 
     ILoggingFailureListener _failureListener = SelfLog.FailureListener;
 
@@ -82,8 +83,10 @@ public sealed class FileSink : IFileSink, IDisposable, ISetLoggingFailureListene
             Directory.CreateDirectory(directory);
         }
 
+        // FUTURE: consider taking an exclusive lock on Unix.
         Stream outputStream = _underlyingStream = System.IO.File.Open(path, FileMode.OpenOrCreate, FileAccess.Write, FileShare.Read);
         outputStream.Seek(0, SeekOrigin.End);
+        _isEmptyFileAwaitingFirstEvent = _underlyingStream.Length == 0;
 
         if (_fileSizeLimitBytes != null)
         {
@@ -115,13 +118,14 @@ public sealed class FileSink : IFileSink, IDisposable, ISetLoggingFailureListene
         if (logEvent == null) throw new ArgumentNullException(nameof(logEvent));
         lock (_syncRoot)
         {
-            if (_fileSizeLimitBytes != null)
+            if (_fileSizeLimitBytes != null && !_isEmptyFileAwaitingFirstEvent)
             {
                 if (_countingStreamWrapper!.CountedLength >= _fileSizeLimitBytes.Value)
                     return false;
             }
 
             _textFormatter.Format(logEvent, _output);
+            _isEmptyFileAwaitingFirstEvent = false;
 
             if (logEvent.Level == LogEventLevel.Fatal)
                 FlushToDisk();

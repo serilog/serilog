@@ -72,6 +72,7 @@ public sealed class SharedFileSink : IFileSink, IDisposable, ISetLoggingFailureL
         }
 
         var mutexName = Path.GetFullPath(path).Replace(Path.DirectorySeparatorChar, ':') + MutexNameSuffix;
+        // Mutex is session-local.
         _mutex = new Mutex(false, mutexName);
         _underlyingStream = System.IO.File.Open(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite);
         _output = new StreamWriter(_underlyingStream, encoding ?? new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));

@@ -60,8 +60,18 @@ public class PathRollerTests
         var roller = new PathRoller("log-.txt", RollingInterval.Day);
         const string similar1 = "log-0.txt";
         const string similar2 = "log-hello.txt";
-        var matched = roller.SelectMatches(new[] { similar1, similar2 });
+        var matched = roller.SelectMatches([similar1, similar2]);
         Assert.Empty(matched);
+    }
+
+    [Fact]
+    public void MatchingExcludesFilesWithOutOfRangeSequenceNumbers()
+    {
+        var roller = new PathRoller("log-.txt", RollingInterval.Day);
+        const string outOfRange = "log-20130714_99999999999.txt";
+        const string inRange = "log-20130714_001.txt";
+        var matched = roller.SelectMatches([outOfRange, inRange]);
+        Assert.Equal(inRange, Assert.Single(matched).Filename);
     }
 
     [Fact]
@@ -77,7 +87,7 @@ public class PathRollerTests
     public void MatchingSelectsFiles(string template, string zeroth, string thirtyFirst, RollingInterval interval)
     {
         var roller = new PathRoller(template, interval);
-        var matched = roller.SelectMatches(new[] { zeroth, thirtyFirst }).ToArray();
+        var matched = roller.SelectMatches([zeroth, thirtyFirst]).ToArray();
         Assert.Equal(2, matched.Length);
         Assert.Null(matched[0].SequenceNumber);
         Assert.Equal(31, matched[1].SequenceNumber);
@@ -89,7 +99,7 @@ public class PathRollerTests
     public void MatchingParsesSubstitutions(string template, string newer, string older, RollingInterval interval)
     {
         var roller = new PathRoller(template, interval);
-        var matched = roller.SelectMatches(new[] { older, newer }).OrderByDescending(m => m.DateTime).Select(m => m.Filename).ToArray();
+        var matched = roller.SelectMatches([older, newer]).OrderByDescending(m => m.DateTime).Select(m => m.Filename).ToArray();
         Assert.Equal(new[] { newer, older }, matched);
     }
 }

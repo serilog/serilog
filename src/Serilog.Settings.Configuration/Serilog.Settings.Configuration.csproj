@@ -16,7 +16,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="PolySharp" Version="1.15.0" PrivateAssets="All" />
+    <PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="All" />
     <ProjectReference Include="..\Serilog\Serilog.csproj" />
     <None Include="..\..\assets\icon.png" Pack="true" PackagePath="" Visible="false" />
     <None Include="README.md" Pack="true" PackagePath="" Visible="false" />
@@ -25,7 +25,7 @@
 
   <ItemGroup>
     <!-- The versions of all references in this group must match the major and minor components of the version in Version.props. -->
-    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Extensions.DependencyModel" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.DependencyModel" Version="11.0.1" />
   </ItemGroup>
 </Project>

@@ -27,6 +27,8 @@ namespace Serilog.Core.Sinks.Batching;
 /// </summary>
 class FailureAwareBatchScheduler
 {
+    // This is the maximum value accepted by `Task.Delay`.
+    static readonly TimeSpan MaximumBufferingTimeLimit = TimeSpan.FromMilliseconds(int.MaxValue);
     static readonly TimeSpan MinimumBackoffPeriod = TimeSpan.FromSeconds(5);
     static readonly TimeSpan MaximumBackoffInterval = TimeSpan.FromMinutes(1);
     const int DroppedBatchesBeforeDroppingQueue = 10;
@@ -46,6 +48,9 @@ class FailureAwareBatchScheduler
     {
         if (bufferingTimeLimit < TimeSpan.Zero)
             throw new ArgumentOutOfRangeException(nameof(bufferingTimeLimit), "The buffering time limit must be a positive timespan.");
+
+        if (bufferingTimeLimit > MaximumBufferingTimeLimit)
+            throw new ArgumentOutOfRangeException(nameof(bufferingTimeLimit), "The buffering time limit must not be greater than `int.MaxValue` milliseconds.");
 
         if (retryTimeLimit < TimeSpan.Zero)
             throw new ArgumentOutOfRangeException(nameof(retryTimeLimit), "The retry time limit must be a positive timespan.");

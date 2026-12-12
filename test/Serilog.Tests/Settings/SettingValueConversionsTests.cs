@@ -24,6 +24,39 @@ public class SettingValueConversionsTests
     }
 
     [Fact]
+    public void NumericValuesConvertUsingInvariantCulture()
+    {
+        var originalCulture = CultureInfo.CurrentCulture;
+        CultureInfo.CurrentCulture = new CultureInfo("de-DE");
+        try
+        {
+            var result = (double)SettingValueConversions.ConvertToType("0.5", typeof(double))!;
+            Assert.Equal(0.5, result);
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = originalCulture;
+        }
+    }
+
+    [Fact]
+    public void TimeSpanValuesConvertUsingInvariantCulture()
+    {
+        var originalCulture = CultureInfo.CurrentCulture;
+        CultureInfo.CurrentCulture = new CultureInfo("de-DE");
+        try
+        {
+            var result = (TimeSpan)SettingValueConversions.ConvertToType("00:00:00.5", typeof(TimeSpan))!;
+            Assert.Equal(TimeSpan.FromMilliseconds(500), result);
+            Assert.Throws<FormatException>(() => SettingValueConversions.ConvertToType("00:00:00,5", typeof(TimeSpan)));
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = originalCulture;
+        }
+    }
+
+    [Fact]
     public void ValuesConvertToEnumMembers()
     {
         var result = (LogEventLevel)SettingValueConversions.ConvertToType("Information", typeof(LogEventLevel))!;

@@ -167,7 +167,7 @@ class ConfigurationReader : IConfigurationReader
         {
             var overridePrefix = overrideDirective.Key;
             var overridenLevelOrSwitch = overrideDirective.Value;
-            if (Enum.TryParse(overridenLevelOrSwitch, ignoreCase: true, out LogEventLevel _))
+            if (TryParseLogEventLevel(overridenLevelOrSwitch, out _))
             {
                 ApplyMinimumLevelConfiguration(overrideDirective, (configuration, levelSwitch) =>
                 {
@@ -224,7 +224,7 @@ class ConfigurationReader : IConfigurationReader
             levelSection.GetReloadToken,
             () =>
             {
-                if (Enum.TryParse(levelSection.Value, ignoreCase: true, out LogEventLevel minimumLevel))
+                if (TryParseLogEventLevel(levelSection.Value, out var minimumLevel))
                     levelSwitch.MinimumLevel = minimumLevel;
                 else
                     SelfLog.WriteLine($"The value {levelSection.Value} is not a valid Serilog level.");
@@ -466,7 +466,7 @@ class ConfigurationReader : IConfigurationReader
                 catch (Exception ex)
                 {
                     // Activator.CreateInstance is unlikely to succeed for collections lacking a parameterless constructor,
-                    // or those relying on the [CollectionBuilder] attribute for initialization. 
+                    // or those relying on the [CollectionBuilder] attribute for initialization.
                     SelfLog.WriteLine($"Unable to create an implicit instance of the params collection type `{paramType}` for parameter `{parameter.Name}` on method `{methodToInvoke.Name}`: {ex}");
                 }
             }
@@ -616,19 +616,43 @@ class ConfigurationReader : IConfigurationReader
 
     internal static LogEventLevel ParseLogEventLevel(string value)
     {
-        // Try parsing as LevelAlias first (handles "Off", "Minimum", "Maximum")
-        if (string.Equals(value, "Off", StringComparison.OrdinalIgnoreCase))
-            return LevelAlias.Off;
-        if (string.Equals(value, "Minimum", StringComparison.OrdinalIgnoreCase))
-            return LevelAlias.Minimum;
-        if (string.Equals(value, "Maximum", StringComparison.OrdinalIgnoreCase))
-            return LevelAlias.Maximum;
-
-        // Try parsing as LogEventLevel enum
-        if (Enum.TryParse(value, ignoreCase: true, out LogEventLevel parsedLevel))
+        if (TryParseLogEventLevel(value, out var parsedLevel))
             return parsedLevel;
 
         throw new InvalidOperationException($"The value {value} is not a valid Serilog level.");
+    }
+
+    internal static bool TryParseLogEventLevel(string? value, out LogEventLevel level)
+    {
+        var name = value?.Trim();
+
+        if (string.Equals(name, "Off", StringComparison.OrdinalIgnoreCase))
+        {
+            level = LevelAlias.Off;
+            return true;
+        }
+
+        if (string.Equals(name, "Minimum", StringComparison.OrdinalIgnoreCase))
+        {
+            level = LevelAlias.Minimum;
+            return true;
+        }
+
+        if (string.Equals(name, "Maximum", StringComparison.OrdinalIgnoreCase))
+        {
+            level = LevelAlias.Maximum;
+            return true;
+        }
+
+        if (Enum.TryParse(name, ignoreCase: true, out level) &&
+            Enum.IsDefined(typeof(LogEventLevel), level) &&
+            string.Equals(name, level.ToString(), StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        level = default;
+        return false;
     }
 
 }

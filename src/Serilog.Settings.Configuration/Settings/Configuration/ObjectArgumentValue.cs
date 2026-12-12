@@ -123,24 +123,27 @@ class ObjectArgumentValue : ConfigurationArgumentValue
             },
         };
 
-        var type = typeDirective switch
+        Type? type = null;
+        if (!string.IsNullOrEmpty(typeDirective))
         {
-            not null => Type.GetType(section.GetValue<string>(typeDirective)!, throwOnError: false),
-            null => null,
-        };
+            var typeDirectiveValue = section.GetValue<string>(typeDirective!)!;
+            type = Type.GetType(typeDirectiveValue, throwOnError: false);
+            if (type == null)
+            {
+                // Non-throwing to preserve compatibility for now.
+                SelfLog.WriteLine("Configured argument type {0} could not be loaded, type will be treated as a regular parameter name", typeDirectiveValue);
+            }
+        }
 
         if (type is null or { IsAbstract: true })
         {
             value = null;
             return false;
         }
-        else
-        {
-            var suppliedArguments = section.GetChildren().Where(s => s.Key != typeDirective)
-                .ToDictionary(s => s.Key, StringComparer.OrdinalIgnoreCase);
-            return TryCallCtor(type, suppliedArguments, resolutionContext, out value);
-        }
 
+        var suppliedArguments = section.GetChildren().Where(s => s.Key != typeDirective)
+            .ToDictionary(s => s.Key, StringComparer.OrdinalIgnoreCase);
+        return TryCallCtor(type, suppliedArguments, resolutionContext, out value);
     }
 
     bool TryCallCtorImplicit(

@@ -368,6 +368,38 @@ public class ConfigurationSettingsTests
         Assert.NotNull(evt);
     }
 
+    [Theory]
+    [InlineData("Off")]
+    [InlineData("off")]
+    public void MinimumLevelOverridesCanBeSwitchedOff(string off)
+    {
+        // language=json
+        var json = $$"""
+            {
+                "Serilog": {
+                    "MinimumLevel" : {
+                        "Override" : {
+                            "System" : "{{off}}"
+                        }
+                    }
+                }
+            }
+            """;
+
+        LogEvent? evt = null;
+
+        var log = ConfigFromJson(json)
+            .WriteTo.Sink(new DelegatingSink(e => evt = e))
+            .CreateLogger();
+
+        var systemLogger = log.ForContext<WeakReference>();
+        systemLogger.Fatal("Bad things");
+        Assert.Null(evt);
+
+        log.Write(Some.InformationEvent());
+        Assert.NotNull(evt);
+    }
+
     [Fact]
     public void TestMinimumLevelOverridesForChildContext()
     {

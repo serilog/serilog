@@ -24,7 +24,7 @@
 
   <ItemGroup>
     <PackageReference Include="Costura.Fody" Version="6.0.0" PrivateAssets="all" />
-    <PackageReference Include="Microsoft.Extensions.Configuration" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="11.0.1" />
     <ProjectReference Include="..\..\src\Serilog.Enrichers.Thread\Serilog.Enrichers.Thread.csproj" />
     <ProjectReference Include="..\..\src\Serilog.Sinks.Console\Serilog.Sinks.Console.csproj" />
   </ItemGroup>
