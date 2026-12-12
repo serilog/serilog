@@ -241,6 +241,30 @@ class ThemedJsonValueFormatter : LogEventPropertyValueVisitor<TextWriter, int>
                 }
                 return count;
             }
+
+#if DATE_AND_TIME_ONLY
+            if (value is DateOnly dateOnly)
+            {
+                using (_scalar.Set(output, ref count))
+                {
+                    output.Write('"');
+                    output.Write(dateOnly.ToString("yyyy-MM-dd"));
+                    output.Write('"');
+                }
+                return count;
+            }
+
+            if (value is TimeOnly timeOnly)
+            {
+                using (_scalar.Set(output, ref count))
+                {
+                    output.Write('"');
+                    output.Write(timeOnly.ToString("O", CultureInfo.InvariantCulture));
+                    output.Write('"');
+                }
+                return count;
+            }
+#endif
         }
 
         using (_scalar.Set(output, ref count))
