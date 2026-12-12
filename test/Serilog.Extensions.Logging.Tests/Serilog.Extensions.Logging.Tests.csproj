@@ -24,6 +24,7 @@
          `#if NET11_0` in `ApiApprovalTests.cs` to it, and re-approve `Serilog.Extensions.Logging.approved.txt`
          if the generated API differs. -->
     <PackageReference Include="PublicApiGenerator" Version="11.5.4" />
+    <PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="All" />
   </ItemGroup>
 
 </Project>
