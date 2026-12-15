@@ -55,7 +55,7 @@ class TextMatchingTransformer: IdentityTransformer
             {
                 var opts = RegexOptions.Compiled | RegexOptions.ExplicitCapture;
                 if (ignoreCase)
-                    opts |= RegexOptions.IgnoreCase;
+                    opts |= RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
                 var compiled = new Regex(s, opts, TimeSpan.FromMilliseconds(100));
                 return new IndexOfMatchExpression(Transform(corpus), compiled);
             }

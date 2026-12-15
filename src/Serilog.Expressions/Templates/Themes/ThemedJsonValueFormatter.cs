@@ -150,7 +150,7 @@ class ThemedJsonValueFormatter : LogEventPropertyValueVisitor<TextWriter, int>
                     : _scalar;
 
             using (style.Set(state, ref count))
-                JsonValueFormatter.WriteQuotedJsonString(element.Key.Value?.ToString() ?? "null", state);
+                JsonValueFormatter.WriteQuotedJsonString(element.Key.Value is IFormattable formattable ? formattable.ToString(null, CultureInfo.InvariantCulture) : element.Key.Value?.ToString() ?? "null", state);
 
             using (_tertiary.Set(state, ref count))
                 state.Write(":");
@@ -248,7 +248,7 @@ class ThemedJsonValueFormatter : LogEventPropertyValueVisitor<TextWriter, int>
                 using (_scalar.Set(output, ref count))
                 {
                     output.Write('"');
-                    output.Write(dateOnly.ToString("yyyy-MM-dd"));
+                    output.Write(dateOnly.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
                     output.Write('"');
                 }
                 return count;
@@ -268,7 +268,7 @@ class ThemedJsonValueFormatter : LogEventPropertyValueVisitor<TextWriter, int>
         }
 
         using (_scalar.Set(output, ref count))
-            JsonValueFormatter.WriteQuotedJsonString(value.ToString() ?? "", output);
+            JsonValueFormatter.WriteQuotedJsonString((value is IFormattable formattable ? formattable.ToString(null, CultureInfo.InvariantCulture) : value.ToString()) ?? "", output);
 
         return count;
     }

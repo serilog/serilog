@@ -41,7 +41,7 @@ class ExceptionTokenRenderer : OutputTemplateTokenRenderer
         string? nextLine;
         while ((nextLine = lines.ReadLine()) != null)
         {
-            var style = nextLine.StartsWith(StackFrameLinePrefix) ? ConsoleThemeStyle.SecondaryText : ConsoleThemeStyle.Text;
+            var style = nextLine.StartsWith(StackFrameLinePrefix, StringComparison.Ordinal) ? ConsoleThemeStyle.SecondaryText : ConsoleThemeStyle.Text;
             var _ = 0;
             using (_theme.Apply(output, style, ref _))
                 output.Write(nextLine);

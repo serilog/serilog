@@ -21,7 +21,7 @@ static class Presentation
 {
     static string FormatKind(object kind)
     {
-        return kind.ToString()!.ToLower();
+        return kind.ToString()!.ToLowerInvariant();
     }
 
     static TokenAttribute? TryGetTokenAttribute(Type type)

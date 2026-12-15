@@ -14,6 +14,7 @@
 
 #nullable enable
 
+using System.Globalization;
 using Serilog.Events;
 using Serilog.Formatting.Json;
 using Serilog.Parsing;
@@ -32,6 +33,8 @@ static class CleanMessageTemplateFormatter
 
     public static string Format(MessageTemplate messageTemplate, IReadOnlyDictionary<string, LogEventPropertyValue> properties, IFormatProvider? formatProvider)
     {
+        formatProvider ??= CultureInfo.InvariantCulture;
+
         var output = new StringWriter();
 
         foreach (var token in messageTemplate.Tokens)

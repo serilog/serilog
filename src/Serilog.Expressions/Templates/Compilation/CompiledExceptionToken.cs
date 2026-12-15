@@ -49,7 +49,7 @@ class CompiledExceptionToken : CompiledTemplate
 
         while (lines.ReadLine() is { } nextLine)
         {
-            var style = nextLine.StartsWith(StackFrameLinePrefix) ? _secondaryText : _text;
+            var style = nextLine.StartsWith(StackFrameLinePrefix, StringComparison.Ordinal) ? _secondaryText : _text;
             var _ = 0;
             using (style.Set(output, ref _))
                 output.WriteLine(nextLine);

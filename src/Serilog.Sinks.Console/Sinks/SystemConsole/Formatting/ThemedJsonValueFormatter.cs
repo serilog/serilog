@@ -154,7 +154,7 @@ class ThemedJsonValueFormatter : ThemedValueFormatter
                         : ConsoleThemeStyle.Scalar;
 
                 using (ApplyStyle(state.Output, style, ref count))
-                    JsonValueFormatter.WriteQuotedJsonString((element.Key.Value ?? "null").ToString() ?? "", state.Output);
+                    JsonValueFormatter.WriteQuotedJsonString(element.Key.Value is IFormattable formattable ? formattable.ToString(null, CultureInfo.InvariantCulture) : (element.Key.Value ?? "null").ToString() ?? "", state.Output);
 
                 using (ApplyStyle(state.Output, ConsoleThemeStyle.TertiaryText, ref count))
                     state.Output.Write(": ");
@@ -245,10 +245,34 @@ class ThemedJsonValueFormatter : ThemedValueFormatter
                     }
                     return count;
                 }
+
+#if FEATURE_DATE_AND_TIME_ONLY
+                if (value is DateOnly dateOnly)
+                {
+                    using (ApplyStyle(output, ConsoleThemeStyle.Scalar, ref count))
+                    {
+                        output.Write('"');
+                        output.Write(dateOnly.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+                        output.Write('"');
+                    }
+                    return count;
+                }
+
+                if (value is TimeOnly timeOnly)
+                {
+                    using (ApplyStyle(output, ConsoleThemeStyle.Scalar, ref count))
+                    {
+                        output.Write('"');
+                        output.Write(timeOnly.ToString("O", CultureInfo.InvariantCulture));
+                        output.Write('"');
+                    }
+                    return count;
+                }
+#endif
             }
 
             using (ApplyStyle(output, ConsoleThemeStyle.Scalar, ref count))
-                JsonValueFormatter.WriteQuotedJsonString(value.ToString() ?? "", output);
+                JsonValueFormatter.WriteQuotedJsonString((value is IFormattable formattable ? formattable.ToString(null, CultureInfo.InvariantCulture) : value.ToString()) ?? "", output);
 
             return count;
         }

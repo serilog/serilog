@@ -139,7 +139,7 @@ public static class FileLoggerExtensions
             new MessageTemplateTextFormatter(outputTemplate);
 
         var path = Environment.ExpandEnvironmentVariables(pathFormat);
-        if (Path.GetFileNameWithoutExtension(path).EndsWith("{Date}"))
+        if (Path.GetFileNameWithoutExtension(path).EndsWith("{Date}", StringComparison.Ordinal))
         {
             path = path.Replace("{Date}", "");
         }
