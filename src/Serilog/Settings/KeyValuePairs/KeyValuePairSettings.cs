@@ -97,7 +97,7 @@ class KeyValuePairSettings : ILoggerSettings
         }
 
         foreach (var enrichPropertyDirective in directives.Where(dir =>
-                     dir.Key.StartsWith(EnrichWithPropertyDirectivePrefix) && dir.Key.Length > EnrichWithPropertyDirectivePrefix.Length))
+                     dir.Key.StartsWith(EnrichWithPropertyDirectivePrefix, StringComparison.Ordinal) && dir.Key.Length > EnrichWithPropertyDirectivePrefix.Length))
         {
             var name = enrichPropertyDirective.Key.Substring(EnrichWithPropertyDirectivePrefix.Length);
             loggerConfiguration.Enrich.WithProperty(name, enrichPropertyDirective.Value);
@@ -110,7 +110,7 @@ class KeyValuePairSettings : ILoggerSettings
         }
 
         foreach (var minimumLevelOverrideDirective in directives.Where(dir =>
-                     dir.Key.StartsWith(MinimumLevelOverrideDirectivePrefix) && dir.Key.Length > MinimumLevelOverrideDirectivePrefix.Length))
+                     dir.Key.StartsWith(MinimumLevelOverrideDirectivePrefix, StringComparison.Ordinal) && dir.Key.Length > MinimumLevelOverrideDirectivePrefix.Length))
         {
             var namespacePrefix = minimumLevelOverrideDirective.Key.Substring(MinimumLevelOverrideDirectivePrefix.Length);
 
@@ -309,7 +309,7 @@ class KeyValuePairSettings : ILoggerSettings
         var configurationAssemblies = new List<Assembly> { typeof(ILogger).Assembly };
 
         foreach (var usingDirective in directives.Where(d => d.Key.Equals(UsingDirective) ||
-                                                             d.Key.StartsWith(UsingDirectiveFullFormPrefix)))
+                                                             d.Key.StartsWith(UsingDirectiveFullFormPrefix, StringComparison.Ordinal)))
         {
             if (string.IsNullOrWhiteSpace(usingDirective.Value))
                 throw new InvalidOperationException("A zero-length or whitespace assembly name was supplied to a serilog:using configuration statement.");

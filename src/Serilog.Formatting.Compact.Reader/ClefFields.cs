@@ -34,7 +34,7 @@ static class ClefFields
 
     public static string Unescape(string name)
     {
-        if (name.StartsWith(EscapedInitialAt))
+        if (name.StartsWith(EscapedInitialAt, StringComparison.Ordinal))
             return name.Substring(1);
 
         return name;
@@ -42,8 +42,8 @@ static class ClefFields
 
     public static bool IsUnrecognized(string name)
     {
-        return !name.StartsWith(EscapedInitialAt) &&
-               name.StartsWith(Prefix) &&
+        return !name.StartsWith(EscapedInitialAt, StringComparison.Ordinal) &&
+               name.StartsWith(Prefix, StringComparison.Ordinal) &&
                !All.Contains(name);
     }
 }

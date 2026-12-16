@@ -120,7 +120,7 @@ static class PrimitiveConversions
             DateTime dateTime => new AnyValue { StringValue = dateTime.ToString("O") },
             DateTimeOffset dateTimeOffset => new AnyValue { StringValue = dateTimeOffset.ToString("O") },
 #if FEATURE_DATE_AND_TIME_ONLY
-            DateOnly dateOnly => new AnyValue { StringValue = dateOnly.ToString("yyyy-MM-dd") },
+            DateOnly dateOnly => new AnyValue { StringValue = dateOnly.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) },
             TimeOnly timeOnly => new AnyValue { StringValue = timeOnly.ToString("O") },
 #endif
             // We may want to thread through the format provider that's used for message rendering, but where the

@@ -72,6 +72,6 @@ sealed class ResolutionContext
 
     static string ToSwitchReference(string switchName)
     {
-        return switchName.StartsWith("$") ? switchName : $"${switchName}";
+        return switchName.StartsWith("$", StringComparison.Ordinal) ? switchName : $"${switchName}";
     }
 }

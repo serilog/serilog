@@ -53,7 +53,7 @@ class LikeSyntaxTransformer: IdentityTransformer
             var regex = LikeToRegex(s);
             var opts = RegexOptions.Compiled | RegexOptions.ExplicitCapture;
             if (ignoreCase)
-                opts |= RegexOptions.IgnoreCase;
+                opts |= RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
             var compiled = new Regex(regex, opts, TimeSpan.FromMilliseconds(100));
             var indexof = new IndexOfMatchExpression(Transform(corpus), compiled);
             return new CallExpression(ignoreCase, Operators.RuntimeOpNotEqual, indexof, new ConstantExpression(new ScalarValue(-1)));

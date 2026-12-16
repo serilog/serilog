@@ -100,11 +100,11 @@ public static class SelfLog
             var count = events?.Count ?? (object)"unspecified";
             if (exception != null)
             {
-                o.Invoke(string.Format($"{DateTime.UtcNow:o} {sender.GetType()}: {message} ({kind}, {count} events){Environment.NewLine}{exception}"));
+                o.Invoke($"{DateTime.UtcNow:o} {sender.GetType()}: {message} ({kind}, {count} events){Environment.NewLine}{exception}");
             }
             else
             {
-                o.Invoke(string.Format($"{DateTime.UtcNow:o} {sender.GetType()}: {message} ({kind}, {count} events)"));
+                o.Invoke($"{DateTime.UtcNow:o} {sender.GetType()}: {message} ({kind}, {count} events)");
             }
         }
     }

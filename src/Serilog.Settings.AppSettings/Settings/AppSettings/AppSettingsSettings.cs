@@ -56,7 +56,7 @@ namespace Serilog.Settings.AppSettings
             }
 
             var pairs = settings
-                .Where(k => k.Key.StartsWith(_settingPrefix))
+                .Where(k => k.Key.StartsWith(_settingPrefix, StringComparison.Ordinal))
                 .Select(k => new KeyValuePair<string, string>(
                     k.Key.Substring(_settingPrefix.Length),
                     Environment.ExpandEnvironmentVariables(k.Value)));

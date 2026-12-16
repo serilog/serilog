@@ -53,9 +53,9 @@ public class OpenTelemetrySinkOptions
             }
 
             var endpoint = value!.Trim().TrimEnd('/');
-            if (endpoint.EndsWith("/v1/logs"))
+            if (endpoint.EndsWith("/v1/logs", StringComparison.Ordinal))
                 endpoint = endpoint.Substring(0, endpoint.Length - "/v1/logs".Length);
-            else if (endpoint.EndsWith("/v1/traces"))
+            else if (endpoint.EndsWith("/v1/traces", StringComparison.Ordinal))
                 endpoint = endpoint.Substring(0, endpoint.Length - "/v1/traces".Length);
             _endpoint = endpoint;
         }

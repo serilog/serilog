@@ -48,7 +48,7 @@ namespace Serilog.Expressions
                     @this,
                     Regex.Escape(oldValue),
                     newValue.Replace("$", "$$"),
-                    RegexOptions.IgnoreCase);
+                    RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
             }
 
             return @this.Replace(oldValue, newValue);

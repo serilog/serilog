@@ -46,7 +46,7 @@ public static class Matching
 #if FEATURE_SPAN
                 .AsSpan()
 #endif
-                .StartsWith(source) && (s.Length == source.Length || s[source.Length] == '.'));
+                .StartsWith(source, StringComparison.Ordinal) && (s.Length == source.Length || s[source.Length] == '.'));
     }
 
     /// <summary>

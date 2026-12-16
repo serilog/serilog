@@ -52,7 +52,7 @@ class LevelOverrideMap
 
         // Descending order means that if we have a match, we're sure about it being the most specific.
         _overrides = overrides
-            .OrderByDescending(o => o.Key)
+            .OrderByDescending(o => o.Key, StringComparer.OrdinalIgnoreCase)
             .Select(o => new LevelOverride(o.Key, o.Value))
             .ToArray();
     }
