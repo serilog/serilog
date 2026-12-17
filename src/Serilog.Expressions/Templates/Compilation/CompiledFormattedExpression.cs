@@ -68,10 +68,10 @@ class CompiledFormattedExpression : CompiledTemplate
 
             using var style = _secondaryText.Set(output, ref invisibleCharacterCount);
 
-            if (scalar.Value is IFormattable fmt)
-                output.Write(fmt.ToString(_format, formatProvider));
+            if (scalar.Value is string str)
+                output.Write(str);
             else
-                output.Write(scalar.Value.ToString());
+                scalar.Render(output, _format, formatProvider);
         }
         else
         {

@@ -523,12 +523,19 @@ static class RuntimeOperators
             return null;
         }
 
-        var toString = sv.Value switch
-        {
-            LogEventLevel level => LevelRenderer.GetLevelMoniker(level, fmt),
-            IFormattable formattable => formattable.ToString(fmt, formatProvider),
-            _ => sv.Value.ToString()
-        };
+        if (sv.Value is LogEventLevel level)
+            return new ScalarValue(LevelRenderer.GetLevelMoniker(level, fmt));
+
+        if (sv.Value is string)
+            return sv;
+
+        var custom = (ICustomFormatter?)formatProvider?.GetFormat(typeof(ICustomFormatter));
+        if (custom != null)
+            return new ScalarValue(custom.Format(fmt, sv.Value, formatProvider));
+
+        var toString = sv.Value is IFormattable formattable
+            ? formattable.ToString(fmt, formatProvider)
+            : sv.Value.ToString();
 
         return new ScalarValue(toString);
     }
