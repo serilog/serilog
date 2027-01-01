@@ -10,7 +10,7 @@ Here's what you can do, and where to start.
 
 The most important thing  you can do when reporting a bug in the Serilog project is to explain its impact on your actual, real-world usage.
 
-We're not interested in reports of hypothetical bugs, or bugs in esoteric situations and edge cases that no one is likely to ever encounter. We want to put effort into fixes that actually matter, and work hard to integrate fixes elegantly into the codebase. This also stands for performance improvements: code intending to improve performance often degrades quality in other ways, so unless it's on your radar in real-world profiles, please don't report it here.
+We want to put effort into fixes that actually matter, and work hard to integrate fixes elegantly into the codebase. We're not interested in reports of hypothetical bugs, or bugs in esoteric situations and edge cases that no one is likely to ever encounter. This also stands for performance improvements: code intending to improve performance often degrades quality in other ways, so unless it's on your radar in real-world profiles, please don't report it here.
 
 When using AI to assemble a bug report, please do background work offline, and provide only a short summary, ideally in your own words, in the issue you raise on GitHub. No bug report should ever require more than a screen of prose and examples in its initial description. Optimize for the time it takes a human maintainer to triage the report; if more details are required, someone will request them.
 
