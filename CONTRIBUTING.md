@@ -1,65 +1,27 @@
 # Contributing to the Serilog project
 
-It's awesome that you are considering contributing to the Serilog project.  As can be witnessed by the list of [sinks](https://github.com/serilog/serilog/wiki/Provided-Sinks) and [community projects](https://github.com/serilog/serilog/wiki/Community-Projects), it is people like yourself that make the Serilog ecosystem great to use.
+When contributing please keep in mind our [Code of Conduct](CODE_OF_CONDUCT.md).
 
-The following are a set of guidelines for contributing to [Serilog](https://serilog.net/) and its related packages, which are hosted in the [Serilog Organization](https://github.com/serilog) on GitHub. We are an ever evolving community, so feel free to propose changes to this document via a pull request.
+Serilog has long been a community-driven project, and your contributions are welcome and appreciated. Historically, contributions have been made primarily by pull request. Changes in how software is built, and in the asymmetry between authoring time and reviewing time, mean that this is not longer the optimal way to make a contribution.
 
+Here's what you can do, and where to start.
 
-## Where to start?
+## Report a bug
 
-The [Serilog repository][serilog] is the location for enhancements and fixes to the core library.  Generally we try to keep the core library lean and performant while attempting to deliver the features of a first class logging library.
+The most important thing  you can do when reporting a bug in the Serilog project is to explain its impact on your actual, real-world usage.
 
-If you are interested in contributing to a [sink][sinks] or one of the other [community projects][community_projects] then please create a PR in the respective repository.
+We're not interested in reports of hypothetical bugs, or bugs in esoteric situations and edge cases that no one is likely to ever encounter. We want to put effort into fixes that actually matter, and work hard to integrate fixes elegantly into the codebase. This also stands for performance improvements: code intending to improve performance often degrades quality in other ways, so unless it's on your radar in real-world profiles, please don't report it here.
 
-Serilog caters a vast set of technologies and stacks that encounter a wide range of problems. As such we need your help! This help can be in many forms such as PRs, documentation updates or testing new releases.
+When using AI to assemble a bug report, please do background work offline, and provide only a short summary, ideally in your own words, in the issue you raise on GitHub. No bug report should ever require more than a screen of prose and examples in its initial description. Optimize for the time it takes a human maintainer to triage the report; if more details are required, someone will request them.
 
-We keep a list of issues that are approachable for newcomers under the [up-for-grabs](https://github.com/serilog/serilog/issues?labels=up-for-grabs&state=open) label. Before starting work on a pull request, we suggest commenting on an existing issue or raising an issue to ensure we all work together towards a better Serilog.
+## Request a feature
 
-## Reporting an issue
+Before requesting a feature, consider whether you can implement it in your own codebase using one of the extension points Serilog already supports. If you're unsure, please feel free to open an issue describing your requirement and asking for pointers.
 
-Bugs are tracked via [GitHub][issue_list] issues.  Below are some notes to help create an issue.  The issue template will help you on the way
+Serilog is geared strongly towards providing a minimal, extensible core, so that many diverse scenarios can be served without accumulating an unwieldy, incoherent codebase. In its sinks and integrations, minimalism also serves to make extensions readily "forkable", so that tweaked versions of Serilog libraries need only build on a small initial codebase.
 
-* Create an issue via the [issues list][create_issue].
-* List the version of Serilog that is affected
-* List the target framework and operating system
-* If possible, provide a sample that reproduces the issue.
+Very few features now require actual core Serilog changes, but, if you've discovered one and it's valuable in your real-world usage, that's a great thing for us to know. Carefully-considered, human-authored feature requests are greatly appreciated.
 
-## Requesting a feature/enhancement
+## Contribute an extension
 
-Feature as also tracked via [GitHub][issue_list] issues.  Below are some notes to help create an issue.  The issue template will help you on the way
-
-* Create an issue via the [issues list][create_issue].
-* List the version of Serilog that is affected
-* List the target framework and operating system
-* If possible, provide a sample that reproduces the issue.
-
-## Making a PR
-
-* If an issue does not already exist please create one via the issues list.
-* Fork the repository and create a branch with a descriptive name.
-* Attempt to make commits of logical units.
-* When committing, please reference the issue the commit relates to.
-* Run the build and tests.
-    * Windows platforms can use the `build.ps1` script
-    * nix/OSX platforms can use the `build.sh` script
-* Create the PR, the PR template will help provide a stub of what information is required including:
-    * The issue this PR addresses
-    * Unit Tests for the changes have been added.
-
-## Questions?
-
-Serilog has an active and helpful community who are happy to help point you in the right direction or work through any issues you might encounter. You can get in touch via:
-
- * [Stack Overflow](http://stackoverflow.com/questions/tagged/serilog) - this is the best place to start if you have a question
- * Our [issue tracker](https://github.com/serilog/serilog/issues) here on GitHub
- * The [#serilog tag on Twitter](https://twitter.com/search?q=%23serilog)
-
-
-Finally when contributing please keep in mind our [Code of Conduct](CODE_OF_CONDUCT.md).
-
-
-[serilog]: https://github.com/serilog/serilog
-[sinks]: https://github.com/serilog/serilog/wiki/Provided-Sinks
-[community_projects]: https://github.com/serilog/serilog/wiki/Community-Projects
-[create_issue]: https://github.com/serilog/serilog/issues/new
-[issue_list]: https://github.com/serilog/serilog/issues/
+Historically, we maintained centralized lists of community sinks and extensions in this project. This is no longer a goal; the existing lists of sinks and extensions are unmaintained. If you create and publish a new sink or extension for Serilog, please feel free to drop a note on the issue tracker announcing it here.
