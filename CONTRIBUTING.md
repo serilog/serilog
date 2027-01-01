@@ -2,7 +2,7 @@
 
 When contributing please keep in mind our [Code of Conduct](CODE_OF_CONDUCT.md).
 
-Serilog has long been a community-driven project, and your contributions are welcome and appreciated. Historically, contributions have been made primarily by pull request. Changes in how software is built, and in the asymmetry between authoring time and reviewing time, mean that this is not longer the optimal way to make a contribution.
+Serilog has long been a community-driven project, and your contributions are welcome and appreciated. Historically, contributions have been made primarily by pull request. Changes in how software is built, and in the asymmetry between authoring time and reviewing time, mean that this is no longer the optimal way to make a contribution.
 
 Here's what you can do, and where to start.
 
@@ -24,4 +24,4 @@ Very few features now require actual core Serilog changes, but, if you've discov
 
 ## Contribute an extension
 
-Historically, we maintained centralized lists of community sinks and extensions in this project. This is no longer a goal; the existing lists of sinks and extensions are unmaintained. If you create and publish a new sink or extension for Serilog, please feel free to drop a note on the issue tracker announcing it here.
+Previously, we maintained centralized lists of community sinks and extensions in this project. This is no longer a goal; the existing lists of sinks and extensions are unmaintained. If you create and publish a new sink or extension for Serilog, please feel free to drop a note on the issue tracker announcing it here.
