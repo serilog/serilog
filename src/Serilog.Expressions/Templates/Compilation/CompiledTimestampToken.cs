@@ -56,6 +56,13 @@ class CompiledTimestampToken : CompiledTemplate
 
         using var style = _secondaryText.Set(output, ref invisibleCharacterCount);
 
+        var custom = (ICustomFormatter?)formatProvider?.GetFormat(typeof(ICustomFormatter));
+        if (custom != null)
+        {
+            output.Write(custom.Format(_format, value, formatProvider));
+            return;
+        }
+
 #if FEATURE_SPAN
         Span<char> buffer = stackalloc char[36];
         if (value.TryFormat(buffer, out int charsWritten, _format, _formatProvider))

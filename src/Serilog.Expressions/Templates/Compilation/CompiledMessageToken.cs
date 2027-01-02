@@ -138,43 +138,22 @@ class CompiledMessageToken : CompiledTemplate
 
         if (value is ValueType)
         {
-            if (value is int or uint or long or ulong or decimal or byte or sbyte or short or ushort)
+            if (value is int or uint or long or ulong or decimal or byte or sbyte or short or ushort or double or float)
             {
                 using (_num.Set(output, ref invisibleCharacterCount))
-                    output.Write(((IFormattable)value).ToString(format, _formatProvider));
+                    scalar.Render(output, format, _formatProvider);
                 return;
             }
 
-            if (value is double d)
-            {
-                using (_num.Set(output, ref invisibleCharacterCount))
-                    output.Write(d.ToString(format, _formatProvider));
-                return;
-            }
-
-            if (value is float f)
-            {
-                using (_num.Set(output, ref invisibleCharacterCount))
-                    output.Write(f.ToString(format, _formatProvider));
-                return;
-            }
-
-            if (value is bool b)
+            if (value is bool)
             {
                 using (_bool.Set(output, ref invisibleCharacterCount))
-                    output.Write(b);
+                    scalar.Render(output, format, _formatProvider);
                 return;
             }
-        }
-
-        if (value is IFormattable formattable)
-        {
-            using (_scalar.Set(output, ref invisibleCharacterCount))
-                output.Write(formattable.ToString(format, _formatProvider));
-            return;
         }
 
         using (_scalar.Set(output, ref invisibleCharacterCount))
-            output.Write(value);
+            scalar.Render(output, format, _formatProvider);
     }
 }
